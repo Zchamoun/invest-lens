@@ -11,6 +11,14 @@ There are two parts:
 - **app/**: the web app (PWA), hosted on GitHub Pages.
 - **worker/worker.js**: a Cloudflare Worker. It fetches SEC data and prices, and calls Claude. Your keys stay inside Cloudflare.
 
+## What's new in v6: a professional redesign ("Quiet Ledger")
+- New visual system: warm paper background, ink text, one blue for actions, and green/brick red for gains and losses. See `design/quiet-ledger.md` and `design/quiet-ledger-board.png`.
+- Typography: Instrument Serif for headlines and verdicts, Instrument Sans for text, DM Mono for numbers, so figures line up like a ledger.
+- A custom line-icon set replaces emoji, and flags are the only colour marks.
+- Desktop: the navigation moves to the top bar. The phone keeps the bottom bar.
+- Redrawn diagrams: the fear gauge, the bond **seesaw** (yield side up when yields rise), the **yield curve** as a real chart (now vs 3 months ago), a cleaner 2×2 "Right now" matrix, and thinner industry bars.
+- **Build it with Claude** fixed: the Worker now asks Claude for clean structured data, and the app reads it more tolerantly. **This needs the new `worker/worker.js`.**
+
 ## What's new in v5
 - **"Where money moved", now explained:** under the industry bars, **What this tells us** names the pattern. Examples: *Rotation inside tech*, *Commodity slump*, *Playing it safe*, *Lower rates helping*. Each pattern is linked to its drivers (oil, copper, rates, gold, mood).
 - **Trend or new?** Each top and bottom industry shows its move this month vs the 2 months before, tagged ➡️ continuing / 🔄 new shift / ✨ fresh move.
@@ -48,6 +56,11 @@ There are two parts:
 - **Watchlist:** follow companies, Gulf stocks, ETFs or markets. A 🔔 badge appears when a company files something new.
 - **New company announcements:** fresh SEC filings grouped as *Joining the stock market (IPOs)*, *Big investors (5%+ stakes)*, *Warning signs* and *Big deals*. "Is there a pattern?" asks Claude which industries keep showing up.
 - The design was critiqued by a panel of three beginner-investor personas and revised (plain words, consistent colours, Gulf-first, shorter top section).
+
+### Updating to v6
+1. **Cloudflare:** Edit code → replace everything with the new `worker/worker.js` → Deploy.
+2. **GitHub:** upload `app/index.html` and `app/sw.js` (+ `README.md`) → Commit.
+3. Open the app and press Ctrl + Shift + R.
 
 ### Updating from v4 or v3 (Worker unchanged)
 Only the app changed: upload `app/index.html` and `app/sw.js` to GitHub and commit.
