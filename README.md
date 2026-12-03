@@ -11,13 +11,32 @@ There are two parts:
 - **app/**: the web app (PWA), hosted on GitHub Pages.
 - **worker/worker.js**: a Cloudflare Worker. It fetches SEC data and prices, and calls Claude. Your keys stay inside Cloudflare.
 
-## What's new in v3: the dashboard
+## What's new in v4
+- **Today, simplified and world-first:** a one-line verdict ("A quiet, mixed day"), live open/closed status for the US, Europe, China and Saudi, then the five main markets (US, US tech, Europe, China, Japan). Germany, UK, Switzerland and Ireland, and the Gulf markets, fold out underneath.
+- **"Worth knowing today":** up to 4 insight cards worked out from the data:
+  - the investor mood (are people buying growth or playing it safe?)
+  - the biggest monthly moves and what they usually mean
+  - US vs China/Europe
+  - interest-rate moves, including when other markets contradict them
+  - oil and what it means for Gulf budgets
+  - the strongest theme
+- **"Where money moved this month":** a bar chart of US industries (tech, banks, energy, healthcare…), with the plain-language takeaway.
+- **Charts redrawn:** proper axis labels and no stretched text on big screens.
+- **‹ Back button** on every sub-page.
+- **Calmer wording:** "warm" instead of alarm-red, no "dividends" on gold, plain names instead of ticker codes.
+- **New company announcements** moved to the Filings tab.
+- A second round of audits by the beginner panel shaped these changes.
+
+## v3: the dashboard
 - **Market clock:** every market shows whether it's 🟢 open, 🟡 about to open or on a lunch break, or ⚪ closed. It says why ("It's Saturday in Riyadh — Tadawul trades Sunday to Thursday") and when it opens next.
 - **Gulf first:** Saudi Arabia (TASI), Dubai, Abu Dhabi, Qatar and Kuwait, plus a **Gulf corner** linking oil → Aramco → the Saudi market.
 - **What's behind the moves:** 9 themes (EVs and lithium, AI and chips, oil and OPEC+, Gulf growth, gold, tariffs, interest rates, power and copper, defense). Each shows its cause → effect chain, what prices say, whether companies mention it more and more in their SEC filings, and a news-based "what's driving it" from Claude.
 - **Watchlist:** follow companies, Gulf stocks, ETFs or markets. A 🔔 badge appears when a company files something new.
 - **New company announcements:** fresh SEC filings grouped as *Joining the stock market (IPOs)*, *Big investors (5%+ stakes)*, *Warning signs* and *Big deals*. "Is there a pattern?" asks Claude which industries keep showing up.
 - The design was critiqued by a panel of three beginner-investor personas and revised (plain words, consistent colours, Gulf-first, shorter top section).
+
+### Updating from v3 (Worker unchanged)
+Only the app changed: upload `app/index.html` and `app/sw.js` to GitHub and commit.
 
 ### Updating from v2
 1. **Cloudflare:** open the `invest-lens` Worker → **Edit code** → replace everything with the new `worker/worker.js` → **Deploy**. Your 4 settings stay as they are.

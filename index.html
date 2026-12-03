@@ -23,7 +23,8 @@
 body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 a{color:var(--accent);text-decoration:none}
 header{background:var(--brand);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:5}
-header h1{margin:0;font-size:18px;letter-spacing:.2px}
+header{display:flex;align-items:center;gap:10px}header h1{margin:0;font-size:18px;letter-spacing:.2px}.brand small{display:block}
+.backbtn{color:#fff;background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;margin-right:10px;font-weight:600;font-size:14px;vertical-align:2px}
 header small{opacity:.75;font-size:12px}
 main{max-width:900px;margin:0 auto;padding:14px}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
@@ -122,13 +123,34 @@ details summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0
 .flatv{color:var(--muted);font-weight:700}
 .wname{font-weight:700;font-size:14px}
 .tile.theme{border-left:1px solid var(--line)}.tile.theme.flat{background:var(--card)}
+.spills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.spill{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
+.sdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#9aa5b1;vertical-align:0}
+.sdot.open{background:#22c55e}.sdot.pre{background:#f59e0b}
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;margin-bottom:12px}
+.icard{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink)}
+.icard .ie{font-size:26px;line-height:1}.icard .small{margin-top:3px;color:var(--muted)}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);color:var(--ink)}
+.mrow:last-child{border-bottom:0}.asbtn{width:100%;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;text-align:left;border-radius:0;font-weight:400;cursor:pointer}.mflag{font-size:20px;width:26px;text-align:center}
+.mspark{width:80px;flex:none}.mchg{text-align:right;min-width:78px}
+@media (max-width:420px){.mspark{display:none}}
+.gulfd{margin-top:8px}.gulfd summary{padding:8px 2px}
+.bars{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(120px,170px) 1fr 58px;align-items:center;gap:8px;color:var(--ink);font-size:13px}
+.bt{position:relative;height:14px;background:var(--chip);border-radius:7px}
+.bz{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
+.bf{position:absolute;top:0;bottom:0;border-radius:7px}.bf.pos{background:#22c55e}.bf.neg{background:#f97316}
+.bv{text-align:right;font-size:12.5px}
+.navcard{display:block;color:var(--ink)}
+.followbtn{padding:6px 12px;font-size:13px;color:var(--warn)}
+.go{display:block;color:var(--accent);font-weight:600;font-size:13px;margin-top:6px}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .chain .link{background:var(--chip);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600}
 .chain .arrow{color:var(--accent);font-weight:800}
 </style>
 </head>
 <body>
-<header><h1>🔎 Invest Lens</h1><small>Investing, explained simply</small></header>
+<header><a id="back" class="backbtn" href="#/today" style="display:none">‹ Back</a><div class="brand"><h1>🔎 Invest Lens</h1><small>Investing, explained simply</small></div></header>
 <main id="view"></main>
 <nav id="nav">
   <a href="#/today" data-r="today"><span>🌍</span>Today</a>
@@ -283,11 +305,11 @@ function fmtNum(v, unit){
 const pct = v => v==null||isNaN(v) ? "–" : (v*100).toFixed(1)+"%";
 
 /* ================= Charts (simple SVG bars) ================= */
-function barChart(title, years, obj, unit, fmt){
+function barChart(title, years, obj, unit, fmt, maxW){
   const F = fmt || (v=>fmtNum(v,unit));
   const vals = years.map(y=>obj?obj[y]:undefined);
   if(vals.filter(v=>v!=null).length<2) return "";
-  const W=320,H=150,pl=4,pr=4,pt=14,pb=20;
+  const W=chartW(maxW||560),H=170,pl=4,pr=4,pt=16,pb=22;
   const mx=Math.max(0,...vals.filter(v=>v!=null)), mn=Math.min(0,...vals.filter(v=>v!=null));
   const span=(mx-mn)||1, bw=(W-pl-pr)/years.length;
   const y0 = pt+(mx/span)*(H-pt-pb);
@@ -298,11 +320,11 @@ function barChart(title, years, obj, unit, fmt){
       const h=Math.abs(v)/span*(H-pt-pb), y=v>=0?y0-h:y0;
       bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(h,1).toFixed(1)}" rx="2" fill="${v>=0?'var(--pos)':'var(--neg)'}"><title>${years[i]}: ${F(v)}</title></rect>`;
     }
-    bars+=`<text x="${(x+w/2).toFixed(1)}" y="${H-5}" font-size="9" text-anchor="middle" fill="var(--muted)">${/^\d{4}$/.test(years[i])?"'"+years[i].slice(2):esc(years[i])}</text>`;
+    bars+=`<text x="${(x+w/2).toFixed(1)}" y="${H-5}" text-anchor="middle" font-size="11" fill="var(--muted)">${/^\d{4}$/.test(years[i])?"'"+years[i].slice(2):esc(years[i])}</text>`;
   });
   const last = vals.filter(v=>v!=null).slice(-1)[0];
   return `<div class="chart"><div class="t">${esc(title)} <span class="muted small">· latest ${F(last)} ${!fmt&&unit&&!/\/shares/.test(unit)?esc(unit):""}</span></div>
-  <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)}"><line x1="0" x2="${W}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="var(--line)"/>${bars}</svg></div>`;
+  <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="${esc(title)}"><line x1="0" x2="${W}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="var(--line)"/>${bars}</svg></div>`;
 }
 
 /* ================= Markdown (light) ================= */
@@ -495,23 +517,31 @@ function moveWord(ch, group){
 const vixWord = v => v==null?"":v<15?"calm":v<20?"normal":v<30?"nervous":"fearful";
 const moveColor = ch => ch==null?"":ch>=0?"color:#16a34a":"color:var(--neg)";
 
-/* ---- line chart: growth of $1,000 ---- */
+/* ---- charts sized to real pixels (no stretching on big screens) ---- */
+function chartW(max){ const v=document.getElementById("view"); const w=(v&&v.clientWidth)||360; return Math.round(Math.max(260, Math.min(w-64, max||760))); }
+let _gid=0;
+function niceTicks(mn,mx,n=4){ const span=mx-mn||1, step0=span/n, mag=Math.pow(10,Math.floor(Math.log10(step0))), f=step0/mag, step=(f<1.5?1:f<3?2:f<7?5:10)*mag; const out=[]; for(let v=Math.ceil(mn/step)*step; v<=mx+1e-9; v+=step) out.push(v); return out; }
 function lineChart(pts, title, foot){
   if(!pts || pts.length<2) return "";
-  const W=320,H=140,pt=16,pb=18,pl=2,pr=2;
+  const W=chartW(), H=200, pl=52, pr=64, pt=14, pb=24, id="g"+(++_gid);
   const v0=pts[0].a, vals=pts.map(p=>1000*p.a/v0);
-  const mx=Math.max(1000,...vals), mn=Math.min(1000,...vals), span=(mx-mn)||1;
-  const X=i=>pl+i*(W-pl-pr)/(pts.length-1), Yy=v=>pt+(mx-v)/span*(H-pt-pb);
-  const d=vals.map((v,i)=>`${i?"L":"M"}${X(i).toFixed(1)},${Yy(v).toFixed(1)}`).join("");
-  const end=vals[vals.length-1], up=end>=1000, col=up?"#16a34a":"var(--neg)";
-  const y1=new Date(pts[0].t).getFullYear(), y2=new Date(pts[pts.length-1].t).toLocaleDateString(undefined,{month:"short",year:"numeric"});
+  let mx=Math.max(1000,...vals), mn=Math.min(1000,...vals); const pad=(mx-mn)*0.08||50; mx+=pad; mn=Math.max(0,mn-pad);
+  const X=i=>pl+i*(W-pl-pr)/(pts.length-1), Y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb);
+  const line=vals.map((v,i)=>`${i?"L":"M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+  const end=vals[vals.length-1], up=end>=1000, col=up?"#16a34a":"#dc6b2f";
+  const area=`${line}L${X(vals.length-1).toFixed(1)},${(H-pb).toFixed(1)}L${pl},${(H-pb).toFixed(1)}Z`;
+  const ticks=niceTicks(mn,mx,4).map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" stroke="var(--line)"/><text x="${pl-8}" y="${(Y(t)+4).toFixed(1)}" font-size="11" text-anchor="end" fill="var(--muted)">$${Math.round(t).toLocaleString()}</text>`).join("");
+  const fmtD=t=>new Date(t).toLocaleDateString(undefined,{month:"short",year:"numeric"});
+  const xl=[0,Math.floor((pts.length-1)/2),pts.length-1].map((i,k)=>`<text x="${X(i).toFixed(1)}" y="${H-6}" font-size="11" text-anchor="${k===0?"start":k===2?"end":"middle"}" fill="var(--muted)">${fmtD(pts[i].t)}</text>`).join("");
   return `<div class="chart"><div class="t">${esc(title)}</div>
-  <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)}">
-   <line x1="0" x2="${W}" y1="${Yy(1000).toFixed(1)}" y2="${Yy(1000).toFixed(1)}" stroke="var(--muted)" stroke-dasharray="3 3"/>
-   ${txt0(4,Yy(1000)-3,"$1,000 start","start")}
-   <path d="${d}" fill="none" stroke="${col}" stroke-width="2"/>
-   ${txt0(W-2,Math.max(12,Yy(end)-5),"$"+Math.round(end).toLocaleString(),"end",col,1)}
-   ${txt0(2,H-4,String(y1),"start")}${txt0(W-2,H-4,y2,"end")}
+  <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="${esc(title)}">
+   <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+   ${ticks}
+   <line x1="${pl}" x2="${W-pr}" y1="${Y(1000).toFixed(1)}" y2="${Y(1000).toFixed(1)}" stroke="var(--muted)" stroke-dasharray="4 4"/>
+   <path d="${area}" fill="url(#${id})"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>
+   <circle cx="${X(vals.length-1).toFixed(1)}" cy="${Y(end).toFixed(1)}" r="4" fill="${col}"/>
+   <text x="${(X(vals.length-1)+8).toFixed(1)}" y="${(Y(end)+4).toFixed(1)}" font-size="12.5" font-weight="700" fill="${col}">$${Math.round(end).toLocaleString()}</text>
+   ${xl}
   </svg>${foot?`<p class="how">${foot}</p>`:""}</div>`;
 }
 const txt0=(x,y,s,a="middle",c="var(--muted)",b)=>`<text x="${x}" y="${y.toFixed?y.toFixed(1):y}" font-size="10" text-anchor="${a}" fill="${c}" ${b?'font-weight="700"':""}>${esc(s)}</text>`;
@@ -520,11 +550,11 @@ function rangeSlice(daily, monthly, R){
   const src = R==="1Y" ? daily : monthly;
   return src.filter(p=>p.t>=now-yrs*365.25*864e5);
 }
-function growthLine(pts){
+function growthLine(pts, noDiv){
   if(!pts||pts.length<2) return "";
   const end=1000*pts[pts.length-1].a/pts[0].a, yrs=(pts[pts.length-1].t-pts[0].t)/(365.25*864e5);
   const g = yrs>1.5 ? Math.pow(end/1000,1/yrs)-1 : null;
-  return `$1,000 invested ${yrs<1.5?"a year":Math.round(yrs)+" years"} ago would now be about <b>$${Math.round(end).toLocaleString()}</b>${g!=null?` — about <b>${sgnPct(g)} a year</b>`:""} (including dividends where paid).`;
+  return `$1,000 invested ${yrs<1.5?"a year":Math.round(yrs)+" years"} ago would now be about <b>$${Math.round(end).toLocaleString()}</b>${g!=null?` — about <b>${sgnPct(g)} a year</b>`:""} ${noDiv?".":" (including dividends where paid)."}`;
 }
 
 /* ---- price temperature: is it running hot or cold vs its own history? ---- */
@@ -638,6 +668,8 @@ const EXCH = [
   {id:"qa", flag:"🇶🇦", name:"Qatar", ex:"QSE", city:"Doha", tz:"Asia/Qatar", days:[0,1,2,3,4], dayTxt:"Sunday to Thursday", ses:[["09:30","13:15"]], syms:["^GNRI.QA","QAT"], group:"Gulf"},
   {id:"kw", flag:"🇰🇼", name:"Kuwait", ex:"Boursa Kuwait", city:"Kuwait City", tz:"Asia/Kuwait", days:[0,1,2,3,4], dayTxt:"Sunday to Thursday", ses:[["09:00","12:40"]], syms:["^BKP"], group:"Gulf"},
   {id:"us", flag:"🇺🇸", name:"United States", ex:"NYSE & Nasdaq", city:"New York", tz:"America/New_York", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["09:30","16:00"]], syms:["^GSPC"], group:"World"},
+  {id:"uk", flag:"🇬🇧", name:"United Kingdom", ex:"London (FTSE)", city:"London", tz:"Europe/London", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["08:00","16:30"]], syms:["^FTSE"], group:"World"},
+  {id:"jp", flag:"🇯🇵", name:"Japan", ex:"Tokyo (Nikkei)", city:"Tokyo", tz:"Asia/Tokyo", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["09:00","11:30"],["12:30","15:30"]], syms:["^N225"], group:"World"},
   {id:"de", flag:"🇩🇪", name:"Germany", ex:"Frankfurt (DAX)", city:"Frankfurt", tz:"Europe/Berlin", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["09:00","17:30"]], syms:["^GDAXI"], group:"World"},
   {id:"ch", flag:"🇨🇭", name:"Switzerland", ex:"SIX (SMI)", city:"Zurich", tz:"Europe/Zurich", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["09:00","17:30"]], syms:["^SSMI"], group:"World"},
   {id:"ie", flag:"🇮🇪", name:"Ireland", ex:"Euronext Dublin", city:"Dublin", tz:"Europe/Dublin", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["08:00","16:30"]], syms:["^ISEQ"], group:"World"},
@@ -717,77 +749,153 @@ function toggleWatch(item){ let w=WL(); const k=x=>x.kind==="co"?"c"+Number(x.ci
 const isWatched = item => WL().some(x=> item.kind==="co" ? Number(x.cik)===Number(item.cik) : x.sym===item.sym);
 
 /* ================= Today dashboard ================= */
+/* ================= Today v4: world-first, insights, money flows ================= */
+const WORLD = [
+  ["^GSPC","🇺🇸","US stocks","S&P 500 · 500 biggest US companies","us"],
+  ["^IXIC","🇺🇸","US tech","Nasdaq · tech-heavy","us"],
+  ["^STOXX50E","🇪🇺","Europe","Euro Stoxx 50 · 50 leaders","de"],
+  ["000001.SS","🇨🇳","China","Shanghai Composite","cn"],
+  ["^N225","🇯🇵","Japan","Nikkei 225","jp"],
+  ["^HSI","🇭🇰","Hong Kong","Hang Seng · incl. big Chinese firms","hk"],
+  ["^GDAXI","🇩🇪","Germany","DAX · 40 biggest","de"],
+  ["^FTSE","🇬🇧","UK","FTSE 100","uk"],
+  ["^SSMI","🇨🇭","Switzerland","SMI · 20 biggest","ch"],
+  ["^ISEQ","🇮🇪","Ireland","ISEQ","ie"],
+];
+const SECTORS = [["XLK","💻","Technology"],["XLC","📱","Media & internet"],["XLY","🛍️","Shopping & leisure"],["XLF","🏦","Banks & finance"],["XLV","🩺","Healthcare"],["XLI","🏭","Industry & transport"],["XLE","🛢️","Energy"],["XLB","⛏️","Materials & mining"],["XLU","💡","Utilities"],["XLP","🛒","Everyday essentials"],["XLRE","🏢","Property"]];
+const MEANING = {
+  "GC=F":{up:"Usually a sign of worry, falling interest rates or a weaker dollar — gold is where nervous money hides.",down:"Investors feel calmer or interest rates are rising, so gold is less wanted."},
+  "BZ=F":{up:"Often supply cuts or conflict. Good for oil companies and Gulf budgets, bad for airlines and drivers.",down:"Weaker demand or more supply. Good for consumers and airlines, tighter for Gulf budgets."},
+  "HG=F":{up:"Factories, power grids and EVs need copper — a rise often signals stronger industry, especially in China.",down:"Often a sign of slowing industry, especially in China."},
+  "NG=F":{up:"Cold weather or supply problems; raises energy bills.",down:"Mild weather or plenty of supply; lowers energy bills."},
+  "SI=F":{up:"Silver follows gold (worry) and industry (solar panels, electronics).",down:"Less demand from worried investors and industry."},
+  "^GSPC":{up:"US companies' outlook is improving in investors' eyes.",down:"Investors are less optimistic about US companies."},
+  "^HSI":{up:"Hopes for China's economy or government support.",down:"Worries about China's economy, property or US–China tensions."},
+  "000001.SS":{up:"Hopes for China's economy or government support.",down:"Worries about China's economy or property market."},
+};
+function verdict(P){
+  const idx=WORLD.map(w=>P[w[0]]).filter(Boolean), up=idx.filter(p=>p.d1>0.002).length, dn=idx.filter(p=>p.d1<-0.002).length, vix=P["^VIX"];
+  const v=vix?vix.price:20;
+  if(v>=30) return "😟 A nervous day — investors are worried";
+  if(up>=idx.length*0.7) return v<15?"😊 A calm, positive day for markets":"🙂 A good day for most markets";
+  if(dn>=idx.length*0.7) return "📉 A down day for most markets";
+  return v<20?"⚖️ A quiet, mixed day — no big drama":"😐 A mixed, slightly nervous day";
+}
+function todayLine(P){
+  const bits=[]; const g=(s,n)=>{const p=P[s]; if(!p) return; bits.push(`${n} ${Math.abs(p.d1)<0.002?"flat":p.d1>0?"up":"down"}`);};
+  g("^GSPC","US (last close)".replace(" (last close)", exStatus(EXCH.find(e=>e.id==="us")).cls==="open"?"":" (last close)")); g("^STOXX50E","Europe"); g(P["^HSI"]?"^HSI":"000001.SS","China"); g("GC=F","gold"); g("BZ=F","oil");
+  return bits.length? bits.join(" · ") : "";
+}
+function insights(P){
+  const out=[];
+  // 1. mood regime from sectors
+  const s1=k=>P[k]?P[k].m1:null, avg=a=>{const v=a.filter(x=>x!=null); return v.length?v.reduce((x,y)=>x+y,0)/v.length:null;};
+  const growth=avg([s1("XLK"),s1("XLY"),s1("XLC")]), safe=avg([s1("XLP"),s1("XLU"),s1("XLV")]), vix=P["^VIX"];
+  if(growth!=null && safe!=null){
+    const gap=growth-safe;
+    if(gap>0.02) out.push({w:Math.abs(gap)*3, e:"😊", t:"Investors are feeling confident", x:`This month growth industries (tech, shopping) rose ${sgnPct(growth)} vs ${sgnPct(safe)} for "safe" ones (essentials, utilities, health).`, l:"#sectors", lt:"See where money moved"});
+    else if(gap<-0.02) out.push({w:Math.abs(gap)*3, e:"🛡️", t:"Investors are playing it safe", x:`This month "safe" industries (essentials, utilities, health) did ${sgnPct(safe)} vs ${sgnPct(growth)} for growth ones (tech, shopping) — a sign of worry about the economy.`, l:"#sectors", lt:"See where money moved"});
+    else out.push({w:0.03, e:"⚖️", t:"No strong mood this month", x:`Growth and safe industries moved about the same (${sgnPct(growth)} vs ${sgnPct(safe)}). Markets are waiting for direction.`, l:"#sectors", lt:"See where money moved"});
+  }
+  // 2. biggest 1-month mover among commodities & indices, with meaning
+  const pool=[...CC.map(c=>[c[0],c[1]]), ...WORLD.map(w=>[w[0],w[2]])].map(([s,n])=>({s,n,p:P[s]})).filter(o=>o.p&&o.p.m1!=null&&!/=X$/.test(o.s));
+  pool.sort((a,b)=>Math.abs(b.p.m1)-Math.abs(a.p.m1));
+  pool.slice(0,2).forEach(o=>{ if(Math.abs(o.p.m1)<0.03) return; const m=MEANING[o.s]; out.push({w:Math.abs(o.p.m1), e:o.p.m1>0?"📈":"📉", t:`${o.n} ${o.p.m1>0?"up":"down"} ${Math.abs(o.p.m1*100).toFixed(0)}% this month`, x:(m?(o.p.m1>0?m.up:m.down):"A big move for one month — tap to see if it's running hot or cold."), l:"#/asset/"+encodeURIComponent(o.s), lt:"Look closer"}); });
+  // 3. US vs China/Europe divergence (3 months)
+  const us=P["^GSPC"], cn=P["^HSI"]||P["000001.SS"], eu=P["^STOXX50E"];
+  if(us&&cn){ const d=us.m3-cn.m3; if(Math.abs(d)>0.08) out.push({w:Math.abs(d)/2, e:"🌏", t:d>0?"US is beating China":"China is beating the US", x:`Last 3 months: US ${sgnPct(us.m3)}, China ${sgnPct(cn.m3)}${eu?`, Europe ${sgnPct(eu.m3)}`:""}. Money goes where investors expect more growth or less risk.`, l:"#/theme/trade", lt:"Tariffs & trade theme"}); }
+  // 4. interest rates move
+  const tn=P["^TNX"]; if(tn&&tn.m1!=null){ const y=tn.price>20?tn.price/10:tn.price, prev=y/(1+tn.m1), dy=y-prev; if(Math.abs(dy)>=0.2) out.push({w:Math.abs(dy)/3, e:"🏦", t:`US interest rates ${dy>0?"rose":"fell"} to ${y.toFixed(2)}%`, x:(dy>0?"Borrowing got more expensive — usually bad news for property and pricey growth stocks.":"Borrowing got cheaper — usually good news for property and growth companies.")+(P["XLRE"]&&((dy>0&&P["XLRE"].m1>0.03)||(dy<0&&P["XLRE"].m1<-0.03))?` Yet property ${P["XLRE"].m1>0?"rose":"fell"} ${sgnPct(P["XLRE"].m1)} — investors may be looking ahead to the next rate move.`:""), l:"#/theme/rates", lt:"Interest rates theme"}); }
+  // 4b. oil → Gulf link
+  const oil=P["BZ=F"], tasi=P["^TASI.SR"]||P["KSA"];
+  if(oil && Math.abs(oil.m1)>0.05) out.push({w:Math.abs(oil.m1)*0.9, e:"🛢️", t:`Oil ${oil.m1>0?"up":"down"} ${Math.abs(oil.m1*100).toFixed(0)}% this month`, x:`${oil.m1>0?"Good for oil producers and Gulf budgets, costly for airlines and drivers.":"Cheaper fuel for consumers and airlines, less money for oil producers and Gulf budgets."}${tasi?` Saudi stocks this month: ${sgnPct(tasi.m1)}.`:""}`, l:"#/theme/oil", lt:"Oil & OPEC+ story"});
+  // 5. strongest theme
+  const th=THEMES.map(t=>({t,p:t.syms.map(s=>P[s[0]]).find(Boolean)})).filter(o=>o.p).sort((a,b)=>Math.abs(b.p.m3)-Math.abs(a.p.m3))[0];
+  if(th && Math.abs(th.p.m3)>0.08) out.push({w:Math.abs(th.p.m3)/2, e:th.t.e, t:`${th.t.name}: ${th.p.m3>0?"biggest mover among our themes":"cooling fast"} (${sgnPct(th.p.m3,0)} in 3 months)`, x:th.t.why, l:"#/theme/"+th.t.id, lt:"See the chain reaction"});
+  return out.sort((a,b)=>b.w-a.w).slice(0,4);
+}
+function moverRow(sym, flag, name, sub, p, ex){
+  const s = ex ? exStatus(ex) : null;
+  const tag = (!p && ex) ? `<button class="mrow asbtn" data-ex="${ex.id}">` : `<a class="mrow" href="#/asset/${encodeURIComponent(sym)}">`;
+  return `${tag}
+    <span class="mflag">${flag}</span>
+    <span class="grow"><b>${esc(name)}</b><div class="small muted">${esc(sub)}${s?` · <span class="sdot ${s.cls}"></span>${s.cls==="open"?"open":s.cls==="pre"?(s.state==="break"?"lunch break":"opens soon"):"closed"}`:""}</div></span>
+    <span class="mspark">${p?spark(p.spark,80,24):""}</span>
+    <span class="mchg">${p?chg(p.d1):'<span class="muted small">no live price</span>'}<div class="small muted">${p?`1 mo ${sgnPct(p.m1,0)}`:""}</div></span>${(!p&&ex)?"</button>":"</a>"}`;
+}
 async function viewToday(){
-  const now=new Date(), hr=now.getHours();
-  const greet = hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
-  const st = EXCH.map(x=>({x, s:exStatus(x)}));
-  const open = st.filter(o=>o.s.cls==="open"), soon = st.filter(o=>o.s.cls!=="open").map(o=>({...o,m:o.s.state==="pre"?o.s.left:minsToOpen(o.x)})).sort((a,b)=>a.m-b.m)[0];
+  const now=new Date(), hr=now.getHours(), greet = hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
+  const key=["us","de","cn","sa"].map(id=>EXCH.find(e=>e.id===id)).filter(Boolean);
   view.innerHTML = `
   <div class="hero2"><div class="small" style="opacity:.8">${greet} · ${now.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"})}, ${now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</div>
-    <div class="herobig">${open.length?`🟢 Open now: ${open.map(o=>o.x.flag).join(" ")}`:"😴 All markets closed"}${soon?` <span class="heronext">· next: ${soon.x.flag} in ${dur(soon.m)}</span>`:""}</div>
-    <div id="story" class="herostory"><span class="spin"></span>Reading today's markets…</div>
-    <button class="btn" id="why" style="margin-top:12px">🧠 What's happening today? Explain simply</button>
+    <div class="herobig" id="verdict"><span class="spin"></span></div>
+    <div class="herostory" id="tline"></div>
+    <div class="spills">${key.map(x=>{const s=exStatus(x); return `<button class="spill" data-ex="${x.id}"><span class="sdot ${s.cls}"></span>${x.flag} ${esc(x.id==="de"?"Europe":x.id==="cn"?"China":x.id==="sa"?"Saudi":"US")} · ${s.cls==="open"?"open":s.state==="pre"?"opens in "+dur(s.left):s.state==="break"?"lunch":"closed"}</button>`;}).join("")}</div>
+    <button class="btn" id="why" style="margin-top:12px">🧠 Explain today simply</button>
     <div id="whyOut" class="md whybox" style="display:none"></div></div>
 
+  <div class="sechead"><h2>Worth knowing today</h2><p class="how">What the numbers are saying, worked out across markets, industries and commodities.</p></div>
+  <div class="insights" id="ins"><div class="card"><span class="spin"></span>Analysing markets…</div></div>
+
   <div class="grid2">
-    <div class="card"><h2>🌡️ US investor mood ${T("vix","what's this?")}</h2><div id="mood" class="center"><span class="spin"></span></div></div>
-    <div class="card"><h2>🌴 Gulf corner</h2><div id="gulf"><span class="spin"></span></div></div>
+    <div class="card"><h2>Investor mood ${T("vix","?")}</h2><div id="mood" class="center"><span class="spin"></span></div></div>
+    <div class="card"><h2>My watchlist</h2><div id="wl" class="list"></div></div>
   </div>
 
-  ${secHead("🌍","Stock markets","Each one is the average price of a country's biggest companies. Tap any market to see why it's open or closed.")}
-  <div id="mk"></div>
+  <div class="card"><h2>Stock markets</h2><p class="how">Latest move and 6-month trend. Tap a market for its full story.</p>
+    <div class="list" id="world">${WORLD.slice(0,5).map(w=>moverRow(w[0],w[1],w[2],w[3],null,EXCH.find(e=>e.id===w[4]))).join("")}</div>
+    <details class="gulfd"><summary>More markets: Germany, UK, Switzerland, Ireland</summary><div class="list" id="world2"></div></details>
+    <details class="gulfd"><summary>Gulf markets: Saudi, Dubai, Abu Dhabi, Qatar, Kuwait</summary><div class="list" id="gulfl"></div></details></div>
 
-  ${secHead("🔎","What's behind the moves","Big stories that push whole groups of companies up or down. Tap one to see the chain reaction.")}
-  <div class="tiles" id="themes">${THEMES.slice(0,6).map(t=>themeTile(t,null)).join("")}</div>
-  <a class="go" href="#/themes" style="display:block;margin:2px 2px 10px">See all ${THEMES.length} themes →</a>
+  <div class="card" id="sectors"><h2>Where money moved this month</h2><p class="how">How each US industry did over the past month. When investors feel confident they buy growth (tech, shopping); when worried they buy "safe" industries (essentials, utilities, health).</p><div id="sec"><span class="spin"></span></div></div>
 
-  ${secHead("⭐","My watchlist","What you follow. 🔔 = new official announcement since you last looked.")}
-  <div id="wl" class="tiles"></div>
+  <div class="card"><h2>Commodities & currencies</h2><div class="list" id="ccl"><span class="spin"></span></div>
+    <details class="gulfd"><summary>Currencies</summary><div class="list" id="fxl"></div></details></div>
 
-  ${secHead("📬","New company announcements","Fresh official reports US-listed companies filed with the US regulator (the "+T("sec","SEC")+"). Often worth a look.")}
-  <div class="card"><div class="chips" id="ff">${Object.entries(FEEDS).map(([k,f],i)=>`<span class="chip ${i===0?"on":""}" data-k="${k}">${f.e} ${f.n}</span>`).join("")}</div>
-    <p class="how" id="ffhow"></p><div id="feed" class="list"><span class="spin"></span></div>
-    <div class="row" style="margin-top:8px"><button class="ghost" id="feedAI">🧠 Is there a pattern?</button></div><div id="feedOut" class="md"></div></div>
-
-  ${secHead("🛢️","Commodities & currencies","Raw materials and exchange rates.")}
-  <div class="tiles" id="cc"></div>
+  <div class="grid2">
+    <a class="card navcard" href="#/themes"><h2>Stories behind the moves</h2><p class="how">EVs & lithium, AI & chips, oil, gold, tariffs… see the chain reactions.</p><div class="go">Explore themes →</div></a>
+    <a class="card navcard" href="#/search"><h2>New company announcements</h2><p class="how">Fresh official filings: IPOs, big investors, warning signs, big deals.</p><div class="go">See what's new →</div></a>
+  </div>
   <div class="disc">Prices may be delayed. Public holidays aren't tracked yet. Research tool only — not investment advice.</div>`;
-  $("#mk").innerHTML = marketsHtml(st, null);
+  view.querySelectorAll("[data-ex]").forEach(el=>el.onclick=()=>exSheet(el.dataset.ex));
   $("#why").onclick = explainToday;
-  renderWatch(null);
-  loadFeed("ipo");
-  $("#ff").onclick = e => { const c=e.target.closest(".chip"); if(c) loadFeed(c.dataset.k); };
-  $("#feedAI").onclick = feedPattern;
-  const syms = [...EXCH.flatMap(x=>x.syms), "^VIX","^TNX","2222.SR", ...THEMES.map(t=>t.syms[0][0]), ...CC.map(c=>c[0]), ...WL().filter(w=>w.kind==="asset").map(w=>w.sym), ...WL().filter(w=>w.kind==="co"&&w.ticker).map(w=>w.ticker)];
-  const P = await perf(syms); TODAY.P=P;
-  if(!$("#mk")) return;
-  $("#mk").innerHTML = marketsHtml(st, P);
-  $("#themes").innerHTML = THEMES.slice(0,6).map(t=>themeTile(t,P)).join("");
-  const vix=P["^VIX"], tnx=P["^TNX"], oil=P["BZ=F"], ar=P["2222.SR"], tasi=firstOk(P,EXCH[0].syms);
-  $("#mood").innerHTML = vix ? `${gauge(vix.price)}<div style="font-size:20px;font-weight:800">${vixWord(vix.price).replace(/^./,c=>c.toUpperCase())} ${vix.price<15?"😌":vix.price<20?"🙂":vix.price<30?"😟":"😱"}</div><p class="how">How nervous big US investors are about price swings (fear gauge ${vix.price.toFixed(0)}). US mood often spreads to other markets.</p>` : '<span class="muted small">Not available</span>';
-  const ty = tnx ? (tnx.price>20?tnx.price/10:tnx.price) : null;
-  $("#gulf").innerHTML = `<div class="list">
-    ${tasi?`<a class="item" href="#/asset/${encodeURIComponent(tasi.sym)}"><span class="grow"><b>🇸🇦 Saudi market (TASI)</b><div class="small muted">${esc(exStatus(EXCH[0]).pill)}</div></span>${chg(tasi.d1)}</a>`:""}
-    ${oil?`<a class="item" href="#/theme/oil"><span class="grow"><b>🛢️ Oil (Brent) $${oil.price.toFixed(0)}</b><div class="small muted">${oil.d1>0.005?"Higher oil = more money for Gulf governments and Aramco":oil.d1<-0.005?"Lower oil = less money for Gulf governments and Aramco":"Oil steady — little pressure on Gulf markets"}</div></span>${chg(oil.d1)}</a>`:""}
-    ${ar?`<a class="item" href="#/asset/2222.SR"><span class="grow"><b>Saudi Aramco</b><div class="small muted">Biggest company in the Gulf</div></span>${chg(ar.d1)}</a>`:""}
-    ${ty!=null?`<div class="item"><span class="grow"><b>US 10-year bond rate</b><div class="small muted">The "safe" yearly return all investments are compared with. Gulf rates follow US rates because riyal & dirham are tied to the dollar.</div></span><b>${ty.toFixed(2)}%</b></div>`:""}</div>`;
-  $("#cc").innerHTML = CC.map(([s,n,d])=>{ const p=P[s]; return `<a class="tile" href="#/asset/${encodeURIComponent(s)}"><div class="h">${esc(n)}</div><div class="v">${p?chg(p.d1):"–"}</div><div class="d">${esc(d)}</div>${p?spark(p.spark):""}</a>`; }).join("");
-  renderWatch(P);
-  const withP = st.map(o=>({...o,p:firstOk(P,o.x.syms)})).filter(o=>o.p);
-  const ups=withP.filter(o=>o.p.d1>0.0005).length, downs=withP.filter(o=>o.p.d1<-0.0005).length, big=withP.slice().sort((a,b)=>Math.abs(b.p.d1)-Math.abs(a.p.d1))[0];
-  $("#story").innerHTML = withP.length ? `📊 Latest moves: <b>${ups} up</b>, <b>${downs} down</b>. Biggest: ${big.x.flag} ${big.x.name} <b>${big.p.d1>=0?"rose":"fell"} ${Math.abs(big.p.d1*100).toFixed(1)}%</b>.${vix?` Mood: <b>${vixWord(vix.price)}</b>.`:""}` : "Market data unavailable right now.";
+  renderWatchList(null);
+  const syms=[...WORLD.map(w=>w[0]), ...EXCH.filter(e=>e.group==="Gulf").flatMap(e=>e.syms), ...SECTORS.map(s=>s[0]), "^VIX","^TNX", ...CC.map(c=>c[0]), ...THEMES.map(t=>t.syms[0][0]), ...WL().map(w=>w.kind==="co"?w.ticker:w.sym).filter(Boolean)];
+  const P=await perf(syms); TODAY.P=P;
+  if(!$("#world")) return;
+  $("#verdict").textContent = verdict(P); $("#tline").textContent = todayLine(P) || "Markets data unavailable right now";
+  $("#world").innerHTML = WORLD.slice(0,5).map(w=>moverRow(w[0],w[1],w[2],w[3],P[w[0]],EXCH.find(e=>e.id===w[4]))).join("");
+  $("#world2").innerHTML = WORLD.slice(5).map(w=>moverRow(w[0],w[1],w[2],w[3],P[w[0]],EXCH.find(e=>e.id===w[4]))).join("");
+  setTimeout(()=>view.querySelectorAll("[data-ex]").forEach(el=>el.onclick=()=>exSheet(el.dataset.ex)),0);
+  $("#gulfl").innerHTML = EXCH.filter(e=>e.group==="Gulf").map(x=>{ const p=firstOk(P,x.syms); return moverRow(p?p.sym:x.syms[0], x.flag, x.name, x.ex, p, x); }).join("");
+  const ins=insights(P);
+  $("#ins").innerHTML = ins.length ? ins.map(i=>`<a class="icard" href="${i.l.startsWith("#/")?i.l:"javascript:void 0"}" ${i.l.startsWith("#/")?"":`onclick="document.querySelector('${i.l}').scrollIntoView({behavior:'smooth'});return false"`}><div class="ie">${i.e}</div><div><b>${esc(i.t)}</b><div class="small">${esc(i.x)}</div><div class="go">${esc(i.lt)} →</div></div></a>`).join("") : '<div class="card muted small">Not enough data for insights right now.</div>';
+  const sec=SECTORS.map(([s,e,n])=>({s,e,n,p:P[s]})).filter(o=>o.p).sort((a,b)=>b.p.m1-a.p.m1);
+  if(sec.length){ const mx=Math.max(...sec.map(o=>Math.abs(o.p.m1)))||1;
+    $("#sec").innerHTML = `<div class="says">Money moved <b>into ${sec[0].e} ${esc(sec[0].n)} (${sgnPct(sec[0].p.m1)})</b> and <b>out of ${sec[sec.length-1].e} ${esc(sec[sec.length-1].n)} (${sgnPct(sec[sec.length-1].p.m1)})</b>.</div>
+    ${(()=>{ const bar=o=>{const w=Math.abs(o.p.m1)/mx*50; return `<a class="bar" href="#/asset/${o.s}"><span class="bl">${o.e} ${esc(o.n)}</span><span class="bt"><span class="bz"></span><span class="bf ${o.p.m1>=0?"pos":"neg"}" style="${o.p.m1>=0?`left:50%;width:${w}%`:`right:50%;width:${w}%`}"></span></span><span class="bv ${o.p.m1>=0?"up":"down"}">${sgnPct(o.p.m1)}</span></a>`;};
+      return `<div class="bars">${[...sec.slice(0,3),...sec.slice(-3)].map(bar).join("")}</div><details class="gulfd"><summary>All ${sec.length} industries</summary><div class="bars">${sec.map(bar).join("")}</div></details>`; })()}
+    <div style="display:none">${sec.map(o=>{const w=Math.abs(o.p.m1)/mx*50; return `<a class="bar" href="#/asset/${o.s}"><span class="bl">${o.e} ${esc(o.n)}</span><span class="bt"><span class="bz"></span><span class="bf ${o.p.m1>=0?"pos":"neg"}" style="${o.p.m1>=0?`left:50%;width:${w}%`:`right:50%;width:${w}%`}"></span></span><span class="bv ${o.p.m1>=0?"up":"down"}">${sgnPct(o.p.m1)}</span></a>`;}).join("")}</div>`;
+  } else $("#sec").innerHTML='<span class="muted small">Not available</span>';
+  const ICON={"GC=F":"🥇","BZ=F":"🛢️","HG=F":"🟤","NG=F":"🔥"};
+  $("#ccl").innerHTML = CC.filter(c=>!c[0].endsWith("=X")).map(([s,n,d])=>moverRow(s, ICON[s]||"💱", n, d, P[s], null)).join("");
+  $("#fxl").innerHTML = CC.filter(c=>c[0].endsWith("=X")).map(([s,n,d])=>moverRow(s, "💱", n, d, P[s], null)).join("");
+  const vix=P["^VIX"];
+  $("#mood").innerHTML = vix ? `${gauge(vix.price)}<div style="font-size:19px;font-weight:800">${vixWord(vix.price).replace(/^./,c=>c.toUpperCase())} ${vix.price<15?"😌":vix.price<20?"🙂":vix.price<30?"😟":"😱"}</div><p class="how">Fear gauge ${vix.price.toFixed(0)} — below 15 calm, 15–20 normal, 20–30 nervous, 30+ fearful. US mood tends to spread worldwide.</p>` : '<span class="muted small">Not available</span>';
+  renderWatchList(P);
   const cached=LS.get("todayAI",{}); if(cached.date===new Date().toISOString().slice(0,10)) { $("#whyOut").style.display=""; $("#whyOut").innerHTML=md(cached.text)+srcList(cached.sources); }
 }
-function marketsHtml(st, P){
-  const block = (title, list) => {
-    const live=list.filter(o=>o.s.cls!=="closed"), closed=list.filter(o=>o.s.cls==="closed");
-    return `<div class="mgroup"><div class="mtitle">${title}</div>
-      ${live.length?`<div class="tiles">${live.map(o=>exTile(o.x,o.s,P?firstOk(P,o.x.syms):null,P)).join("")}</div>`:""}
-      ${closed.length?`<div class="closedrow">${closed.map(o=>{ const p=P?firstOk(P,o.x.syms):null; return `<button class="cchip" data-ex="${o.x.id}">${o.x.flag} ${esc(o.x.name)} ${p?chg(p.d1):""} <span class="muted small">· ${o.s.state==="weekend"?"weekend":"closed"}</span></button>`; }).join("")}</div>`:""}</div>`; };
-  const html = block("🌴 Gulf", st.filter(o=>o.x.group==="Gulf")) + block("🌍 Rest of the world", st.filter(o=>o.x.group!=="Gulf"));
-  setTimeout(()=>view.querySelectorAll("[data-ex]").forEach(el=>el.onclick=()=>exSheet(el.dataset.ex)),0);
-  return html;
+function renderWatchList(P){
+  const el=$("#wl"); if(!el) return; const w=WL();
+  if(!w.length){ el.innerHTML=`<p class="how">Nothing yet. Open any company, fund or market and tap ☆ to follow it here.</p><a class="go" href="#/home">Find something to follow →</a>`; return; }
+  const seen=LS.get("seen",{});
+  el.innerHTML = w.slice(0,6).map((it,i)=>{ const sym=it.kind==="co"?it.ticker:it.sym, p=P&&P[sym];
+    return `<a class="mrow" href="${it.kind==="co"?"#/company/"+it.cik:"#/asset/"+encodeURIComponent(it.sym)}"><span class="grow"><b>${esc(titleCase(it.name||sym))}</b> <span class="nbadge" id="wb${i}" style="display:none"></span><div class="small muted">${esc(sym||"")}</div></span><span class="mchg">${p?chg(p.d1):(P?"–":'<span class="spin"></span>')}</span></a>`; }).join("");
+  if(!P) return;
+  w.slice(0,6).forEach(async (it,i)=>{ if(it.kind!=="co") return; try{ const sub=await api("/sec/submissions/"+it.cik); const last=seen[Number(it.cik)]||new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+    const n=sub.filings.recent.filingDate.filter(d=>d>last).length; const b=$("#wb"+i); if(b&&n){ b.style.display=""; b.textContent=`🔔 ${n} new`; } }catch(e){} });
 }
+
 const TODAY = {};
 const CC = [["GC=F","Gold","Safe-haven metal"],["BZ=F","Oil (Brent)","World oil price"],["HG=F","Copper","Industry barometer"],["NG=F","Natural gas","US gas price"],["EURUSD=X","Euro → Dollar","Euro strength"],["USDCNY=X","Dollar → Yuan","China's currency"],["USDCHF=X","Dollar → Franc","Swiss franc"]];
 const secHead = (e,t,how) => `<div class="sechead"><h2>${e} ${esc(t)}</h2><p class="how">${how}</p></div>`;
@@ -934,21 +1042,21 @@ async function viewAsset(symRaw){
     : "A stock-market index is the average price of a group of big companies — a quick read on a whole country's market.";
   const theme = SEC_THEME[sym];
   view.innerHTML = `
-  <div class="card"><div class="row"><button class="star" id="astar" title="Follow">${isWatched({kind:"asset",sym})?"★":"☆"}</button><div class="grow"><h2 style="margin:0;font-size:19px">${esc(info.name)}</h2><div class="muted small">${esc(sym)} · ${esc(info.sub||"")}</div></div>
+  <div class="card"><div class="row"><button class="ghost followbtn" id="astar">${isWatched({kind:"asset",sym})?"★ Following":"☆ Follow"}</button><div class="grow"><h2 style="margin:0;font-size:19px">${esc(info.name)}</h2><div class="muted small">${esc(info.sub||"")}</div></div>
     <div style="text-align:right"><div style="font-size:20px;font-weight:700">${isBond?(bondYield(p1)).toFixed(2)+"%":money(M.price, isFx||isVix?"":M.currency)}</div>
     ${prev?`<div class="small" style="${moveColor(M.price/prev-1)}">${sgnPct(M.price/prev-1,2)} today</div>`:""}</div></div>
     <p class="how" style="margin-top:8px">${why}</p></div>
-  ${(!isBond&&!isVix&&!isFx)?`<div class="card"><h2>💵 If you had invested $1,000</h2><div class="chips" id="rg">${["1Y","5Y","10Y"].map((r,i)=>`<span class="chip ${i===1?"on":""}" data-r="${r}">${r}</span>`).join("")}</div><div id="lc"></div></div>`:""}
+  ${(!isBond&&!isVix&&!isFx)?`<div class="card"><h2>If you had invested $1,000</h2><div class="chips" id="rg">${["1Y","5Y","10Y"].map((r,i)=>`<span class="chip ${i===1?"on":""}" data-r="${r}">${r}</span>`).join("")}</div><div id="lc"></div></div>`:""}
   <div class="card"><h2>🌡️ Hot or cold?</h2>
-    <div class="tile ${tp.cls}" style="cursor:default"><div class="v">${esc(tp.verdict)}</div><div class="d">Compared with its own recent and long-term history</div></div>
+    <div class="tile ${tp.cls==="bad"?"ok":tp.cls}" style="cursor:default"><div class="v">${esc(tp.verdict)}</div><div class="d">Compared with its own recent and long-term history</div></div>
     <div class="list" style="margin-top:6px">${tp.factors.map(([k,t])=>`<div class="item"><span style="width:18px">${fIcon(k)}</span><span class="grow small">${t}</span></div>`).join("")}
-    <div class="item"><span style="width:18px">〰️</span><span class="grow small">Ride: <b>${volWord(st.vol)}</b> — prices typically swing about ±${Math.round(st.vol*100)}% in a year.</span></div></div>
+    <div class="item"><span style="width:18px">〰️</span><span class="grow small">How bumpy: <b>${volWord(st.vol)}</b> — the price typically swings up or down about ${Math.round(st.vol*100)}% over a year.</span></div></div>
     <p class="how">"Hot" means the price has risen faster than usual — not that it must fall. Prices can stay hot for a long time. ▲ = pricier than usual, ▼ = cheaper than usual.</p>
   </div>
-  <div class="card ai"><h2>🧠 Ask Claude</h2><div class="row"><button id="aW">Why is it moving?</button><button class="ghost" id="aE">Is this price sensible?</button>${theme?`<a class="btn ghost" id="aS" href="#/search">SEC trend</a>`:""}</div><div id="aOut" class="md"></div></div>
+  <div class="card ai"><h2>🧠 Ask Claude</h2><div class="row"><button id="aW">Why is it moving?</button><button class="ghost" id="aE">Is this price sensible?</button>${theme?`<a class="btn ghost" id="aS" href="#/search">Do companies talk about it more?</a>`:""}</div><div id="aOut" class="md"></div></div>
   <div class="disc">Prices may be delayed. Research tool only — not investment advice.</div>`;
-  $("#astar").onclick = () => { const on=toggleWatch({kind:"asset",sym,name:info.name}); $("#astar").textContent=on?"★":"☆"; };
-  const drawRange = R => { document.querySelectorAll("#rg .chip").forEach(c=>c.classList.toggle("on",c.dataset.r===R)); const pts=rangeSlice(daily,monthly,R); $("#lc").innerHTML = lineChart(pts,`Growth of $1,000 over ${R}`) + `<div class="says">${growthLine(pts)}</div>`; };
+  $("#astar").onclick = () => { const on=toggleWatch({kind:"asset",sym,name:info.name}); $("#astar").textContent=on?"★ Following":"☆ Follow"; };
+  const drawRange = R => { document.querySelectorAll("#rg .chip").forEach(c=>c.classList.toggle("on",c.dataset.r===R)); const pts=rangeSlice(daily,monthly,R); $("#lc").innerHTML = lineChart(pts,`Growth of $1,000 over ${R}`) + `<div class="says">${growthLine(pts, !isETF)}</div>`; };
   if($("#rg")){ $("#rg").onclick=e=>{const c=e.target.closest(".chip"); if(c) drawRange(c.dataset.r);}; drawRange("5Y"); }
   if(theme) $("#aS").onclick = () => { LS.set("lastSearch",{q:theme,forms:"10-K",s:"",e:""}); LS.set("autoTrend",true); };
   const facts = `Asset: ${info.name} (${sym}), type ${isETF?"ETF":info.group}. Price ${M.price} ${M.currency||""}. Today ${prev?sgnPct(M.price/prev-1,2):"n/a"}. 1-year return ${sgnPct(st.r1)}. Typical yearly return over ${st.yrs?Math.round(st.yrs):"?"} years ${sgnPct(st.typical)}. vs 200-day average ${sgnPct(st.vs200)}. Position in 1-year range ${st.pos52!=null?Math.round(st.pos52*100)+"%":"n/a"}. Share of past ${st.yrs?Math.round(st.yrs):"?"}-year monthly prices below today ${st.pct10!=null?Math.round(st.pct10*100)+"%":"n/a"}. Volatility ${Math.round(st.vol*100)}%/yr. App reading: ${tp.verdict}.`;
@@ -964,6 +1072,9 @@ function route(){
   const [r, a] = h.split("/");
   document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on", x.dataset.r===r || ((r==="company"||r==="guide"||r==="asset")&&x.dataset.r==="home")||(r==="theme"&&x.dataset.r==="themes")));
   window.scrollTo(0,0); view.onclick = null; $("#modal").innerHTML="";
+  const isRoot = ["today","themes","home","search","settings"].includes(r);
+  const bk=$("#back"); bk.style.display = isRoot ? "none" : "inline-block";
+  bk.onclick = e => { e.preventDefault(); if(history.length>1 && document.referrer!==location.href) history.back(); else location.hash="#/today"; };
   if(!cfg().worker && !["settings","guide"].includes(r)) return viewSettings(true);
   ({today:viewToday, themes:viewThemes, theme:()=>viewTheme(a), asset:()=>viewAsset(a), home:viewHome, company:()=>viewCompany(a), search:viewSearch, guide:viewGuide, settings:()=>viewSettings(false)}[r] || viewToday)();
 }
@@ -1048,7 +1159,7 @@ function renderCompany(){
   const Y = hasFin ? fin.years : [], S = hasFin ? fin.series : {}, D = hasFin ? fin.derived : {};
   const lastFY = Y[Y.length-1];
   const chartBlock = (title, obj, unit, termKey, how, name) => {
-    const c = barChart(title, Y, obj, unit); if(!c) return "";
+    const c = barChart(title, Y, obj, unit, null, 320); if(!c) return "";
     return `<div>${c}<div class="says">${trendSentence(name, Y, obj, unit)}</div><p class="how">${how} ${T(termKey,"What is this?")}</p></div>`;
   };
   const termOf = k => ({rev:"revenue"}[k] || k);
@@ -1227,7 +1338,11 @@ const PRESET_TERMS = ['"tariffs"','"export controls"','"sanctions"','"supply cha
 async function viewSearch(){
   const last = LS.get("lastSearch", {q:'"export controls"', forms:"", s:"", e:""});
   view.innerHTML = `
-  <div class="card"><h2>Search inside all filings</h2>
+  <div class="card"><h2>📬 New company announcements</h2><p class="how">Fresh official reports US-listed companies filed with the US regulator (the ${T("sec","SEC")}). Pick a group:</p>
+    <div class="chips" id="ff">${Object.entries(FEEDS).map(([k,f],i)=>`<span class="chip ${i===0?"on":""}" data-k="${k}">${f.e} ${f.n}</span>`).join("")}</div>
+    <p class="how" id="ffhow"></p><div id="feed" class="list"><span class="spin"></span></div>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="feedAI">🧠 Is there a pattern?</button></div><div id="feedOut" class="md"></div></div>
+  <div class="card"><h2>🔎 Search inside all filings</h2>
     <div class="muted small">Find which companies talk about a topic in their reports — and see if it's rising over the years. Put phrases in "quotes". Try one of these:</div>
     <label>Keywords</label><input id="sq" value="${esc(last.q)}">
     <div class="chips" id="pt">${PRESET_TERMS.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>
@@ -1240,6 +1355,7 @@ async function viewSearch(){
   </div>
   <div id="trend"></div><div id="sres"></div>`;
   $("#pt").onclick = e => { const c=e.target.closest(".chip"); if(c) $("#sq").value=c.textContent; };
+  loadFeed("ipo"); $("#ff").onclick = e => { const c=e.target.closest(".chip"); if(c) loadFeed(c.dataset.k); }; $("#feedAI").onclick = feedPattern;
   const params = () => { const p={q:$("#sq").value.trim(), forms:$("#sf").value, s:$("#ss").value, e:$("#se").value}; LS.set("lastSearch",p); return p; };
   $("#sgo").onclick = () => runSearch(params());
   $("#str").onclick = () => runTrend(params());
