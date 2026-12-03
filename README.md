@@ -11,6 +11,20 @@ There are two parts:
 - **app/**: the web app (PWA), hosted on GitHub Pages.
 - **worker/worker.js**: a Cloudflare Worker. It fetches SEC data and prices, and calls Claude. Your keys stay inside Cloudflare.
 
+## What's new in v5
+- **"Where money moved", now explained:** under the industry bars, **What this tells us** names the pattern. Examples: *Rotation inside tech*, *Commodity slump*, *Playing it safe*, *Lower rates helping*. Each pattern is linked to its drivers (oil, copper, rates, gold, mood).
+- **Trend or new?** Each top and bottom industry shows its move this month vs the 2 months before, tagged ➡️ continuing / 🔄 new shift / ✨ fresh move.
+- **"Why is this happening?"** Claude checks the month's news. Each industry also lists well-known companies (e.g. Media & internet = Meta, Google, Netflix).
+- **Deep theme pages:** every theme has:
+  - **How it works** (step by step)
+  - **Right now**, a 2×2 reading showing which of four situations today's data puts us in (e.g. yields vs shares: growth optimism / rate pressure / rate-cut hopes / fear)
+  - **Signals to watch**
+  - a fixed SEC chart that uses specific phrases in annual reports and warns when a phrase is too common
+- **Interest rates** adds the **bond seesaw** (yields ↑ = bond prices ↓), the **yield curve** (3-month, 5, 10 and 30-year rates; normal vs inverted), and rates shown in points (e.g. "4.31%, up 0.24 pts").
+- **Your own themes:** describe any story ("Saudi tourism", "obesity drugs") and **Build it with Claude**, or create one by hand. Edit or delete anytime.
+- **Your Today screen:** 📌 pin themes to Today, and choose which Today sections to show in **Settings → Customise your Today screen**.
+- **Flags** now display on Windows.
+
 ## What's new in v4
 - **Today, simplified and world-first:** a one-line verdict ("A quiet, mixed day"), live open/closed status for the US, Europe, China and Saudi, then the five main markets (US, US tech, Europe, China, Japan). Germany, UK, Switzerland and Ireland, and the Gulf markets, fold out underneath.
 - **"Worth knowing today":** up to 4 insight cards worked out from the data:
@@ -35,7 +49,7 @@ There are two parts:
 - **New company announcements:** fresh SEC filings grouped as *Joining the stock market (IPOs)*, *Big investors (5%+ stakes)*, *Warning signs* and *Big deals*. "Is there a pattern?" asks Claude which industries keep showing up.
 - The design was critiqued by a panel of three beginner-investor personas and revised (plain words, consistent colours, Gulf-first, shorter top section).
 
-### Updating from v3 (Worker unchanged)
+### Updating from v4 or v3 (Worker unchanged)
 Only the app changed: upload `app/index.html` and `app/sw.js` to GitHub and commit.
 
 ### Updating from v2
