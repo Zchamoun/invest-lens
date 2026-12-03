@@ -96,6 +96,35 @@ details summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0
 .hero{background:linear-gradient(135deg,var(--brand),#1f4f7a);color:#fff;border:0}
 .hero .muted{color:#cfe0f0}
 .hero .btn{background:#fff;color:var(--brand)}
+.hero2{background:linear-gradient(135deg,#0f2a43,#1d4f7c);color:#fff;border-radius:18px;padding:16px;margin-bottom:14px}
+.hero2 .btn{background:#fff;color:#0f2a43}
+.whybox{background:rgba(255,255,255,.96);color:#14202b;border-radius:12px;padding:10px 12px;margin-top:10px}
+.sechead{margin:18px 2px 8px}.sechead h2{margin:0;font-size:17px}.sechead .how{margin:2px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:6px}
+.tiles .tile{background:var(--card);display:flex;flex-direction:column;gap:3px;color:var(--ink);border-left-width:1px}
+.tile .go{font-size:12.5px;color:var(--accent);font-weight:600;margin-top:auto;padding-top:4px}
+.tile.ex.open{border-left:5px solid #16a34a}.tile.ex.pre{border-left:5px solid #d97706}.tile.ex.closed{border-left:5px solid #9aa5b1}
+.tile.theme.hot{background:linear-gradient(180deg,#fff4e6,var(--card) 60%)}.tile.theme.cold{background:linear-gradient(180deg,#e8f1fb,var(--card) 60%)}
+@media (prefers-color-scheme:dark){.tile.theme.hot{background:linear-gradient(180deg,#3a2510,var(--card) 60%)}.tile.theme.cold{background:linear-gradient(180deg,#10243a,var(--card) 60%)}}
+.tile .v{font-size:17px}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;align-self:flex-start;background:var(--chip);color:var(--muted)}
+.pill.open{background:#e6f4ea;color:#15803d}.pill.pre{background:#fff7e6;color:#b45309}
+@media (prefers-color-scheme:dark){.pill.open{background:#12301d;color:#4ade80}.pill.pre{background:#2a2110;color:#f0b429}}
+.up{color:#16a34a;font-weight:700}.down{color:var(--neg);font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.center{text-align:center}
+.nbadge{font-size:11px;background:#fde68a;color:#78350f;border-radius:999px;padding:1px 7px;font-weight:700;margin-left:4px}
+.herobig{font-size:20px;font-weight:800;margin:6px 0 4px}.heronext{font-size:14px;font-weight:500;opacity:.85}
+.herostory{font-size:14px;opacity:.95}
+.mgroup{margin-bottom:10px}.mtitle{font-size:13px;font-weight:700;color:var(--muted);margin:6px 2px}
+.closedrow{display:flex;flex-wrap:wrap;gap:6px}
+.cchip{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.flatv{color:var(--muted);font-weight:700}
+.wname{font-weight:700;font-size:14px}
+.tile.theme{border-left:1px solid var(--line)}.tile.theme.flat{background:var(--card)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chain .link{background:var(--chip);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600}
+.chain .arrow{color:var(--accent);font-weight:800}
 </style>
 </head>
 <body>
@@ -103,7 +132,8 @@ details summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0
 <main id="view"></main>
 <nav id="nav">
   <a href="#/today" data-r="today"><span>🌍</span>Today</a>
-  <a href="#/home" data-r="home"><span>🔍</span>Explore</a>
+  <a href="#/themes" data-r="themes"><span>🔎</span>Themes</a>
+  <a href="#/home" data-r="home"><span>🧭</span>Explore</a>
   <a href="#/search" data-r="search"><span>📑</span>Filings</a>
   <a href="#/settings" data-r="settings"><span>⚙️</span>Settings</a>
 </nav>
@@ -314,6 +344,11 @@ const GLOSS = {
   liab:["Total liabilities","Everything the company owes: loans, bonds, unpaid bills, leases, pensions.",""],
   eq:["Shareholders' equity","Assets minus liabilities — the part of the company that belongs to shareholders, on paper.","Negative equity means it owes more than it owns on paper. Sometimes that's due to big share buybacks (e.g. some large US firms), sometimes it's distress."],
   ltd:["Long-term debt","Loans and bonds due in more than a year.",""],
+  sec:["SEC","The US stock-market regulator. Every company listed in the US — including many Chinese and European ones — must publish official reports with it, free for anyone to read.",""],
+  ipo:["IPO","Initial public offering: when a private company first sells shares on the stock market so anyone can buy them.","IPOs can be exciting but risky — there's little history to judge them by."],
+  etf:["ETF","A fund you buy like a single share, but it holds many companies (or gold, bonds…). An easy way to own a whole market or theme in one go.",""],
+  opec:["OPEC+","A group of oil-producing countries (led by Saudi Arabia and Russia) that agree how much oil to pump. Pumping less usually pushes prices up.",""],
+  vix:["Fear gauge (VIX)","A number that shows how much big US investors expect stock prices to swing over the next month. Below 15 = calm, 15–20 = normal, 20–30 = nervous, above 30 = fearful.","High fear often comes with falling prices — but long-term investors sometimes see fearful moments as chances to buy at lower prices."],
   pe:["P/E — price-to-earnings","Share price ÷ yearly profit per share. In plain words: how many dollars you pay for each $1 of yearly profit.","There's no single 'right' P/E. Compare with the company's own history and with similar companies. Fast growers usually have higher P/Es. The US market's long-run average is roughly 15–20."],
   margin:["Margin","Profit as a % of revenue. A 20% net margin means 20 cents of profit from every dollar of sales.","Margins differ a lot by industry: software can be 30%+, supermarkets 2–3%. Compare with similar companies and with the company's own past."],
   growth:["Revenue growth","How much sales went up or down compared with the year before.",""],
@@ -342,7 +377,7 @@ document.addEventListener("click", e => {
   sheet(`<h2 style="margin:0 0 6px">${esc(g[0])}</h2><p>${esc(g[1])}</p>${g[2]?`<div class="says">💡 ${esc(g[2])}</div>`:""}`);
 });
 
-const FORM_NAMES = {"10-K":"Annual report","10-K/A":"Annual report (amended)","10-Q":"Quarterly report","8-K":"Major event","8-K/A":"Major event (amended)","20-F":"Annual report (foreign)","40-F":"Annual report (Canada)","6-K":"Company update (foreign)","4":"Insider trade","3":"New insider registered","5":"Insider annual summary","144":"Planned insider sale","DEF 14A":"Shareholder meeting & executive pay","DEFA14A":"Shareholder meeting materials","SC 13G":"Big shareholder (5%+, passive)","SC 13G/A":"Big shareholder update","SC 13D":"Big shareholder (5%+, active)","SC 13D/A":"Big shareholder update (active)","SCHEDULE 13G":"Big shareholder (5%+, passive)","SCHEDULE 13G/A":"Big shareholder update","SCHEDULE 13D":"Big shareholder (5%+, active)","S-1":"IPO prospectus","F-1":"IPO prospectus (foreign)","S-3":"Plan to sell shares/bonds","S-8":"Employee share plan","424B2":"Bond/note offering terms","424B5":"Share/bond offering terms","11-K":"Employee savings plan report","SD":"Conflict minerals report","ARS":"Annual report to shareholders","CORRESP":"Letter to the SEC","UPLOAD":"Letter from the SEC"};
+const FORM_NAMES = {"10-K":"Annual report","10-K/A":"Annual report (amended)","10-Q":"Quarterly report","8-K":"Major event","8-K/A":"Major event (amended)","20-F":"Annual report (foreign)","40-F":"Annual report (Canada)","6-K":"Company update (foreign)","4":"Insider trade","3":"New insider registered","5":"Insider annual summary","144":"Planned insider sale","DEF 14A":"Shareholder meeting & executive pay","DEFA14A":"Shareholder meeting materials","SC 13G":"Big shareholder (5%+, passive)","SC 13G/A":"Big shareholder update","SC 13D":"Big shareholder (5%+, active)","SC 13D/A":"Big shareholder update (active)","SCHEDULE 13G":"Big shareholder (5%+, passive)","SCHEDULE 13G/A":"Big shareholder update","SCHEDULE 13D":"Big investor bought 5%+ and wants a say","S-1":"Plans to join the stock market (IPO)","F-1":"Foreign company plans to join the US stock market (IPO)","S-3":"Plan to sell shares/bonds","S-8":"Employee share plan","424B2":"Bond/note offering terms","424B5":"Share/bond offering terms","11-K":"Employee savings plan report","SD":"Conflict minerals report","ARS":"Annual report to shareholders","CORRESP":"Letter to the SEC","UPLOAD":"Letter from the SEC"};
 const formName = f => FORM_NAMES[f] || f;
 
 const cagr = (a,b,n) => (a>0 && b>0 && n>0) ? Math.pow(b/a,1/n)-1 : null;
@@ -431,6 +466,7 @@ function owesBar(fin, sub){
 
 /* ================= Prices: catalogue of non-company assets ================= */
 const ASSETS = {
+  Gulf: [["^TASI.SR","Saudi market (TASI)","All Saudi-listed companies"],["2222.SR","Saudi Aramco","World's biggest oil company"],["1120.SR","Al Rajhi Bank","Largest Islamic bank"],["2010.SR","SABIC","Chemicals"],["7010.SR","stc","Saudi telecom"],["1211.SR","Ma'aden","Mining: gold, phosphate, aluminium"],["EMAAR.AE","Emaar Properties","Dubai property (Burj Khalifa)"],["KSA","Saudi Arabia ETF","US-listed fund of Saudi stocks"],["UAE","UAE ETF","US-listed fund of UAE stocks"],["QAT","Qatar ETF","US-listed fund of Qatari stocks"]],
   Indices: [["^GSPC","S&P 500","US — 500 biggest companies"],["^IXIC","Nasdaq","US — tech-heavy"],["^STOXX50E","Euro Stoxx 50","Eurozone — 50 leaders"],["^GDAXI","DAX","Germany — 40 biggest"],["^SSMI","SMI","Switzerland — 20 biggest"],["^ISEQ","ISEQ","Ireland"],["^HSI","Hang Seng","Hong Kong / China"],["000001.SS","Shanghai Composite","Mainland China"]],
   Mood: [["^VIX","Fear gauge (VIX)","How nervous US investors are"],["^TNX","US 10-year bond","What a safe US government loan pays a year"]],
   Commodities: [["GC=F","Gold","Safe-haven metal"],["SI=F","Silver","Precious & industrial metal"],["BZ=F","Brent oil","World oil price"],["CL=F","WTI oil","US oil price"],["NG=F","Natural gas","US gas price"],["HG=F","Copper","Barometer of industry"],["ZW=F","Wheat","Food staple"]],
@@ -594,42 +630,285 @@ function valuation(fin, monthly, price, pxCur, splits, bond, sub, tiles){
   return out;
 }
 
-/* ================= Today ================= */
-async function viewToday(){
-  view.innerHTML = loading("Checking the markets…");
-  const groups=["Indices","Mood","Commodities","Currencies"];
-  const syms=groups.flatMap(g=>ASSETS[g].map(a=>a[0]));
-  let Q; try{ Q=(await api("/px/quotes?symbols="+encodeURIComponent(syms.join(",")))).quotes; }catch(e){ view.innerHTML=errBox(e); return; }
-  const q = s => Q.find(x=>x.symbol===s)||{};
-  const idx = ASSETS.Indices.map(a=>({...a, ...q(a[0])})).filter(x=>x.change!=null);
-  const up = idx.filter(x=>x.change>0).length, big = idx.slice().sort((a,b)=>Math.abs(b.change)-Math.abs(a.change))[0];
-  const vix=q("^VIX").price, tnx=bondYield({meta:q("^TNX")});
-  const sentence = idx.length ? `${up===idx.length?`All ${idx.length} stock markets we follow rose`:up===0?`All ${idx.length} stock markets we follow fell`:`${up} of the ${idx.length} stock markets we follow rose`}. ${big?`Biggest move: <b>${esc(big[1])} ${sgnPct(big.change)}</b>. `:""}${vix?`Investors look <b>${vixWord(vix)}</b> (fear gauge ${vix.toFixed(1)}).`:""}` : "Markets data unavailable right now.";
-  const row = (a) => { const x=q(a[0]); const g=ASSET_INFO[a[0]].group;
-    let right;
-    if(a[0]==="^VIX") right = x.price!=null?`<b>${x.price.toFixed(1)}</b> · ${vixWord(x.price)}`:"–";
-    else if(a[0]==="^TNX") right = tnx!=null?`<b>${tnx.toFixed(2)}%</b> a year`:"–";
-    else right = `<span style="${moveColor(x.change)}"><b>${x.change==null?"–":(x.change>=0?"▲ ":"▼ ")+sgnPct(x.change)}</b></span> <span class="muted small">${moveWord(x.change,g)}</span>`;
-    return `<a class="item" href="#/asset/${encodeURIComponent(a[0])}"><span class="grow"><b>${esc(a[1])}</b><div class="small muted">${esc(a[2])}</div></span><span style="text-align:right">${right}</span></a>`; };
-  const cached = LS.get("todayAI",{});
-  const today = new Date().toISOString().slice(0,10);
-  view.innerHTML = `
-  <div class="card hero"><h2 style="font-size:19px">Today in one sentence</h2><div style="font-size:15px">${sentence}</div>
-    <div class="row" style="margin-top:10px"><button class="btn" id="why">Why did markets move? 🧠</button></div></div>
-  <div class="card ai" id="whyCard" style="${cached.date===today?"":"display:none"}"><div id="whyOut" class="md">${cached.date===today?md(cached.text)+srcList(cached.sources):""}</div></div>
-  <div class="card"><h2>📈 Stock markets</h2><div class="list">${ASSETS.Indices.map(row).join("")}</div><p class="how">Each line is a stock-market index — the average price of a country's biggest companies. Tap one to see if it's running hot or cold.</p></div>
-  <div class="card"><h2>🌡️ Market mood</h2><div class="list">${ASSETS.Mood.map(row).join("")}</div><p class="how">Fear gauge: below 15 calm, 15–20 normal, 20–30 nervous, above 30 fearful. The bond yield is the "safe" return every investment is compared with — when it rises, shares often look less attractive.</p></div>
-  <div class="card"><h2>🛢️ Commodities</h2><div class="list">${ASSETS.Commodities.map(row).join("")}</div></div>
-  <div class="card"><h2>💱 Currencies</h2><div class="list">${ASSETS.Currencies.map(row).join("")}</div><p class="how">The UAE dirham and Saudi riyal are pegged to the US dollar, so dollar moves are your moves.</p></div>
-  <div class="disc">Prices may be delayed. Research tool only — not investment advice.</div>`;
-  $("#why").onclick = async () => {
-    const c=$("#whyCard"), o=$("#whyOut"); c.style.display=""; o.innerHTML=`<p><span class="spin"></span>Claude is checking today's news…</p>`;
-    const data = syms.map(s=>{const x=q(s);return `${(ASSET_INFO[s]||{}).name||s}: ${x.price??"–"} (${x.change==null?"n/a":sgnPct(x.change,2)} today)`;}).join("\n");
-    const prompt = `Today is ${today}. Market moves today:\n${data}\n\nThe reader is a beginner investor. Search the news and explain in plain words: (1) Today in one sentence; (2) the 2–4 main reasons markets moved, each linked to the specific markets above; (3) any geopolitical or economic events behind it; (4) what a long-term beginner should take from today (usually: one day matters little). Keep it under 250 words. Name your sources with dates.`;
-    try{ const r=await api("/ai",{body:{prompt,max_tokens:1500,web:true}}); LS.set("todayAI",{date:today,text:r.text,sources:r.sources}); o.innerHTML=md(r.text)+srcList(r.sources); }
-    catch(e){ o.innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`; }
-  };
+/* ================= Market clock: which exchanges are open, and why ================= */
+const EXCH = [
+  {id:"sa", flag:"🇸🇦", name:"Saudi Arabia", ex:"Tadawul", city:"Riyadh", tz:"Asia/Riyadh", days:[0,1,2,3,4], dayTxt:"Sunday to Thursday", ses:[["10:00","15:00"]], syms:["^TASI.SR","KSA"], group:"Gulf"},
+  {id:"dxb", flag:"🇦🇪", name:"Dubai", ex:"DFM", city:"Dubai", tz:"Asia/Dubai", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["10:00","15:00"]], syms:["^DFMGI","DFMGI.AE","UAE"], group:"Gulf"},
+  {id:"adx", flag:"🇦🇪", name:"Abu Dhabi", ex:"ADX", city:"Abu Dhabi", tz:"Asia/Dubai", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["10:00","15:00"]], syms:["^FTFADGI","FADGI.AD"], group:"Gulf"},
+  {id:"qa", flag:"🇶🇦", name:"Qatar", ex:"QSE", city:"Doha", tz:"Asia/Qatar", days:[0,1,2,3,4], dayTxt:"Sunday to Thursday", ses:[["09:30","13:15"]], syms:["^GNRI.QA","QAT"], group:"Gulf"},
+  {id:"kw", flag:"🇰🇼", name:"Kuwait", ex:"Boursa Kuwait", city:"Kuwait City", tz:"Asia/Kuwait", days:[0,1,2,3,4], dayTxt:"Sunday to Thursday", ses:[["09:00","12:40"]], syms:["^BKP"], group:"Gulf"},
+  {id:"us", flag:"🇺🇸", name:"United States", ex:"NYSE & Nasdaq", city:"New York", tz:"America/New_York", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["09:30","16:00"]], syms:["^GSPC"], group:"World"},
+  {id:"de", flag:"🇩🇪", name:"Germany", ex:"Frankfurt (DAX)", city:"Frankfurt", tz:"Europe/Berlin", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["09:00","17:30"]], syms:["^GDAXI"], group:"World"},
+  {id:"ch", flag:"🇨🇭", name:"Switzerland", ex:"SIX (SMI)", city:"Zurich", tz:"Europe/Zurich", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["09:00","17:30"]], syms:["^SSMI"], group:"World"},
+  {id:"ie", flag:"🇮🇪", name:"Ireland", ex:"Euronext Dublin", city:"Dublin", tz:"Europe/Dublin", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["08:00","16:30"]], syms:["^ISEQ"], group:"World"},
+  {id:"hk", flag:"🇭🇰", name:"Hong Kong", ex:"HKEX (Hang Seng)", city:"Hong Kong", tz:"Asia/Hong_Kong", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["09:30","12:00"],["13:00","16:00"]], syms:["^HSI"], group:"World"},
+  {id:"cn", flag:"🇨🇳", name:"China", ex:"Shanghai", city:"Shanghai", tz:"Asia/Shanghai", days:[1,2,3,4,5], dayTxt:"Monday to Friday", ses:[["09:30","11:30"],["13:00","15:00"]], syms:["000001.SS"], group:"World"},
+];
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], WDL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function tzParts(tz, d){ const p={}; new Intl.DateTimeFormat("en-US",{timeZone:tz,weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d||new Date()).forEach(x=>p[x.type]=x.value); let h=+p.hour; if(h===24)h=0; return {wd:WD.indexOf(p.weekday), min:h*60+(+p.minute), hhmm:`${String(h).padStart(2,"0")}:${p.minute}`}; }
+const toMin = s => { const [h,m]=s.split(":").map(Number); return h*60+m; };
+function exState(x, d){
+  const t=tzParts(x.tz,d), S=x.ses.map(s=>[toMin(s[0]),toMin(s[1])]);
+  if(x.days.includes(t.wd)){
+    for(const [a,b] of S) if(t.min>=a && t.min<b) return {state:"open", left:b-t.min, t};
+    if(t.min<S[0][0]) return {state:"pre", left:S[0][0]-t.min, t};
+    if(S.length>1 && t.min>=S[0][1] && t.min<S[1][0]) return {state:"break", left:S[1][0]-t.min, t};
+    return {state:"after", t};
+  }
+  return {state:"weekend", t};
 }
+function minsToOpen(x){ const now=Date.now(); for(let i=1;i<=8*96;i++){ if(exState(x,new Date(now+i*15*60000)).state==="open") return i*15; } return null; }
+const dur = m => m==null?"":m<60?`${m} min`:m<1440?`${Math.floor(m/60)}h${m%60?" "+(m%60)+"m":""}`:`${Math.floor(m/1440)}d ${Math.floor((m%1440)/60)}h`;
+const hoursTxt = x => x.ses.map(s=>`${s[0]}–${s[1]}`).join(" and ");
+function exStatus(x){
+  const s=exState(x), t=s.t;
+  if(s.state==="open") return {...s, cls:"open", pill:`Open · closes in ${dur(s.left)}`, why:`It's ${t.hhmm} in ${x.city}. ${x.ex} trades ${hoursTxt(x)} local time, so prices are moving right now.`};
+  if(s.state==="pre") return {...s, cls:"pre", pill:`Opens in ${dur(s.left)}`, why:`It's ${t.hhmm} in ${x.city} — the market hasn't opened yet (it opens at ${x.ses[0][0]}). The numbers shown are from the last trading day.`};
+  if(s.state==="break") return {...s, cls:"pre", pill:`Lunch break · back in ${dur(s.left)}`, why:`${x.name} pauses trading at midday (${x.ses[0][1]}–${x.ses[1][0]} local time). It's ${t.hhmm} in ${x.city}.`};
+  const m=minsToOpen(x);
+  if(s.state==="weekend") return {...s, cls:"closed", pill:`Weekend · opens in ${dur(m)}`, why:`It's ${WDL[t.wd]} in ${x.city}. ${x.ex} trades ${x.dayTxt}, so it's closed today. The numbers shown are from the last trading day.`};
+  return {...s, cls:"closed", pill:`Closed for today · opens in ${dur(m)}`, why:`Trading ended at ${x.ses[x.ses.length-1][1]} ${x.city} time (it's ${t.hhmm} there now). The numbers shown are today's final moves.`};
+}
+
+/* ================= Themes: what's behind the moves ================= */
+const THEMES = [
+  {id:"ev", e:"🔋", name:"Electric cars & lithium", why:"More electric cars need more batteries — and batteries need lithium, nickel and copper.", chain:["People buy EVs","Batteries needed","Lithium & metal miners"], syms:[["LIT","Lithium & battery ETF"],["ALB","Albemarle — lithium miner"],["TSLA","Tesla — EV maker"],["HG=F","Copper"]], q:'"lithium"'},
+  {id:"ai", e:"🤖", name:"AI & chips", why:"AI tools run in huge data centers packed with chips that use lots of electricity.", chain:["AI apps grow","Data centers built","Chips & power demand"], syms:[["SMH","Chip makers ETF"],["NVDA","Nvidia — AI chips"],["MSFT","Microsoft — cloud & AI"]], q:'"artificial intelligence"'},
+  {id:"oil", e:"🛢️", name:"Oil & OPEC+", why:"Oil prices drive Gulf government budgets, Aramco's profits, petrol prices and inflation worldwide.", chain:["OPEC+ decides output","Oil price","Gulf budgets & energy firms"], syms:[["BZ=F","Brent oil"],["2222.SR","Saudi Aramco"],["XLE","US energy companies ETF"]], q:'"oil prices"'},
+  {id:"gcc", e:"🏗️", name:"Gulf growth (Vision 2030)", why:"Saudi Arabia and the UAE are spending big to grow tourism, finance, industry and property beyond oil.", chain:["Government plans","Giga-projects & tourism","Banks, builders, property"], syms:[["^TASI.SR","Saudi market"],["1120.SR","Al Rajhi Bank"],["EMAAR.AE","Emaar Properties"],["KSA","Saudi ETF (US)"]], q:'"Saudi Arabia" expansion'},
+  {id:"gold", e:"🥇", name:"Gold & safe havens", why:"When people worry (wars, inflation, crises) they buy gold and safe government bonds.", chain:["Worry rises","Money seeks safety","Gold & bonds up"], syms:[["GC=F","Gold"],["^VIX","Fear gauge"],["TLT","Long US government bonds"]], q:'"gold prices"'},
+  {id:"trade", e:"🚢", name:"Tariffs & trade", why:"Taxes on imports raise costs and push companies to move factories and suppliers.", chain:["Tariffs announced","Costs rise","Supply chains move"], syms:[["MCHI","China stocks ETF"],["EWG","Germany stocks ETF"],["KWEB","China internet ETF"]], q:'"tariffs"'},
+  {id:"rates", e:"🏦", name:"Interest rates", why:"Rates set the cost of borrowing. Lower rates usually help property and growth companies.", chain:["Central banks decide","Loans cheaper/dearer","Property & growth stocks"], syms:[["^TNX","US 10-year rate"],["TLT","Long US bonds"],["VNQ","US property ETF"]], q:'"interest rates" refinancing'},
+  {id:"grid", e:"⚡", name:"Power & copper", why:"Data centers and EVs need far more electricity — grids need copper and new power plants.", chain:["More power needed","Grids & plants built","Copper & utilities"], syms:[["HG=F","Copper"],["FCX","Freeport — copper miner"],["XLU","US utilities ETF"]], q:'"power demand" "data center"'},
+  {id:"defense", e:"🛡️", name:"Defense spending", why:"Wars and tensions push governments (especially in Europe) to spend more on defense.", chain:["Conflict & tension","Bigger defense budgets","Defense manufacturers"], syms:[["ITA","US defense ETF"],["RHM.DE","Rheinmetall (Germany)"],["LMT","Lockheed Martin"]], q:'"defense spending"'},
+];
+const heatOf = m3 => m3==null?{t:"No data",c:"na",e:"⚪"}: m3>0.10?{t:"Rising fast",c:"hot",e:"🚀"}: m3>0.04?{t:"Rising",c:"hot",e:"↗️"}: m3<-0.10?{t:"Falling fast",c:"cold",e:"🔻"}: m3<-0.04?{t:"Falling",c:"cold",e:"↘️"}:{t:"Little change",c:"flat",e:"➖"};
+
+/* ================= Shared helpers ================= */
+async function perf(list){
+  const uniq=[...new Set(list)], out={};
+  for(let i=0;i<uniq.length;i+=12){
+    const chunk=uniq.slice(i,i+12);
+    try{ const r=await api("/px/perf?symbols="+encodeURIComponent(chunk.join(","))); r.perf.forEach(p=>{ if(!p.error) out[p.symbol]=p; }); }catch(e){}
+  }
+  return out;
+}
+const firstOk = (P, syms) => { for(const s of syms) if(P[s]) return {sym:s, ...P[s]}; return null; };
+function spark(vals, w=90, h=26){
+  if(!vals||vals.length<2) return "";
+  const mx=Math.max(...vals), mn=Math.min(...vals), sp=(mx-mn)||1;
+  const d=vals.map((v,i)=>`${i?"L":"M"}${(i*(w-2)/(vals.length-1)+1).toFixed(1)},${(h-2-(v-mn)/sp*(h-4)).toFixed(1)}`).join("");
+  const up=vals[vals.length-1]>=vals[0];
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--accent)" stroke-opacity=".7" stroke-width="1.6"/></svg>`;
+}
+const chg = (v, words) => v==null?'<span class="muted">–</span>': Math.abs(v)<0.0005?'<span class="flatv">● 0.0%</span>':`<span class="${v>=0?"up":"down"}">${v>=0?"▲ +":"▼ −"}${Math.abs(v*100).toFixed(Math.abs(v)<0.1?1:0)}%</span>${words?` <span class="muted small">${moveWord(v,"")}</span>`:""}`;
+function gauge(v){
+  const val=Math.max(10,Math.min(40,v||20)), a=Math.PI*(1-(val-10)/30);
+  const cx=110, cy=100, r=80, x=cx+r*Math.cos(a), y=cy-r*Math.sin(a);
+  const arc=(f,t,c)=>{ const a1=Math.PI*(1-f), a2=Math.PI*(1-t); return `<path d="M${cx+r*Math.cos(a1)},${cy-r*Math.sin(a1)} A${r},${r} 0 0 1 ${cx+r*Math.cos(a2)},${cy-r*Math.sin(a2)}" stroke="${c}" stroke-width="14" fill="none"/>`; };
+  return `<svg viewBox="0 0 220 120" width="100%" style="max-width:260px" role="img" aria-label="Fear gauge ${val}">
+    ${arc(0,0.165,"#16a34a")}${arc(0.175,0.33,"#84cc16")}${arc(0.34,0.66,"#f59e0b")}${arc(0.67,1,"#dc2626")}
+    <line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/>
+    <text x="22" y="117" font-size="10" fill="var(--muted)">Calm</text><text x="198" y="117" font-size="10" text-anchor="end" fill="var(--muted)">Fearful</text></svg>`;
+}
+/* watchlist: companies {kind:"co",cik,ticker,name} and assets {kind:"asset",sym,name} */
+const WL = () => LS.get("watch",[]).map(w=>w.kind?w:{kind:"co",...w});
+function toggleWatch(item){ let w=WL(); const k=x=>x.kind==="co"?"c"+Number(x.cik):"a"+x.sym; const has=w.some(x=>k(x)===k(item)); w = has? w.filter(x=>k(x)!==k(item)) : [...w,item]; LS.set("watch",w); return !has; }
+const isWatched = item => WL().some(x=> item.kind==="co" ? Number(x.cik)===Number(item.cik) : x.sym===item.sym);
+
+/* ================= Today dashboard ================= */
+async function viewToday(){
+  const now=new Date(), hr=now.getHours();
+  const greet = hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
+  const st = EXCH.map(x=>({x, s:exStatus(x)}));
+  const open = st.filter(o=>o.s.cls==="open"), soon = st.filter(o=>o.s.cls!=="open").map(o=>({...o,m:o.s.state==="pre"?o.s.left:minsToOpen(o.x)})).sort((a,b)=>a.m-b.m)[0];
+  view.innerHTML = `
+  <div class="hero2"><div class="small" style="opacity:.8">${greet} · ${now.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"})}, ${now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</div>
+    <div class="herobig">${open.length?`🟢 Open now: ${open.map(o=>o.x.flag).join(" ")}`:"😴 All markets closed"}${soon?` <span class="heronext">· next: ${soon.x.flag} in ${dur(soon.m)}</span>`:""}</div>
+    <div id="story" class="herostory"><span class="spin"></span>Reading today's markets…</div>
+    <button class="btn" id="why" style="margin-top:12px">🧠 What's happening today? Explain simply</button>
+    <div id="whyOut" class="md whybox" style="display:none"></div></div>
+
+  <div class="grid2">
+    <div class="card"><h2>🌡️ US investor mood ${T("vix","what's this?")}</h2><div id="mood" class="center"><span class="spin"></span></div></div>
+    <div class="card"><h2>🌴 Gulf corner</h2><div id="gulf"><span class="spin"></span></div></div>
+  </div>
+
+  ${secHead("🌍","Stock markets","Each one is the average price of a country's biggest companies. Tap any market to see why it's open or closed.")}
+  <div id="mk"></div>
+
+  ${secHead("🔎","What's behind the moves","Big stories that push whole groups of companies up or down. Tap one to see the chain reaction.")}
+  <div class="tiles" id="themes">${THEMES.slice(0,6).map(t=>themeTile(t,null)).join("")}</div>
+  <a class="go" href="#/themes" style="display:block;margin:2px 2px 10px">See all ${THEMES.length} themes →</a>
+
+  ${secHead("⭐","My watchlist","What you follow. 🔔 = new official announcement since you last looked.")}
+  <div id="wl" class="tiles"></div>
+
+  ${secHead("📬","New company announcements","Fresh official reports US-listed companies filed with the US regulator (the "+T("sec","SEC")+"). Often worth a look.")}
+  <div class="card"><div class="chips" id="ff">${Object.entries(FEEDS).map(([k,f],i)=>`<span class="chip ${i===0?"on":""}" data-k="${k}">${f.e} ${f.n}</span>`).join("")}</div>
+    <p class="how" id="ffhow"></p><div id="feed" class="list"><span class="spin"></span></div>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="feedAI">🧠 Is there a pattern?</button></div><div id="feedOut" class="md"></div></div>
+
+  ${secHead("🛢️","Commodities & currencies","Raw materials and exchange rates.")}
+  <div class="tiles" id="cc"></div>
+  <div class="disc">Prices may be delayed. Public holidays aren't tracked yet. Research tool only — not investment advice.</div>`;
+  $("#mk").innerHTML = marketsHtml(st, null);
+  $("#why").onclick = explainToday;
+  renderWatch(null);
+  loadFeed("ipo");
+  $("#ff").onclick = e => { const c=e.target.closest(".chip"); if(c) loadFeed(c.dataset.k); };
+  $("#feedAI").onclick = feedPattern;
+  const syms = [...EXCH.flatMap(x=>x.syms), "^VIX","^TNX","2222.SR", ...THEMES.map(t=>t.syms[0][0]), ...CC.map(c=>c[0]), ...WL().filter(w=>w.kind==="asset").map(w=>w.sym), ...WL().filter(w=>w.kind==="co"&&w.ticker).map(w=>w.ticker)];
+  const P = await perf(syms); TODAY.P=P;
+  if(!$("#mk")) return;
+  $("#mk").innerHTML = marketsHtml(st, P);
+  $("#themes").innerHTML = THEMES.slice(0,6).map(t=>themeTile(t,P)).join("");
+  const vix=P["^VIX"], tnx=P["^TNX"], oil=P["BZ=F"], ar=P["2222.SR"], tasi=firstOk(P,EXCH[0].syms);
+  $("#mood").innerHTML = vix ? `${gauge(vix.price)}<div style="font-size:20px;font-weight:800">${vixWord(vix.price).replace(/^./,c=>c.toUpperCase())} ${vix.price<15?"😌":vix.price<20?"🙂":vix.price<30?"😟":"😱"}</div><p class="how">How nervous big US investors are about price swings (fear gauge ${vix.price.toFixed(0)}). US mood often spreads to other markets.</p>` : '<span class="muted small">Not available</span>';
+  const ty = tnx ? (tnx.price>20?tnx.price/10:tnx.price) : null;
+  $("#gulf").innerHTML = `<div class="list">
+    ${tasi?`<a class="item" href="#/asset/${encodeURIComponent(tasi.sym)}"><span class="grow"><b>🇸🇦 Saudi market (TASI)</b><div class="small muted">${esc(exStatus(EXCH[0]).pill)}</div></span>${chg(tasi.d1)}</a>`:""}
+    ${oil?`<a class="item" href="#/theme/oil"><span class="grow"><b>🛢️ Oil (Brent) $${oil.price.toFixed(0)}</b><div class="small muted">${oil.d1>0.005?"Higher oil = more money for Gulf governments and Aramco":oil.d1<-0.005?"Lower oil = less money for Gulf governments and Aramco":"Oil steady — little pressure on Gulf markets"}</div></span>${chg(oil.d1)}</a>`:""}
+    ${ar?`<a class="item" href="#/asset/2222.SR"><span class="grow"><b>Saudi Aramco</b><div class="small muted">Biggest company in the Gulf</div></span>${chg(ar.d1)}</a>`:""}
+    ${ty!=null?`<div class="item"><span class="grow"><b>US 10-year bond rate</b><div class="small muted">The "safe" yearly return all investments are compared with. Gulf rates follow US rates because riyal & dirham are tied to the dollar.</div></span><b>${ty.toFixed(2)}%</b></div>`:""}</div>`;
+  $("#cc").innerHTML = CC.map(([s,n,d])=>{ const p=P[s]; return `<a class="tile" href="#/asset/${encodeURIComponent(s)}"><div class="h">${esc(n)}</div><div class="v">${p?chg(p.d1):"–"}</div><div class="d">${esc(d)}</div>${p?spark(p.spark):""}</a>`; }).join("");
+  renderWatch(P);
+  const withP = st.map(o=>({...o,p:firstOk(P,o.x.syms)})).filter(o=>o.p);
+  const ups=withP.filter(o=>o.p.d1>0.0005).length, downs=withP.filter(o=>o.p.d1<-0.0005).length, big=withP.slice().sort((a,b)=>Math.abs(b.p.d1)-Math.abs(a.p.d1))[0];
+  $("#story").innerHTML = withP.length ? `📊 Latest moves: <b>${ups} up</b>, <b>${downs} down</b>. Biggest: ${big.x.flag} ${big.x.name} <b>${big.p.d1>=0?"rose":"fell"} ${Math.abs(big.p.d1*100).toFixed(1)}%</b>.${vix?` Mood: <b>${vixWord(vix.price)}</b>.`:""}` : "Market data unavailable right now.";
+  const cached=LS.get("todayAI",{}); if(cached.date===new Date().toISOString().slice(0,10)) { $("#whyOut").style.display=""; $("#whyOut").innerHTML=md(cached.text)+srcList(cached.sources); }
+}
+function marketsHtml(st, P){
+  const block = (title, list) => {
+    const live=list.filter(o=>o.s.cls!=="closed"), closed=list.filter(o=>o.s.cls==="closed");
+    return `<div class="mgroup"><div class="mtitle">${title}</div>
+      ${live.length?`<div class="tiles">${live.map(o=>exTile(o.x,o.s,P?firstOk(P,o.x.syms):null,P)).join("")}</div>`:""}
+      ${closed.length?`<div class="closedrow">${closed.map(o=>{ const p=P?firstOk(P,o.x.syms):null; return `<button class="cchip" data-ex="${o.x.id}">${o.x.flag} ${esc(o.x.name)} ${p?chg(p.d1):""} <span class="muted small">· ${o.s.state==="weekend"?"weekend":"closed"}</span></button>`; }).join("")}</div>`:""}</div>`; };
+  const html = block("🌴 Gulf", st.filter(o=>o.x.group==="Gulf")) + block("🌍 Rest of the world", st.filter(o=>o.x.group!=="Gulf"));
+  setTimeout(()=>view.querySelectorAll("[data-ex]").forEach(el=>el.onclick=()=>exSheet(el.dataset.ex)),0);
+  return html;
+}
+const TODAY = {};
+const CC = [["GC=F","Gold","Safe-haven metal"],["BZ=F","Oil (Brent)","World oil price"],["HG=F","Copper","Industry barometer"],["NG=F","Natural gas","US gas price"],["EURUSD=X","Euro → Dollar","Euro strength"],["USDCNY=X","Dollar → Yuan","China's currency"],["USDCHF=X","Dollar → Franc","Swiss franc"]];
+const secHead = (e,t,how) => `<div class="sechead"><h2>${e} ${esc(t)}</h2><p class="how">${how}</p></div>`;
+function exTile(x,s,p,P){
+  const viaFund = p && x.group==="Gulf" && !p.sym.startsWith("^") && !/\.(SR|AE|AD|QA)$/.test(p.sym);
+  return `<div class="tile ex ${s.cls}" data-ex="${x.id}" role="button" tabindex="0">
+    <div class="h">${x.flag} ${esc(x.name)}</div>
+    <div class="v">${p?chg(p.d1):(P?'<span class="muted small">Live price not available</span>':'<span class="spin"></span>')}</div>
+    <div class="pill ${s.cls}">${s.cls==="open"?"🟢":"🟡"} ${esc(s.pill)}</div>
+    ${p?`<div class="d">${s.cls==="open"?"So far today":"Last trading day"}${viaFund?" · estimated":""}</div>`:""}</div>`;
+}
+function exSheet(id){
+  const x=EXCH.find(e=>e.id===id), s=exStatus(x), p=TODAY.P?firstOk(TODAY.P,x.syms):null;
+  sheet(`<h2 style="margin:0">${x.flag} ${esc(x.name)} — ${esc(x.ex)}</h2>
+   <div class="pill ${s.cls}" style="margin:8px 0">${esc(s.pill)}</div>
+   <p><b>Why?</b> ${esc(s.why)}</p>
+   <p class="small muted">Trading hours: ${esc(x.dayTxt)}, ${esc(hoursTxt(x))} (${esc(x.city)} time).</p>
+   ${p?`<div class="says">Latest move: ${chg(p.d1,true)} · past month ${sgnPct(p.m1)} · past year ${sgnPct(p.y1)}</div>`:`<div class="says">Live index price isn't available from our free data source for this market yet.</div>`}
+   ${p&&x.group==="Gulf"&&!p.sym.startsWith("^")&&!/\.(SR|AE|AD|QA)$/.test(p.sym)?`<p class="how">"Estimated": the local index isn't available, so we use a US-traded fund that holds this country's biggest companies. It trades in US hours, so it can differ from the local market.</p>`:""}
+   ${p?`<div class="row" style="margin-top:10px"><a class="btn" href="#/asset/${encodeURIComponent(p.sym)}" onclick="$('#modal').innerHTML=''">Is it running hot or cold? →</a></div>`:""}`);
+}
+function themeTile(t,P){
+  const p = P ? t.syms.map(s=>P[s[0]]).find(Boolean) : null;
+  const h = heatOf(p?p.m3:null);
+  return `<a class="tile theme ${P?h.c:""}" href="#/theme/${t.id}"><div class="h">${t.e} ${esc(t.name)}</div>
+    <div class="v small">${P?`<b>${h.e} ${h.t}</b>${p?` <span class="${p.m3>0.0005?"up":p.m3<-0.0005?"down":"flatv"}">${sgnPct(p.m3,0)}</span> <span class="muted">in 3 months</span>`:""}`:'<span class="spin"></span>'}</div>
+    <div class="d">${esc(t.why)}</div><div class="go">See the chain reaction →</div></a>`;
+}
+async function renderWatch(P){
+  const el=$("#wl"); if(!el) return; const w=WL();
+  if(!w.length){ el.innerHTML=`<div class="tile" style="grid-column:1/-1;cursor:default"><div class="d">Nothing here yet. Open any company, ETF or market and tap <b>☆ Follow</b> to track it here — with price moves and new SEC filings.</div><a class="go" href="#/home">Find something to follow →</a></div>`; return; }
+  const seen=LS.get("seen",{});
+  el.innerHTML = w.map((it,i)=>{ const sym=it.kind==="co"?it.ticker:it.sym, p=P&&P[sym];
+    return `<a class="tile" href="${it.kind==="co"?"#/company/"+it.cik:"#/asset/"+encodeURIComponent(it.sym)}"><div class="wname">${esc(titleCase(it.name||sym||""))} <span class="nbadge" id="wb${i}" style="display:none"></span></div><div class="v">${p?chg(p.d1):(P?"–":'<span class="spin"></span>')}</div><div class="d">today · ${esc(sym||"")}</div>${p?spark(p.spark):""}</a>`; }).join("");
+  if(!P) return;
+  w.forEach(async (it,i)=>{ if(it.kind!=="co") return; try{ const sub=await api("/sec/submissions/"+it.cik); const last=seen[Number(it.cik)]||new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+    const n=sub.filings.recent.filingDate.filter(d=>d>last).length; const b=$("#wb"+i); if(b&&n){ b.style.display=""; b.textContent=`🔔 ${n} new`; } }catch(e){} });
+}
+async function explainToday(){
+  const o=$("#whyOut"); o.style.display=""; o.innerHTML=`<p><span class="spin"></span>Claude is checking today's news…</p>`;
+  const P=TODAY.P||{}, today=new Date().toISOString().slice(0,10);
+  const lines=EXCH.map(x=>{const s=exStatus(x), p=firstOk(P,x.syms); return `${x.name}: ${s.pill}${p?`, last move ${sgnPct(p.d1,2)}, 3-month ${sgnPct(p.m3)}`:""}`;}).join("\n");
+  const th=THEMES.map(t=>{const p=t.syms.map(s=>P[s[0]]).find(Boolean); return `${t.name}: ${p?sgnPct(p.m3)+" in 3 months":"n/a"}`;}).join("\n");
+  const prompt=`Today is ${today}. Market status and moves:\n${lines}\nFear gauge (VIX): ${P["^VIX"]?P["^VIX"].price.toFixed(1):"n/a"}\nThemes (3-month price move of a key asset):\n${th}\n\nThe reader is a complete beginner. Search today's news and write:\n**Today in one sentence**\n**What moved and why** — 3 short bullets linking each move to a cause (news, rates, oil, geopolitics), naming the markets above. Mention the Gulf markets.\n**The bigger story** — 1–2 themes that are building (e.g. a commodity or industry trend), explained as a simple cause → effect chain.\n**What this means for a long-term beginner** — 1–2 calm bullets.\nUnder 230 words, plain words, no jargon, name sources with dates.`;
+  try{ const r=await api("/ai",{body:{prompt,max_tokens:1500,web:true}}); LS.set("todayAI",{date:today,text:r.text,sources:r.sources}); o.innerHTML=md(r.text)+srcList(r.sources);}catch(e){ o.innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`; }
+}
+
+/* ================= Fresh SEC filings feed ================= */
+const FEEDS = {
+  ipo:{e:"🆕", n:"Joining the stock market", how:"Companies preparing to sell shares to the public for the first time (an IPO). Lots of these in one industry often means investors are excited about it.", types:["S-1","F-1"]},
+  big:{e:"🦈", n:"Big investors", how:"A big investor just bought 5% or more of a company and may push for changes. Often a sign they see hidden value.", types:["SCHEDULE 13D","SC 13D"], role:/Subject/i},
+  warn:{e:"⚠️", n:"Warning signs", how:"Announcements that are often bad news: accountants replaced, past numbers corrected, cyber attacks, big losses on past investments, warnings about being removed from the exchange.", types:["8-K"], items:["1.03","1.05","2.04","2.06","3.01","4.01","4.02"]},
+  deals:{e:"🤝", n:"Big deals", how:"Companies signing major agreements or completing purchases of other businesses.", types:["8-K"], items:["1.01","2.01"]},
+};
+const FEEDC = {};
+async function loadFeed(k){
+  const f=FEEDS[k]; document.querySelectorAll("#ff .chip").forEach(c=>c.classList.toggle("on",c.dataset.k===k));
+  $("#ffhow").textContent=f.how; const box=$("#feed"); box.innerHTML=`<span class="spin"></span>`;
+  try{
+    if(!FEEDC[k]){ let all=[]; for(const t of f.types){ try{ const r=await api("/sec/latest?type="+encodeURIComponent(t)); all=all.concat(r.items); }catch(e){} }
+      if(f.role) all=all.filter(x=>f.role.test(x.role)); if(f.items) all=all.filter(x=>x.items.some(i=>f.items.includes(i)));
+      const seen=new Set(); FEEDC[k]=all.filter(x=>{ const key=x.cik+x.form; if(seen.has(key)) return false; seen.add(key); return true; }).sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,12); }
+    FEEDC._k=k;
+    if(!$("#feed")) return; const L=FEEDC[k];
+    const showAll = FEEDC["_all_"+k]; const LL = showAll? L : L.slice(0,5);
+    box.innerHTML = LL.length ? LL.map(x=>{ const what = x.items.length? x.items.filter(i=>i!=="9.01").map(i=>(FLAG_ITEMS.has(i)?"⚠️ ":"")+(ITEMS_8K[i]||i)).join(" · ") : formName(x.form);
+      return `<div class="item"><div class="grow"><b>${esc(titleCase(x.company))}</b><div class="small muted">${esc(what)} · ${esc((x.updated||"").slice(0,10))}</div></div>
+      <div class="row" style="flex-wrap:nowrap">${x.cik?`<a class="btn ghost" href="#/company/${x.cik}">Company</a>`:""}<a class="btn ghost" href="${esc(x.link)}" target="_blank" rel="noopener">Read</a></div></div>`; }).join("") + (!showAll && L.length>5 ? `<button class="ghost" id="fmore" style="margin-top:6px">Show ${L.length-5} more</button>`:"")
+      : '<div class="muted small" style="padding:8px 0">Nothing new in this group in the latest filings.</div>';
+    const fm=$("#fmore"); if(fm) fm.onclick=()=>{ FEEDC["_all_"+k]=1; loadFeed(k); };
+  }catch(e){ box.innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`; }
+}
+const titleCase = s => String(s||"").toLowerCase().replace(/\b([a-z])/g,c=>c.toUpperCase()).replace(/\b(Inc|Corp|Ltd|Plc|Llc|Sa|Ag|Nv|Co)\b\.?/g,m=>m.toUpperCase()==="PLC"||m.toUpperCase()==="LLC"?m.toUpperCase():m);
+async function feedPattern(){
+  const o=$("#feedOut"); o.innerHTML=`<p><span class="spin"></span>Looking for patterns…</p>`;
+  for(const k of Object.keys(FEEDS)) if(!FEEDC[k]) { try{ await loadFeedQuiet(k); }catch(e){} }
+  const txt=Object.entries(FEEDS).map(([k,f])=>`${f.n}:\n`+(FEEDC[k]||[]).map(x=>`- ${x.company} (${x.form}${x.items.length?" items "+x.items.join(","):""}, ${(x.updated||"").slice(0,10)})`).join("\n")).join("\n\n");
+  const prompt=`Latest SEC filings by group:\n${txt}\n\nThe reader is a beginner. Using your knowledge of these companies (and web search if useful), say in plain words: which industries or themes show up repeatedly (e.g. many IPOs in one sector, several warning signs in one industry, activist investors targeting one type of company), what that might signal, and which 2–3 filings are most worth a closer look and why. Separate fact from guesswork. Under 220 words.`;
+  try{ const r=await api("/ai",{body:{prompt,max_tokens:1300,web:true}}); o.innerHTML=md(r.text)+srcList(r.sources);}catch(e){ o.innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`; }
+}
+async function loadFeedQuiet(k){ const f=FEEDS[k]; let all=[]; for(const t of f.types){ try{ const r=await api("/sec/latest?type="+encodeURIComponent(t)); all=all.concat(r.items);}catch(e){} }
+  if(f.role) all=all.filter(x=>f.role.test(x.role)); if(f.items) all=all.filter(x=>x.items.some(i=>f.items.includes(i))); FEEDC[k]=all.slice(0,12); }
+
+/* ================= Theme page ================= */
+async function viewTheme(id){
+  if(!id) return viewThemes();
+  const t=THEMES.find(x=>x.id===id); if(!t) return viewThemes();
+  view.innerHTML = `
+  <div class="card"><div class="small muted"><a href="#/themes">‹ All themes</a></div><h2 style="font-size:20px;margin-top:6px">${t.e} ${esc(t.name)}</h2><p>${esc(t.why)}</p>
+    <h3>How it connects</h3><div class="chain">${t.chain.map((c,i)=>`<span class="link">${esc(c)}</span>${i<t.chain.length-1?'<span class="arrow">→</span>':""}`).join("")}</div></div>
+  <div class="card"><h2>📈 What prices say</h2><p class="how">How the key assets in this theme have moved. Rising together = the story is gaining strength.</p><div id="tp" class="list"><span class="spin"></span></div></div>
+  <div class="card"><h2>🗂️ What companies are saying</h2><p class="how">How many official SEC reports mention this topic each year. More mentions = more companies see it as an opportunity or a risk.</p><div id="ts"><span class="spin"></span>Counting filings…</div></div>
+  <div class="card ai"><h2>🧠 What's driving it right now?</h2><div class="row"><button id="tAI">Explain with today's news</button></div><div id="tOut" class="md"></div></div>
+  <div class="disc">Research tool only — not investment advice.</div>`;
+  const P=await perf(t.syms.map(s=>s[0]));
+  if(!$("#tp")) return;
+  $("#tp").innerHTML = t.syms.map(([s,n])=>{ const p=P[s]; const href = (TICKERS&&TICKERS.find(x=>x.ticker===s)) ? "#/company/"+TICKERS.find(x=>x.ticker===s).cik : "#/asset/"+encodeURIComponent(s);
+    return `<a class="item" href="${href}"><span class="grow"><b>${esc(n)}</b><div class="small muted">3 months ${p?sgnPct(p.m3):"–"} · 1 year ${p?sgnPct(p.y1):"–"}</div></span>${p?spark(p.spark):""}</a>`; }).join("");
+  const yNow=new Date().getFullYear(), years=[]; for(let y=yNow-5;y<=yNow;y++) years.push(String(y));
+  const counts={}; let top=[];
+  try{
+    for(const y of years){ const d=await api("/sec/search?"+qs({q:t.q, startdt:`${y}-01-01`, enddt:`${y}-12-31`})); counts[y]=d.hits.total.value; if(y===String(yNow)) top=d.hits.hits; if(!$("#ts")) return; $("#ts").innerHTML=`<span class="spin"></span>Counting filings… ${y}`; }
+    const doy=(Date.now()-new Date(yNow,0,1))/864e5, pace=counts[yNow]/Math.max(doy,1)*365, prev=counts[yNow-1]||0;
+    const verdict = prev? (pace>prev*1.2?["📈","Companies mention it <b>more and more</b>",`On current pace ${yNow} will have ~${Math.round(pace).toLocaleString()} mentions vs ${prev.toLocaleString()} last year.`]: pace<prev*0.8?["📉","Companies talk about it <b>less</b> than before",`On current pace ~${Math.round(pace).toLocaleString()} mentions this year vs ${prev.toLocaleString()} last year.`]:["〰️","Attention is <b>steady</b>",`~${Math.round(pace).toLocaleString()} mentions expected this year vs ${prev.toLocaleString()} last year.`]) : ["","",""];
+    const names=[...new Set(top.map(h=>(h._source.display_names||[""])[0].replace(/\s*\(CIK.*$/,"")).filter(Boolean))].slice(0,8);
+    $("#ts").innerHTML = `<div class="says">${verdict[0]} ${verdict[1]}. <span class="small">${verdict[2]}</span></div>${barChart("Filings mentioning it, per year", years, counts, "", v=>Math.round(v).toLocaleString())}
+      ${names.length?`<h3>Recent filers mentioning it</h3><div class="chips">${names.map(n=>`<span class="chip">${esc(n)}</span>`).join("")}</div>`:""}
+      <a class="btn ghost" href="#/search" id="tSearch" style="margin-top:8px">See all filings →</a>`;
+    $("#tSearch").onclick=()=>LS.set("lastSearch",{q:t.q,forms:"",s:"",e:""});
+    t._counts=counts; t._names=names;
+  }catch(e){ $("#ts").innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`; }
+  $("#tAI").onclick = async () => { const o=$("#tOut"); o.innerHTML=`<p><span class="spin"></span>Checking the latest news…</p>`;
+    const prompt=`Theme: ${t.name}. Cause→effect chain: ${t.chain.join(" → ")}.\nPrice moves: ${t.syms.map(([s,n])=>`${n} (${s}): 3m ${P[s]?sgnPct(P[s].m3):"n/a"}, 1y ${P[s]?sgnPct(P[s].y1):"n/a"}`).join("; ")}.\nSEC filings mentioning ${t.q} per year: ${JSON.stringify(t._counts||{})}. Recent filers: ${(t._names||[]).join(", ")}.\n\nThe reader is a beginner. Search recent news and explain in plain words:\n**What's happening** (2 sentences)\n**The chain reaction** — walk through the cause→effect chain with today's real examples and numbers\n**Who could benefit / who could suffer** — types of companies, with 2–3 named examples each (including Gulf or European companies where relevant)\n**Signs to watch next**\nNo buy/sell advice. Under 280 words. Name sources with dates.`;
+    try{ const r=await api("/ai",{body:{prompt,max_tokens:1600,web:true}}); o.innerHTML=md(r.text)+srcList(r.sources);}catch(e){ o.innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`; } };
+}
+async function viewThemes(){
+  view.innerHTML = `${secHead("🔎","What's behind the moves","Markets move because of big stories — new technology, wars, interest rates, oil. Each theme shows the chain reaction, what prices say, and whether companies are talking about it more.")}
+  <div class="tiles" id="themes">${THEMES.map(t=>themeTile(t,null)).join("")}</div>`;
+  const P=await perf(THEMES.map(t=>t.syms[0][0])); if($("#themes")) $("#themes").innerHTML=THEMES.map(t=>themeTile(t,P)).join("");
+}
+
 const srcList = s => s&&s.length ? `<details><summary>Sources (${s.length})</summary><ul class="small">${s.slice(0,8).map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("")}</ul></details>` : "";
 
 /* ================= Asset page (ETF, commodity, index, currency) ================= */
@@ -655,7 +934,7 @@ async function viewAsset(symRaw){
     : "A stock-market index is the average price of a group of big companies — a quick read on a whole country's market.";
   const theme = SEC_THEME[sym];
   view.innerHTML = `
-  <div class="card"><div class="row"><div class="grow"><h2 style="margin:0;font-size:19px">${esc(info.name)}</h2><div class="muted small">${esc(sym)} · ${esc(info.sub||"")}</div></div>
+  <div class="card"><div class="row"><button class="star" id="astar" title="Follow">${isWatched({kind:"asset",sym})?"★":"☆"}</button><div class="grow"><h2 style="margin:0;font-size:19px">${esc(info.name)}</h2><div class="muted small">${esc(sym)} · ${esc(info.sub||"")}</div></div>
     <div style="text-align:right"><div style="font-size:20px;font-weight:700">${isBond?(bondYield(p1)).toFixed(2)+"%":money(M.price, isFx||isVix?"":M.currency)}</div>
     ${prev?`<div class="small" style="${moveColor(M.price/prev-1)}">${sgnPct(M.price/prev-1,2)} today</div>`:""}</div></div>
     <p class="how" style="margin-top:8px">${why}</p></div>
@@ -668,6 +947,7 @@ async function viewAsset(symRaw){
   </div>
   <div class="card ai"><h2>🧠 Ask Claude</h2><div class="row"><button id="aW">Why is it moving?</button><button class="ghost" id="aE">Is this price sensible?</button>${theme?`<a class="btn ghost" id="aS" href="#/search">SEC trend</a>`:""}</div><div id="aOut" class="md"></div></div>
   <div class="disc">Prices may be delayed. Research tool only — not investment advice.</div>`;
+  $("#astar").onclick = () => { const on=toggleWatch({kind:"asset",sym,name:info.name}); $("#astar").textContent=on?"★":"☆"; };
   const drawRange = R => { document.querySelectorAll("#rg .chip").forEach(c=>c.classList.toggle("on",c.dataset.r===R)); const pts=rangeSlice(daily,monthly,R); $("#lc").innerHTML = lineChart(pts,`Growth of $1,000 over ${R}`) + `<div class="says">${growthLine(pts)}</div>`; };
   if($("#rg")){ $("#rg").onclick=e=>{const c=e.target.closest(".chip"); if(c) drawRange(c.dataset.r);}; drawRange("5Y"); }
   if(theme) $("#aS").onclick = () => { LS.set("lastSearch",{q:theme,forms:"10-K",s:"",e:""}); LS.set("autoTrend",true); };
@@ -682,10 +962,10 @@ async function viewAsset(symRaw){
 function route(){
   const h = location.hash.replace(/^#\/?/,"") || "today";
   const [r, a] = h.split("/");
-  document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on", x.dataset.r===r || ((r==="company"||r==="guide"||r==="asset")&&x.dataset.r==="home")));
+  document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on", x.dataset.r===r || ((r==="company"||r==="guide"||r==="asset")&&x.dataset.r==="home")||(r==="theme"&&x.dataset.r==="themes")));
   window.scrollTo(0,0); view.onclick = null; $("#modal").innerHTML="";
   if(!cfg().worker && !["settings","guide"].includes(r)) return viewSettings(true);
-  ({today:viewToday, asset:()=>viewAsset(a), home:viewHome, company:()=>viewCompany(a), search:viewSearch, guide:viewGuide, settings:()=>viewSettings(false)}[r] || viewToday)();
+  ({today:viewToday, themes:viewThemes, theme:()=>viewTheme(a), asset:()=>viewAsset(a), home:viewHome, company:()=>viewCompany(a), search:viewSearch, guide:viewGuide, settings:()=>viewSettings(false)}[r] || viewToday)();
 }
 window.addEventListener("hashchange", route);
 
@@ -704,7 +984,7 @@ async function viewHome(){
   </div>
   ${wl.length?`<div class="card"><h2>⭐ My companies</h2><div class="list">${wl.map(itemRow).join("")}</div></div>`:""}
   <div class="card"><h2>Browse</h2>
-    <div class="chips" id="mk">${[...Object.keys(MARKETS),"ETFs","Commodities","Indices"].map(k=>`<span class="chip ${k===mk?"on":""}" data-k="${k}">${k}</span>`).join("")}</div>
+    <div class="chips" id="mk">${[...Object.keys(MARKETS),"Gulf","ETFs","Commodities","Indices"].map(k=>`<span class="chip ${k===mk?"on":""}" data-k="${k}">${k}</span>`).join("")}</div>
     <div id="mkbody"></div>
   </div>
   <div class="card"><div class="list">
@@ -760,7 +1040,7 @@ function activityStats(filings){
 function renderCompany(){
   const {sub, fin, filings, cik} = CO;
   const wl = LS.get("watch",[]); const tk=(sub.tickers||[])[0]||"";
-  const starred = wl.some(w=>String(w.cik)===String(Number(cik)));
+  const starred = isWatched({kind:"co",cik});
   const biz = sub.addresses && sub.addresses.business || {};
   const st = activityStats(filings);
   const tiles = healthCheck(fin, sub);
@@ -793,7 +1073,7 @@ function renderCompany(){
     <div class="row"><div class="grow"><h2 style="margin:0;font-size:19px">${esc(sub.name)}</h2>
       <div class="muted small">${esc(tk)}${sub.exchanges&&sub.exchanges[0]?" · "+esc(sub.exchanges[0]):""}${biz.stateOrCountryDescription?" · HQ: "+esc(biz.stateOrCountryDescription):""}</div>
       <div class="small" style="margin-top:2px">${esc(sub.sicDescription||"")}</div></div>
-      <button class="star" id="star" title="Save to My companies">${starred?"★":"☆"}</button></div>
+      <button class="star" id="star" title="Follow on your dashboard">${starred?"★":"☆"}</button></div>
   </div>
   <div id="pxArea"></div>
 
@@ -830,12 +1110,8 @@ function renderCompany(){
   </div>
   <div class="disc">Data: SEC EDGAR. Research tool only — not investment advice.</div>`;
 
-  $("#star").onclick = () => {
-    let w = LS.get("watch",[]); const id=Number(cik);
-    if(w.some(x=>Number(x.cik)===id)) w=w.filter(x=>Number(x.cik)!==id);
-    else w.push({cik:id, ticker:tk||"—", name:sub.name, exchange:(sub.exchanges||[])[0]||""});
-    LS.set("watch",w); $("#star").textContent = w.some(x=>Number(x.cik)===id)?"★":"☆";
-  };
+  { const sn=LS.get("seen",{}); sn[Number(cik)]=new Date().toISOString().slice(0,10); LS.set("seen",sn); }
+  $("#star").onclick = () => { const on=toggleWatch({kind:"co",cik:Number(cik),ticker:tk||"",name:sub.name}); $("#star").textContent = on?"★":"☆"; };
   view.querySelectorAll("[data-tile]").forEach(el => el.onclick = () => {
     const t = tiles[Number(el.dataset.tile)];
     sheet(`<h2 style="margin:0 0 4px"><span class="dot ${t.st}"></span>${esc(t.k)}: ${esc(t.v)}</h2><p><b>${esc(t.d)}</b></p><p>${esc(t.how)}</p>${t.term?`<p>${T(t.term,"Explain the term")}</p>`:""}`);

@@ -11,6 +11,19 @@ There are two parts:
 - **app/**: the web app (PWA), hosted on GitHub Pages.
 - **worker/worker.js**: a Cloudflare Worker. It fetches SEC data and prices, and calls Claude. Your keys stay inside Cloudflare.
 
+## What's new in v3: the dashboard
+- **Market clock:** every market shows whether it's 🟢 open, 🟡 about to open or on a lunch break, or ⚪ closed. It says why ("It's Saturday in Riyadh — Tadawul trades Sunday to Thursday") and when it opens next.
+- **Gulf first:** Saudi Arabia (TASI), Dubai, Abu Dhabi, Qatar and Kuwait, plus a **Gulf corner** linking oil → Aramco → the Saudi market.
+- **What's behind the moves:** 9 themes (EVs and lithium, AI and chips, oil and OPEC+, Gulf growth, gold, tariffs, interest rates, power and copper, defense). Each shows its cause → effect chain, what prices say, whether companies mention it more and more in their SEC filings, and a news-based "what's driving it" from Claude.
+- **Watchlist:** follow companies, Gulf stocks, ETFs or markets. A 🔔 badge appears when a company files something new.
+- **New company announcements:** fresh SEC filings grouped as *Joining the stock market (IPOs)*, *Big investors (5%+ stakes)*, *Warning signs* and *Big deals*. "Is there a pattern?" asks Claude which industries keep showing up.
+- The design was critiqued by a panel of three beginner-investor personas and revised (plain words, consistent colours, Gulf-first, shorter top section).
+
+### Updating from v2
+1. **Cloudflare:** open the `invest-lens` Worker → **Edit code** → replace everything with the new `worker/worker.js` → **Deploy**. Your 4 settings stay as they are.
+2. **GitHub:** in the repo, **Add file → Upload files**, drag in the 6 files from `app/`, then **Commit**. They replace the old ones.
+3. Refresh the app. If you still see the old version, close it and reopen it.
+
 ## The screens
 
 | Tab | What you see |
