@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invest Lens</title>
+<meta name="theme-color" content="#0f2a43">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --bg:#f5f7fa;--card:#fff;--ink:#14202b;--muted:#5d6b78;--line:#e2e7ed;
+  --brand:#0f2a43;--accent:#1f6feb;--pos:#1f6feb;--neg:#c2410c;--warn:#b45309;--warnbg:#fff7e6;--ok:#15803d;
+  --chip:#eef2f7;--r:14px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c131a;--card:#141e28;--ink:#e6edf3;--muted:#93a1ae;--line:#25323f;
+  --brand:#0b1f33;--accent:#58a6ff;--pos:#58a6ff;--neg:#f0883e;--warn:#f0b429;--warnbg:#2a2110;--chip:#1c2836;
+}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+a{color:var(--accent);text-decoration:none}
+header{background:var(--brand);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:18px;letter-spacing:.2px}
+header small{opacity:.75;font-size:12px}
+main{max-width:900px;margin:0 auto;padding:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{flex:1;text-align:center;padding:9px 0 8px;color:var(--muted);font-size:11px}
+nav a span{display:block;font-size:19px;line-height:1.2}
+nav a.on{color:var(--accent);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:16px}
+.card h3{margin:12px 0 6px;font-size:14px}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 4px}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:#fff;cursor:pointer;display:inline-block}
+button.ghost,.btn.ghost{background:var(--chip);color:var(--ink)}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:140px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{background:var(--chip);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;border:1px solid transparent;color:var(--ink)}
+.chip.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.list a.item,.list div.item{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);color:var(--ink)}
+.list .item:last-child{border-bottom:0}
+.tick{font-weight:700;color:var(--accent);min-width:58px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13.5px}
+.kv div:nth-child(odd){color:var(--muted)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+thead th{color:var(--muted);font-weight:600}
+tr.sub td{color:var(--muted)}
+.neg{color:var(--neg)}
+.flag{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:1px 6px;font-size:12px;font-weight:600}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.chart{border:1px solid var(--line);border-radius:12px;padding:8px}
+.chart .t{font-size:12.5px;font-weight:600;margin-bottom:2px}
+.ai{border-left:3px solid var(--accent)}
+.md h1,.md h2,.md h3,.md h4{font-size:15px;margin:14px 0 6px}
+.md ul,.md ol{padding-left:20px;margin:6px 0}
+.md p{margin:6px 0}
+.md table{font-size:12.5px;margin:8px 0}
+.md td,.md th{white-space:normal;text-align:left}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+.err{color:var(--neg);font-size:13.5px}
+.sugg{border:1px solid var(--line);border-radius:10px;margin-top:6px;background:var(--card)}
+.sugg a{display:flex;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink)}
+.sugg a:last-child{border-bottom:0}
+.star{background:none;color:var(--warn);font-size:22px;padding:0 4px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.modal .sheet{background:var(--card);width:100%;max-width:700px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.badge{font-size:11px;border-radius:6px;padding:1px 6px;background:var(--chip);color:var(--muted);font-weight:600}
+.badge.now{background:#e6f4ea;color:var(--ok)}
+@media (prefers-color-scheme:dark){.badge.now{background:#12301d}}
+.disc{font-size:12px;color:var(--muted);text-align:center;margin:18px 0 6px}
+.term{border-bottom:1px dotted var(--accent);cursor:pointer;color:inherit}
+.term:after{content:" ⓘ";font-size:11px;color:var(--accent)}
+.health{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.tile{border-radius:12px;padding:10px;border:1px solid var(--line);cursor:pointer;background:var(--bg)}
+.tile .h{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.tile .v{font-size:15px;font-weight:700;margin:2px 0}
+.tile .d{font-size:12.5px;color:var(--muted)}
+.tile.good{border-left:5px solid #16a34a}.tile.ok{border-left:5px solid #d97706}.tile.bad{border-left:5px solid #dc2626}.tile.na{border-left:5px solid var(--line)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.dot.good{background:#16a34a}.dot.ok{background:#d97706}.dot.bad{background:#dc2626}.dot.na{background:#9aa5b1}
+.how{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.says{font-size:13px;margin:4px 0 0;padding:6px 8px;background:var(--chip);border-radius:8px}
+details summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0}
+.hero{background:linear-gradient(135deg,var(--brand),#1f4f7a);color:#fff;border:0}
+.hero .muted{color:#cfe0f0}
+.hero .btn{background:#fff;color:var(--brand)}
+</style>
+</head>
+<body>
+<header><h1>🔎 Invest Lens</h1><small>Investing, explained simply</small></header>
+<main id="view"></main>
+<nav id="nav">
+  <a href="#/today" data-r="today"><span>🌍</span>Today</a>
+  <a href="#/home" data-r="home"><span>🔍</span>Explore</a>
+  <a href="#/search" data-r="search"><span>📑</span>Filings</a>
+  <a href="#/settings" data-r="settings"><span>⚙️</span>Settings</a>
+</nav>
+<div id="modal"></div>
+
+<script>
+"use strict";
+/* ================= Settings & storage ================= */
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem("il_"+k); return v==null? d : JSON.parse(v);}catch(e){return d;} },
+  set(k, v){ try{ localStorage.setItem("il_"+k, JSON.stringify(v)); }catch(e){} }
+};
+const cfg = () => ({ worker: (LS.get("worker","")||"").replace(/\/+$/,""), token: LS.get("token","") });
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const view = $("#view");
+
+async function api(path, opts={}){
+  const {worker, token} = cfg();
+  if(!worker) throw new Error("Set your Worker URL in Settings first.");
+  const r = await fetch(worker + path, {
+    method: opts.body ? "POST" : "GET",
+    headers: Object.assign({"x-app-token": token}, opts.body ? {"content-type":"application/json"} : {}),
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  let data; try{ data = await r.json(); }catch(e){ throw new Error("Bad response from Worker ("+r.status+")"); }
+  if(!r.ok) throw new Error(data.error || ("Error "+r.status));
+  return data;
+}
+const loading = (msg="Loading…") => `<div class="card"><span class="spin"></span>${esc(msg)}</div>`;
+const errBox = e => `<div class="card err">⚠️ ${esc(e.message||e)}${/Settings/.test(e.message||"")?' — <a href="#/settings">open Settings</a>':''}</div>`;
+
+/* ================= Tickers ================= */
+let TICKERS = null; // [{cik,name,ticker,exchange}]
+async function loadTickers(){
+  if(TICKERS) return TICKERS;
+  const d = await api("/sec/tickers");
+  const f = d.fields; const iC=f.indexOf("cik"), iN=f.indexOf("name"), iT=f.indexOf("ticker"), iE=f.indexOf("exchange");
+  TICKERS = d.data.map(r => ({cik:r[iC], name:r[iN], ticker:r[iT], exchange:r[iE]}));
+  return TICKERS;
+}
+function findTickers(q, n=12){
+  if(!TICKERS || !q) return [];
+  const Q = q.trim().toUpperCase(); if(!Q) return [];
+  const out=[], seen=new Set();
+  const add = t => { const k=t.cik+t.ticker; if(!seen.has(k) && out.length<n){ seen.add(k); out.push(t);} };
+  TICKERS.forEach(t => { if(t.ticker===Q) add(t); });
+  TICKERS.forEach(t => { if(t.ticker && t.ticker.startsWith(Q)) add(t); });
+  TICKERS.forEach(t => { if(t.name.toUpperCase().includes(Q)) add(t); });
+  return out;
+}
+const byTicker = tk => TICKERS && TICKERS.find(t => t.ticker===tk);
+
+/* ================= Markets (US-listed companies that file with SEC) ================= */
+const MARKETS = {
+  "US": {list:["AAPL","MSFT","NVDA","AMZN","GOOGL","META","JPM","XOM","LLY","BRK-B","CAT","AVGO"],
+    note:"Every US-listed company files with the SEC: annual 10-K, quarterly 10-Q, event-driven 8-K."},
+  "China": {list:["BABA","PDD","JD","BIDU","NTES","TCOM","YUMC","BEKE","LI","NIO","XPEV","ZTO","TME","BILI","VIPS"],
+    note:"Only Chinese companies listed in the US (mostly ADRs, often Cayman-incorporated). They file annual 20-F and ad-hoc 6-K, usually in RMB. A-share / Hong Kong-only companies come in module 2."},
+  "Germany": {list:["SAP","DB","BNTX","TRVG","JMIA","FMS"],
+    note:"Few German companies file with the SEC (20-F/6-K, mostly IFRS in EUR). DAX-only names like Siemens or Allianz come in module 2 (Bundesanzeiger / ESMA)."},
+  "Switzerland": {list:["NVS","UBS","ALC","LOGI","GRMN","CB","ONON","CRSP","RIG","SRAD"],
+    note:"Swiss-incorporated companies with US listings. Some file full 10-Ks (Garmin, Logitech, Chubb). SIX-only names like Nestlé or Roche come in module 2."},
+  "Ireland": {list:["MDT","ACN","ETN","LIN","JCI","TT","AON","STE","STX","TEL","ALLE","PRGO","ICLR","CRH","SW","FLUT","RYAAY"],
+    note:"Many large US-listed groups are Irish plcs and file full 10-Ks, so their data is as rich as US companies'."}
+};
+
+/* ================= Financial extraction (XBRL company facts) ================= */
+const ANNUAL_FORMS = new Set(["10-K","10-K/A","10-KT","20-F","20-F/A","40-F","40-F/A"]);
+const METRICS = [
+  {k:"rev", label:"Revenue", kind:"flow", c:["us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax","us-gaap:Revenues","us-gaap:SalesRevenueNet","us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax","ifrs-full:Revenue","ifrs-full:RevenueFromContractsWithCustomers"]},
+  {k:"op", label:"Operating income", kind:"flow", c:["us-gaap:OperatingIncomeLoss","ifrs-full:ProfitLossFromOperatingActivities"]},
+  {k:"ni", label:"Net income", kind:"flow", c:["us-gaap:NetIncomeLoss","us-gaap:ProfitLoss","ifrs-full:ProfitLossAttributableToOwnersOfParent","ifrs-full:ProfitLoss"]},
+  {k:"eps", label:"EPS (diluted)", kind:"eps", c:["us-gaap:EarningsPerShareDiluted","ifrs-full:DilutedEarningsLossPerShare","us-gaap:EarningsPerShareBasicAndDiluted"]},
+  {k:"ocf", label:"Operating cash flow", kind:"flow", c:["us-gaap:NetCashProvidedByUsedInOperatingActivities","ifrs-full:CashFlowsFromUsedInOperatingActivities"]},
+  {k:"capex", label:"Capex", kind:"flow", c:["us-gaap:PaymentsToAcquirePropertyPlantAndEquipment","ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities","ifrs-full:PurchaseOfPropertyPlantAndEquipment"]},
+  {k:"cash", label:"Cash & equivalents", kind:"instant", c:["us-gaap:CashAndCashEquivalentsAtCarryingValue","us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents","ifrs-full:CashAndCashEquivalents"]},
+  {k:"assets", label:"Total assets", kind:"instant", c:["us-gaap:Assets","ifrs-full:Assets"]},
+  {k:"liab", label:"Total liabilities", kind:"instant", c:["us-gaap:Liabilities","ifrs-full:Liabilities"]},
+  {k:"eq", label:"Shareholders' equity", kind:"instant", c:["us-gaap:StockholdersEquity","us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest","ifrs-full:EquityAttributableToOwnersOfParent","ifrs-full:Equity"]},
+  {k:"ltd", label:"Long-term debt", kind:"instant", c:["us-gaap:LongTermDebtNoncurrent","us-gaap:LongTermDebt","ifrs-full:NoncurrentFinancialLiabilities"]},
+];
+const days = (a,b) => (new Date(b)-new Date(a))/864e5;
+
+function pickUnit(units, kind){
+  const keys = Object.keys(units||{});
+  if(kind==="eps"){ return keys.find(k=>/\/shares$/i.test(k)); }
+  const money = keys.filter(k=>!/shares|pure/i.test(k));
+  if(money.includes("USD")) return "USD";
+  money.sort((a,b)=>units[b].length-units[a].length);
+  return money[0];
+}
+function conceptSeries(facts, cand, kind){
+  const [tax,name] = cand.split(":");
+  const node = facts.facts && facts.facts[tax] && facts.facts[tax][name];
+  if(!node) return null;
+  const unit = pickUnit(node.units, kind); if(!unit) return null;
+  const byYear = {};
+  for(const e of node.units[unit]){
+    if(!ANNUAL_FORMS.has(e.form)) continue;
+    if(kind==="instant"){ if(e.start) continue; }
+    else { if(!e.start) continue; const d=days(e.start,e.end); if(d<340||d>380) continue; }
+    const y = e.end.slice(0,4);
+    const cur = byYear[y];
+    if(!cur || e.end>cur.end || (e.end===cur.end && e.filed>=cur.filed)) byYear[y] = {val:e.val, end:e.end, filed:e.filed};
+  }
+  return Object.keys(byYear).length ? {unit, byYear} : null;
+}
+function buildFinancials(facts){
+  const out = {series:{}, units:{}, years:[], raw:{}};
+  const years = new Set();
+  for(const m of METRICS){
+    let unit=null; const merged={}, raw={};
+    for(const c of m.c){
+      const s = conceptSeries(facts, c, m.kind); if(!s) continue;
+      if(!unit) unit = s.unit;
+      if(s.unit!==unit) continue;
+      for(const [y,v] of Object.entries(s.byYear)) if(!(y in merged)){ merged[y]=v.val; raw[y]=v; }
+    }
+    if(unit){ out.raw[m.k]=raw; out.series[m.k]=merged; out.units[m.k]=unit; Object.keys(merged).forEach(y=>{ if(["rev","ni","assets"].includes(m.k)) years.add(y); }); }
+  }
+  out.years = [...years].sort().slice(-10);
+  // derived
+  const S=out.series, D={};
+  const g = (k,y)=> S[k] ? S[k][y] : undefined;
+  D.fcf={}; D.growth={}; D.opm={}; D.npm={}; D.roe={}; D.le={};
+  out.years.forEach((y,i)=>{
+    if(g("ocf",y)!=null && g("capex",y)!=null) D.fcf[y]=g("ocf",y)-Math.abs(g("capex",y));
+    const py = out.years[i-1];
+    if(py && g("rev",y)!=null && g("rev",py)) D.growth[y]=g("rev",y)/g("rev",py)-1;
+    if(g("rev",y)){ if(g("op",y)!=null) D.opm[y]=g("op",y)/g("rev",y); if(g("ni",y)!=null) D.npm[y]=g("ni",y)/g("rev",y); }
+    if(g("ni",y)!=null && g("eq",y)>0) D.roe[y]=g("ni",y)/g("eq",y);
+    if(g("liab",y)!=null && g("eq",y)>0) D.le[y]=g("liab",y)/g("eq",y);
+  });
+  out.derived = D;
+  out.currency = out.units.rev || out.units.ni || out.units.assets || "";
+  return out;
+}
+function fmtNum(v, unit){
+  if(v==null || isNaN(v)) return "–";
+  if(unit && /\/shares/i.test(unit)) return v.toFixed(2);
+  const a=Math.abs(v); let s;
+  if(a>=1e12) s=(v/1e12).toFixed(2)+"T"; else if(a>=1e9) s=(v/1e9).toFixed(2)+"B";
+  else if(a>=1e6) s=(v/1e6).toFixed(1)+"M"; else if(a>=1e3) s=(v/1e3).toFixed(1)+"K"; else s=String(Math.round(v));
+  return s;
+}
+const pct = v => v==null||isNaN(v) ? "–" : (v*100).toFixed(1)+"%";
+
+/* ================= Charts (simple SVG bars) ================= */
+function barChart(title, years, obj, unit, fmt){
+  const F = fmt || (v=>fmtNum(v,unit));
+  const vals = years.map(y=>obj?obj[y]:undefined);
+  if(vals.filter(v=>v!=null).length<2) return "";
+  const W=320,H=150,pl=4,pr=4,pt=14,pb=20;
+  const mx=Math.max(0,...vals.filter(v=>v!=null)), mn=Math.min(0,...vals.filter(v=>v!=null));
+  const span=(mx-mn)||1, bw=(W-pl-pr)/years.length;
+  const y0 = pt+(mx/span)*(H-pt-pb);
+  let bars="";
+  vals.forEach((v,i)=>{
+    const x=pl+i*bw+bw*.15, w=bw*.7;
+    if(v!=null){
+      const h=Math.abs(v)/span*(H-pt-pb), y=v>=0?y0-h:y0;
+      bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(h,1).toFixed(1)}" rx="2" fill="${v>=0?'var(--pos)':'var(--neg)'}"><title>${years[i]}: ${F(v)}</title></rect>`;
+    }
+    bars+=`<text x="${(x+w/2).toFixed(1)}" y="${H-5}" font-size="9" text-anchor="middle" fill="var(--muted)">${/^\d{4}$/.test(years[i])?"'"+years[i].slice(2):esc(years[i])}</text>`;
+  });
+  const last = vals.filter(v=>v!=null).slice(-1)[0];
+  return `<div class="chart"><div class="t">${esc(title)} <span class="muted small">· latest ${F(last)} ${!fmt&&unit&&!/\/shares/.test(unit)?esc(unit):""}</span></div>
+  <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)}"><line x1="0" x2="${W}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="var(--line)"/>${bars}</svg></div>`;
+}
+
+/* ================= Markdown (light) ================= */
+function md(src){
+  const lines = String(src||"").replace(/\r/g,"").split("\n");
+  let html="", list=null, tbl=null;
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*(?!\s)(.+?)\*/g,"$1<i>$2</i>").replace(/`([^`]+)`/g,"<code>$1</code>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const close = () => { if(list){ html+=`</${list}>`; list=null; } if(tbl){ html+="</table></div>"; tbl=null; } };
+  for(const raw of lines){
+    const l = raw.trimEnd();
+    if(/^\s*\|.*\|\s*$/.test(l)){
+      if(/^\s*\|[\s:\-|]+\|\s*$/.test(l)) continue;
+      const cells = l.trim().slice(1,-1).split("|").map(c=>inline(c.trim()));
+      if(!tbl){ close(); html+='<div class="tablewrap"><table>'; tbl=1; html+="<tr>"+cells.map(c=>`<th>${c}</th>`).join("")+"</tr>"; }
+      else html+="<tr>"+cells.map(c=>`<td>${c}</td>`).join("")+"</tr>";
+      continue;
+    }
+    let m;
+    if((m=l.match(/^(#{1,4})\s+(.*)/))){ close(); html+=`<h3>${inline(m[2])}</h3>`; }
+    else if((m=l.match(/^\s*[-*•]\s+(.*)/))){ if(list!=="ul"){ close(); html+="<ul>"; list="ul"; } html+=`<li>${inline(m[1])}</li>`; }
+    else if((m=l.match(/^\s*\d+[.)]\s+(.*)/))){ if(list!=="ol"){ close(); html+="<ol>"; list="ol"; } html+=`<li>${inline(m[1])}</li>`; }
+    else if(!l.trim()){ close(); }
+    else { close(); html+=`<p>${inline(l)}</p>`; }
+  }
+  close(); return html;
+}
+
+/* ================= Beginner layer: glossary, plain names, health check, trend sentences ================= */
+const GLOSS = {
+  revenue:["Revenue (sales)","All the money customers paid the company in the year, before any costs. Also called sales or turnover.","Look for steady growth over several years. One bad year is normal; several in a row is a warning."],
+  op:["Operating income","Revenue minus the costs of running the business (making products, salaries, rent, research). It shows whether the core business makes money, before interest and tax.","Compare it with revenue (that's the operating margin). Rising operating income usually means the business is getting stronger."],
+  ni:["Net income (profit)","What is left for shareholders after every cost, interest and tax. The 'bottom line'.","Positive and growing is good. Watch for one-off items: a big jump or drop in a single year often has a special cause explained in the annual report."],
+  eps:["EPS — earnings per share","Net income divided by the number of shares. Your 'slice' of the profit for each share you own.","EPS can grow faster than profit if the company buys back its own shares."],
+  ocf:["Operating cash flow","Cash that actually came in from running the business. Profit is an accounting figure; this is real money in the bank.","Healthy companies usually have operating cash flow close to or above net income."],
+  capex:["Capex","Capital expenditure: money spent on long-lasting things like factories, equipment, data centers.","High capex can mean investing for growth — or a business that needs lots of money just to keep going."],
+  fcf:["Free cash flow","Operating cash flow minus capex. The cash left over that can pay dividends, buy back shares, pay down debt or fund acquisitions.","Consistently positive free cash flow is one of the best signs of a healthy business."],
+  assets:["Total assets","Everything the company owns: cash, buildings, equipment, money customers owe it, patents, etc.",""],
+  liab:["Total liabilities","Everything the company owes: loans, bonds, unpaid bills, leases, pensions.",""],
+  eq:["Shareholders' equity","Assets minus liabilities — the part of the company that belongs to shareholders, on paper.","Negative equity means it owes more than it owns on paper. Sometimes that's due to big share buybacks (e.g. some large US firms), sometimes it's distress."],
+  ltd:["Long-term debt","Loans and bonds due in more than a year.",""],
+  pe:["P/E — price-to-earnings","Share price ÷ yearly profit per share. In plain words: how many dollars you pay for each $1 of yearly profit.","There's no single 'right' P/E. Compare with the company's own history and with similar companies. Fast growers usually have higher P/Es. The US market's long-run average is roughly 15–20."],
+  margin:["Margin","Profit as a % of revenue. A 20% net margin means 20 cents of profit from every dollar of sales.","Margins differ a lot by industry: software can be 30%+, supermarkets 2–3%. Compare with similar companies and with the company's own past."],
+  growth:["Revenue growth","How much sales went up or down compared with the year before.",""],
+  cagr:["Average yearly growth (CAGR)","The steady yearly growth rate that would take you from the first number to the last. Smooths out ups and downs.","Rough guide: above 10% a year is fast, 3–10% steady, below 3% slow."],
+  roe:["Return on equity (ROE)","Net income ÷ shareholders' equity. How much profit the company makes with the shareholders' money.","Above ~15% is generally strong. Very high ROE can also come from very low equity (lots of debt), so check debt too."],
+  le:["Liabilities / equity","How much the company owes for every 1 of shareholders' money. A measure of how much it relies on borrowing.","Below 1x is light, 1–3x moderate. Banks and insurers are always high — that's normal for them."],
+  fy:["Fiscal year (FY)","The company's accounting year. It doesn't have to match the calendar: Apple's ends in September, Microsoft's in June.",""],
+  "10-K":["10-K — annual report","The big yearly report US companies must file: business description, risks, audited financial statements and management's discussion.","Best single document to understand a company. Start with 'Business', 'Risk Factors' and 'Management's Discussion'."],
+  "10-Q":["10-Q — quarterly report","Shorter, unaudited update filed after each of the first three quarters.",""],
+  "8-K":["8-K — major event report","Filed within 4 business days of important news: results, acquisitions, CEO changes, auditor changes, big write-downs, cyber attacks.","The app flags the event types that are often bad news."],
+  "20-F":["20-F — annual report (foreign company)","The foreign-company version of the 10-K, used by e.g. Alibaba, SAP, Novartis. Often in their home currency.",""],
+  "6-K":["6-K — foreign company update","Used by foreign companies to share results and announcements made at home.",""],
+  form4:["Form 4 — insider trade","Filed within 2 business days when a director or senior manager buys or sells the company's shares.","Insiders sell for many reasons (taxes, diversifying). Buying with their own money is usually the more meaningful signal."],
+  adr:["ADR","American Depositary Receipt: a certificate traded in the US that represents shares of a foreign company. Most Chinese companies are owned by US investors this way.",""],
+  xbrl:["XBRL","Data tags inside filings that make the numbers machine-readable. This is where the app gets financials from.",""]
+};
+const T = (key, label) => `<span class="term" data-term="${esc(key)}">${esc(label || (GLOSS[key]?GLOSS[key][0]:key))}</span>`;
+function sheet(html){
+  $("#modal").innerHTML = `<div class="modal" id="mbg"><div class="sheet">${html}<div class="row" style="margin-top:12px"><button class="ghost" id="mclose">Close</button></div></div></div>`;
+  $("#mclose").onclick = () => $("#modal").innerHTML="";
+  $("#mbg").onclick = e => { if(e.target.id==="mbg") $("#modal").innerHTML=""; };
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-term]"); if(!t) return;
+  const g = GLOSS[t.dataset.term]; if(!g) return;
+  sheet(`<h2 style="margin:0 0 6px">${esc(g[0])}</h2><p>${esc(g[1])}</p>${g[2]?`<div class="says">💡 ${esc(g[2])}</div>`:""}`);
+});
+
+const FORM_NAMES = {"10-K":"Annual report","10-K/A":"Annual report (amended)","10-Q":"Quarterly report","8-K":"Major event","8-K/A":"Major event (amended)","20-F":"Annual report (foreign)","40-F":"Annual report (Canada)","6-K":"Company update (foreign)","4":"Insider trade","3":"New insider registered","5":"Insider annual summary","144":"Planned insider sale","DEF 14A":"Shareholder meeting & executive pay","DEFA14A":"Shareholder meeting materials","SC 13G":"Big shareholder (5%+, passive)","SC 13G/A":"Big shareholder update","SC 13D":"Big shareholder (5%+, active)","SC 13D/A":"Big shareholder update (active)","SCHEDULE 13G":"Big shareholder (5%+, passive)","SCHEDULE 13G/A":"Big shareholder update","SCHEDULE 13D":"Big shareholder (5%+, active)","S-1":"IPO prospectus","F-1":"IPO prospectus (foreign)","S-3":"Plan to sell shares/bonds","S-8":"Employee share plan","424B2":"Bond/note offering terms","424B5":"Share/bond offering terms","11-K":"Employee savings plan report","SD":"Conflict minerals report","ARS":"Annual report to shareholders","CORRESP":"Letter to the SEC","UPLOAD":"Letter from the SEC"};
+const formName = f => FORM_NAMES[f] || f;
+
+const cagr = (a,b,n) => (a>0 && b>0 && n>0) ? Math.pow(b/a,1/n)-1 : null;
+const isFinancialCo = sub => { const s=Number(sub.sic); return s>=6000 && s<=6799; };
+
+function healthCheck(fin, sub){
+  const tiles=[]; if(!fin || !fin.years.length) return tiles;
+  const Y=fin.years, S=fin.series, D=fin.derived, last=Y[Y.length-1];
+  const w = Y.slice(-6); // up to 5 intervals
+  // 1. Growth
+  const rv = w.filter(y=>S.rev && S.rev[y]!=null);
+  if(rv.length>=3){
+    const g=cagr(S.rev[rv[0]], S.rev[rv[rv.length-1]], rv.length-1);
+    let st,v; if(g==null){st="na";v="n/a";} else if(g>0.10){st="good";v="Growing fast";} else if(g>0.03){st="good";v="Growing steadily";} else if(g>=0){st="ok";v="Growing slowly";} else {st="bad";v="Shrinking";}
+    tiles.push({k:"Growth",st,v,d:g==null?"Not enough data":`Sales ${g>=0?"+":""}${(g*100).toFixed(1)}% a year since ${rv[0]}`,
+      how:`Average yearly revenue growth (CAGR) from ${rv[0]} to ${rv[rv.length-1]}. Rule of thumb: above 10% fast, 3–10% steady, 0–3% slow, below 0 shrinking. Fast growth matters more for young companies; mature giants growing 5% can be excellent businesses.`, term:"cagr"});
+  } else tiles.push({k:"Growth",st:"na",v:"Not enough data",d:"Fewer than 3 years of revenue",how:"The company's revenue isn't tagged in a standard way, or it's newly listed.",term:"revenue"});
+  // 2. Profitability
+  const nm = D.npm[last];
+  if(nm!=null){
+    let st,v; if(nm>0.15){st="good";v="Very profitable";} else if(nm>0.05){st="good";v="Profitable";} else if(nm>=0){st="ok";v="Thin profits";} else {st="bad";v="Losing money";}
+    tiles.push({k:"Profitability",st,v,d:`Keeps ${(nm*100).toFixed(1)}¢ profit per $1 of sales (${last})`,how:"Net margin = net income ÷ revenue, latest year. Rule of thumb: above 15% very profitable, 5–15% healthy, 0–5% thin, below 0 losing money. Industries differ a lot — compare with similar companies.",term:"margin"});
+  } else tiles.push({k:"Profitability",st:"na",v:"n/a",d:"Margin not available",how:"Revenue or net income not tagged for the latest year.",term:"margin"});
+  // 3. Cash
+  const fy = Object.keys(D.fcf).filter(y=>Y.includes(y)).slice(-5);
+  if(fy.length>=2){
+    const pos=fy.filter(y=>D.fcf[y]>0).length;
+    let st = pos>=Math.ceil(fy.length*0.8)?"good": pos>=Math.ceil(fy.length*0.4)?"ok":"bad";
+    tiles.push({k:"Cash generation",st,v:st==="good"?"Generates cash":st==="ok"?"Mixed":"Burns cash",d:`Free cash flow positive in ${pos} of ${fy.length} years`,how:"Free cash flow = operating cash flow − capex. Companies that reliably produce spare cash can fund dividends, buybacks and growth without borrowing. Young growth companies often burn cash on purpose — then check how much cash they have left.",term:"fcf"});
+  } else tiles.push({k:"Cash generation",st:"na",v:"n/a",d:"Cash flow data not available",how:"Operating cash flow or capex not tagged.",term:"fcf"});
+  // 4. Debt
+  if(isFinancialCo(sub)) tiles.push({k:"Debt load",st:"na",v:"Not comparable",d:"Banks & insurers always carry high liabilities",how:"For banks and insurers, customer deposits and insurance reserves count as liabilities, so normal debt ratios don't apply. Look at regulatory capital ratios in the annual report instead.",term:"le"});
+  else if(S.eq && S.eq[last]!=null && S.eq[last]<=0) tiles.push({k:"Debt load",st:"bad",v:"Negative equity",d:"Owes more than it owns on paper",how:"Shareholders' equity is below zero. Sometimes this comes from years of large share buybacks by very profitable companies (not necessarily dangerous); in weaker companies it signals distress. Check cash generation alongside.",term:"eq"});
+  else if(D.le[last]!=null){
+    const r=D.le[last]; let st,v; if(r<1){st="good";v="Light";} else if(r<=3){st="ok";v="Moderate";} else {st="bad";v="Heavy";}
+    tiles.push({k:"Debt load",st,v,d:`Owes ${r.toFixed(2)} for every 1 of equity (${last})`,how:"Liabilities ÷ shareholders' equity. Rule of thumb: below 1x light, 1–3x moderate, above 3x heavy. Utilities and telecoms normally run higher.",term:"le"});
+  } else tiles.push({k:"Debt load",st:"na",v:"n/a",d:"Balance sheet data not available",how:"Liabilities or equity not tagged.",term:"le"});
+  // 5. Consistency
+  const ny = Y.filter(y=>S.ni && S.ni[y]!=null), losses = ny.filter(y=>S.ni[y]<0).length;
+  const declines = Y.filter((y,i)=>i>0 && S.rev && S.rev[y]!=null && S.rev[Y[i-1]]!=null && S.rev[y]<S.rev[Y[i-1]]).length;
+  if(ny.length>=3){
+    let st = losses===0 && declines<=1 ? "good" : losses<=1 && declines<=3 ? "ok" : "bad";
+    tiles.push({k:"Consistency",st,v:st==="good"?"Steady":st==="ok"?"Some bumps":"Unpredictable",d:`${losses} loss year${losses===1?"":"s"}, ${declines} sales drop${declines===1?"":"s"} in ${Y.length} yrs`,how:"Counts years with a loss and years where sales fell. Steady companies are easier to understand and value; bumpy ones need you to understand why.",term:"ni"});
+  }
+  return tiles;
+}
+function overallLine(tiles){
+  const g=tiles.filter(t=>t.st==="good").length, b=tiles.filter(t=>t.st==="bad").length;
+  if(!tiles.length) return "";
+  if(b===0 && g>=4) return "Strong across the board on these basic checks.";
+  if(b===0) return "Solid overall, with a few areas worth a closer look.";
+  if(b>=3) return "Several warning signs — understand why before going further.";
+  return "A mix of strengths and weak spots — tap a tile to see why.";
+}
+function trendSentence(name, years, obj, unit){
+  const ys = years.filter(y=>obj && obj[y]!=null); if(ys.length<2) return "";
+  const a=obj[ys[0]], b=obj[ys[ys.length-1]], prev=obj[ys[ys.length-2]];
+  const cur = unit && !/\/shares/.test(unit) ? " "+unit : "";
+  let s = `${name} went from <b>${fmtNum(a,unit)}</b> in ${ys[0]} to <b>${fmtNum(b,unit)}</b>${cur} in ${ys[ys.length-1]}`;
+  const g = cagr(a,b,ys.length-1); if(g!=null) s += ` — about <b>${g>=0?"+":""}${(g*100).toFixed(1)}% a year</b>`;
+  s += ". ";
+  if(prev>0) { const ch=b/prev-1; s += `Last year: ${ch>=0?"up":"down"} ${Math.abs(ch*100).toFixed(1)}%. `; }
+  const neg = ys.filter(y=>obj[y]<0).length, ups = ys.filter((y,i)=>i>0&&obj[y]>obj[ys[i-1]]).length;
+  if(neg) s += `Negative in ${neg} of ${ys.length} years.`;
+  else if(ups===ys.length-1) s += "It rose every single year.";
+  else if(ups>=(ys.length-1)*0.7) s += "Mostly rising, with the odd dip.";
+  else if(ups<=(ys.length-1)*0.3) s += "Mostly falling.";
+  else s += "Up-and-down pattern.";
+  return s;
+}
+function owesBar(fin, sub){
+  const y=fin.years[fin.years.length-1], A=fin.series.assets&&fin.series.assets[y], L=fin.series.liab&&fin.series.liab[y];
+  let E=fin.series.eq&&fin.series.eq[y];
+  if(!A || L==null) return "";
+  const u=fin.units.assets, lw=Math.min(100,Math.max(0,L/A*100)), ew=Math.max(0,100-lw);
+  return `<div class="chart" style="margin-top:8px"><div class="t">What it owns vs what it owes (${y})</div>
+  <svg viewBox="0 0 320 92" width="100%" role="img" aria-label="Assets versus liabilities">
+   <text x="0" y="12" font-size="10" fill="var(--muted)">Owns (assets) ${fmtNum(A,u)}</text>
+   <rect x="0" y="17" width="320" height="22" rx="4" fill="var(--pos)"/>
+   <text x="0" y="56" font-size="10" fill="var(--muted)">Owes ${fmtNum(L,u)}  ·  Shareholders' part ${fmtNum(A-L,u)}</text>
+   <rect x="0" y="61" width="${(lw*3.2).toFixed(1)}" height="22" rx="4" fill="var(--neg)"/>
+   <rect x="${(lw*3.2).toFixed(1)}" y="61" width="${(ew*3.2).toFixed(1)}" height="22" rx="4" fill="#16a34a"/>
+  </svg>
+  <p class="how">Top bar = everything the company owns. Bottom bar splits it: <span style="color:var(--neg)">■</span> what it owes to lenders and suppliers, <span style="color:#16a34a">■</span> what's left for shareholders. ${isFinancialCo(sub)?"For banks/insurers the red part is always large (customer deposits).":"The bigger the green part, the less the company depends on borrowing."}</p></div>`;
+}
+
+/* ================= Prices: catalogue of non-company assets ================= */
+const ASSETS = {
+  Indices: [["^GSPC","S&P 500","US — 500 biggest companies"],["^IXIC","Nasdaq","US — tech-heavy"],["^STOXX50E","Euro Stoxx 50","Eurozone — 50 leaders"],["^GDAXI","DAX","Germany — 40 biggest"],["^SSMI","SMI","Switzerland — 20 biggest"],["^ISEQ","ISEQ","Ireland"],["^HSI","Hang Seng","Hong Kong / China"],["000001.SS","Shanghai Composite","Mainland China"]],
+  Mood: [["^VIX","Fear gauge (VIX)","How nervous US investors are"],["^TNX","US 10-year bond","What a safe US government loan pays a year"]],
+  Commodities: [["GC=F","Gold","Safe-haven metal"],["SI=F","Silver","Precious & industrial metal"],["BZ=F","Brent oil","World oil price"],["CL=F","WTI oil","US oil price"],["NG=F","Natural gas","US gas price"],["HG=F","Copper","Barometer of industry"],["ZW=F","Wheat","Food staple"]],
+  Currencies: [["EURUSD=X","Euro in US dollars","How many $ one € buys"],["USDCNY=X","US dollar in Chinese yuan",""],["USDCHF=X","US dollar in Swiss francs",""]],
+  ETFs: [["SPY","S&P 500 ETF","Owns the 500 biggest US companies"],["QQQ","Nasdaq-100 ETF","US tech giants"],["VT","World stock ETF","~9,000 companies worldwide"],["VGK","Europe ETF","Large European companies"],["EWG","Germany ETF","German companies"],["EWL","Switzerland ETF","Swiss companies"],["EIRL","Ireland ETF","Irish companies"],["MCHI","China ETF","Chinese companies"],["KWEB","China internet ETF","Alibaba, Tencent, PDD…"],["SMH","Semiconductor ETF","Chip makers"],["GLD","Gold ETF","Tracks the gold price"],["TLT","Long US bond ETF","20+ year US government bonds"],["VNQ","US real estate ETF","Property companies"]]
+};
+const ASSET_INFO = {}; Object.entries(ASSETS).forEach(([g,l])=>l.forEach(([s,n,d])=>ASSET_INFO[s]={name:n,sub:d,group:g}));
+const SEC_THEME = {"GC=F":'"gold prices"',"GLD":'"gold prices"',"SI=F":'"silver prices"',"BZ=F":'"oil prices"',"CL=F":'"oil prices"',"NG=F":'"natural gas prices"',"HG=F":'"copper prices"',"ZW=F":'"wheat prices"',"MCHI":'"China" "tariffs"',"KWEB":'"China" "regulatory"',"SMH":'"export controls" semiconductors',"TLT":'"interest rates" refinancing',"VNQ":'"commercial real estate"',"^VIX":'"market volatility"',"^TNX":'"interest rates" refinancing',"EWG":'"Germany" "energy costs"',"VGK":'"Europe" demand'};
+
+const PX = {};
+async function getChart(sym, range, interval){
+  const k=sym+"|"+range+"|"+interval; if(PX[k] && Date.now()-PX[k].at<300000) return PX[k].d;
+  const d = await api(`/px/chart?symbol=${encodeURIComponent(sym)}&range=${range}&interval=${interval}`);
+  PX[k]={d,at:Date.now()}; return d;
+}
+const series = d => { const o=[]; (d.t||[]).forEach((t,i)=>{ const c=d.c[i], a=d.a?d.a[i]:c; if(c!=null) o.push({t:t*1000,c,a:a??c}); }); return o; };
+const money = (v,cur) => v==null||isNaN(v) ? "–" : (cur==="USD"?"$":cur&&cur!=="USD"?cur+" ":"") + (Math.abs(v)>=1000? v.toLocaleString(undefined,{maximumFractionDigits:0}) : v.toFixed(v<10?2:2));
+const sgnPct = (v,d=1) => v==null||isNaN(v) ? "–" : (v>=0?"+":"−")+Math.abs(v*100).toFixed(d)+"%";
+const bondYield = d => { const v=d&&d.meta&&d.meta.price; return v==null?null:(v>20?v/10:v); };
+
+function moveWord(ch, group){
+  if(ch==null) return "";
+  const a=Math.abs(ch*100), k = group==="Currencies"?0.5 : group==="Commodities"?1.5 : 1;
+  if(a<0.3*k) return "quiet"; if(a<1*k) return "normal day"; if(a<2*k) return "big move"; return "very big move";
+}
+const vixWord = v => v==null?"":v<15?"calm":v<20?"normal":v<30?"nervous":"fearful";
+const moveColor = ch => ch==null?"":ch>=0?"color:#16a34a":"color:var(--neg)";
+
+/* ---- line chart: growth of $1,000 ---- */
+function lineChart(pts, title, foot){
+  if(!pts || pts.length<2) return "";
+  const W=320,H=140,pt=16,pb=18,pl=2,pr=2;
+  const v0=pts[0].a, vals=pts.map(p=>1000*p.a/v0);
+  const mx=Math.max(1000,...vals), mn=Math.min(1000,...vals), span=(mx-mn)||1;
+  const X=i=>pl+i*(W-pl-pr)/(pts.length-1), Yy=v=>pt+(mx-v)/span*(H-pt-pb);
+  const d=vals.map((v,i)=>`${i?"L":"M"}${X(i).toFixed(1)},${Yy(v).toFixed(1)}`).join("");
+  const end=vals[vals.length-1], up=end>=1000, col=up?"#16a34a":"var(--neg)";
+  const y1=new Date(pts[0].t).getFullYear(), y2=new Date(pts[pts.length-1].t).toLocaleDateString(undefined,{month:"short",year:"numeric"});
+  return `<div class="chart"><div class="t">${esc(title)}</div>
+  <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)}">
+   <line x1="0" x2="${W}" y1="${Yy(1000).toFixed(1)}" y2="${Yy(1000).toFixed(1)}" stroke="var(--muted)" stroke-dasharray="3 3"/>
+   ${txt0(4,Yy(1000)-3,"$1,000 start","start")}
+   <path d="${d}" fill="none" stroke="${col}" stroke-width="2"/>
+   ${txt0(W-2,Math.max(12,Yy(end)-5),"$"+Math.round(end).toLocaleString(),"end",col,1)}
+   ${txt0(2,H-4,String(y1),"start")}${txt0(W-2,H-4,y2,"end")}
+  </svg>${foot?`<p class="how">${foot}</p>`:""}</div>`;
+}
+const txt0=(x,y,s,a="middle",c="var(--muted)",b)=>`<text x="${x}" y="${y.toFixed?y.toFixed(1):y}" font-size="10" text-anchor="${a}" fill="${c}" ${b?'font-weight="700"':""}>${esc(s)}</text>`;
+function rangeSlice(daily, monthly, R){
+  const now=Date.now(), yrs={"1Y":1,"5Y":5,"10Y":10}[R];
+  const src = R==="1Y" ? daily : monthly;
+  return src.filter(p=>p.t>=now-yrs*365.25*864e5);
+}
+function growthLine(pts){
+  if(!pts||pts.length<2) return "";
+  const end=1000*pts[pts.length-1].a/pts[0].a, yrs=(pts[pts.length-1].t-pts[0].t)/(365.25*864e5);
+  const g = yrs>1.5 ? Math.pow(end/1000,1/yrs)-1 : null;
+  return `$1,000 invested ${yrs<1.5?"a year":Math.round(yrs)+" years"} ago would now be about <b>$${Math.round(end).toLocaleString()}</b>${g!=null?` — about <b>${sgnPct(g)} a year</b>`:""} (including dividends where paid).`;
+}
+
+/* ---- price temperature: is it running hot or cold vs its own history? ---- */
+function priceStats(daily, monthly){
+  const c=daily.map(p=>p.c), price=c[c.length-1];
+  const last200=c.slice(-200), avg200=last200.reduce((s,v)=>s+v,0)/last200.length;
+  const hi=Math.max(...c), lo=Math.min(...c);
+  const rets=[]; for(let i=1;i<c.length;i++) if(c[i-1]>0) rets.push(Math.log(c[i]/c[i-1]));
+  const mean=rets.reduce((s,v)=>s+v,0)/(rets.length||1);
+  const vol=Math.sqrt(rets.reduce((s,v)=>s+(v-mean)**2,0)/(rets.length||1))*Math.sqrt(252);
+  const r1 = daily.length>200 ? daily[daily.length-1].a/daily[0].a-1 : null;
+  const mc=monthly.map(p=>p.c), pct10 = mc.length>24 ? mc.filter(v=>v<price).length/mc.length : null;
+  const yrs = monthly.length>24 ? (monthly[monthly.length-1].t-monthly[0].t)/(365.25*864e5) : null;
+  const typical = yrs ? Math.pow(monthly[monthly.length-1].a/monthly[0].a,1/yrs)-1 : null;
+  return {price, avg200, vs200:price/avg200-1, hi, lo, pos52:(hi-lo)?(price-lo)/(hi-lo):null, vol, r1, pct10, typical, yrs};
+}
+const volWord = v => v<0.15?"calm":v<0.30?"normal":v<0.50?"bumpy":"wild";
+function temperature(st, group){
+  const f=[]; let score=0;
+  if(st.vs200>0.10){score++; f.push(["pricier",`Price is <b>${sgnPct(st.vs200)}</b> above its 200-day average (its "usual" level lately) — running warm.`]);}
+  else if(st.vs200<-0.10){score--; f.push(["cheaper",`Price is <b>${sgnPct(st.vs200)}</b> below its 200-day average — it has cooled off.`]);}
+  else f.push(["neutral",`Price is close to its 200-day average (${sgnPct(st.vs200)}) — nothing unusual.`]);
+  if(st.pos52!=null){ if(st.pos52>0.9){score++; f.push(["pricier","It's trading near its <b>highest level of the past year</b>."]);} else if(st.pos52<0.1){score--; f.push(["cheaper","It's trading near its <b>lowest level of the past year</b>."]);} else f.push(["neutral",`It sits ${Math.round(st.pos52*100)}% of the way between its 1-year low and high.`]); }
+  if(st.pct10!=null){ if(st.pct10>0.9){score++; f.push(["pricier",`Higher than <b>${Math.round(st.pct10*100)}%</b> of month-end prices over the last ${Math.round(st.yrs)} years.`]);} else if(st.pct10<0.2){score--; f.push(["cheaper",`Lower than most of its prices over the last ${Math.round(st.yrs)} years (only ${Math.round(st.pct10*100)}% were lower).`]);} else f.push(["neutral",`Middle of its ${Math.round(st.yrs)}-year range (${Math.round(st.pct10*100)}% of past prices were lower).`]); }
+  if(st.r1!=null && st.typical!=null){ const gap=st.r1-st.typical; if(gap>0.15){score++; f.push(["pricier",`Up <b>${sgnPct(st.r1)}</b> in the last year vs a typical <b>${sgnPct(st.typical)}</b> a year — much faster than normal.`]);} else if(gap<-0.15){score--; f.push(["cheaper",`${st.r1>=0?"Up":"Down"} <b>${sgnPct(st.r1)}</b> in the last year vs a typical <b>${sgnPct(st.typical)}</b> a year — lagging its normal pace.`]);} else f.push(["neutral",`Last year ${sgnPct(st.r1)}, in line with its typical ${sgnPct(st.typical)} a year.`]); }
+  const verdict = score>=3?"Running very hot":score===2?"Running hot":score<=-2?"Cooled off":"Normal range";
+  const cls = score>=2?"bad":score<=-2?"good":"ok";
+  return {score, verdict, cls, factors:f};
+}
+const fIcon = k => k==="pricier"?'<span style="color:var(--neg)">▲</span>':k==="cheaper"?'<span style="color:#16a34a">▼</span>':'<span class="muted">●</span>';
+
+/* ================= Valuation of a stock from SEC numbers + price ================= */
+function valuation(fin, monthly, price, pxCur, splits, bond, sub, tiles){
+  const raw = fin && fin.raw && fin.raw.eps;
+  if(!raw) return {na:"The company doesn't report earnings per share in a standard format, so we can't price it on profits automatically."};
+  const unit = fin.units.eps||"";
+  if(!/^USD\//.test(unit) || pxCur!=="USD") return {na:`Its profits are reported in ${unit.split("/")[0]||"another currency"} per share while the US share price is in ${pxCur||"another currency"} (often per ADR, which can bundle several shares). An automatic comparison would be misleading — use "Explain the price" below instead.`};
+  const adj = y => { const r=raw[y]; if(!r) return null; const f=(splits||[]).filter(s=>s.date*1000>new Date(r.filed).getTime()).reduce((m,s)=>m*s.ratio,1); return r.val/f; };
+  const ys = fin.years.filter(y=>raw[y]); if(!ys.length) return {na:"No earnings-per-share history found."};
+  const L=ys[ys.length-1], eps=adj(L);
+  const priceAt = end => { const t=new Date(end).getTime()+20*864e5; const c=monthly.filter(p=>p.t<=t); return c.length?c[c.length-1].c:null; };
+  const out = {L, eps, price, steps:[], factors:[]};
+  out.steps.push(`Share price now: <b>${money(price,"USD")}</b>.`);
+  out.steps.push(`Earnings per share in the last full year (FY${L}, from the annual report filed with the SEC): <b>${money(eps,"USD")}</b>${(splits||[]).length?" (adjusted for share splits)":""}.`);
+  if(eps<=0){
+    const ni=fin.series.ni&&fin.series.ni[L], rev=fin.series.rev&&fin.series.rev[L];
+    const shares = ni && eps ? ni/eps : null, mcap = shares? shares*price : null;
+    out.verdict="Can't judge on profits"; out.cls="na";
+    out.head = `The company <b>lost money</b> last year, so the usual "price for each $1 of profit" doesn't work.`;
+    if(mcap && rev) out.factors.push(["neutral",`Instead: you pay about <b>$${(mcap/rev).toFixed(1)}</b> for every $1 of yearly <i>sales</i> (price-to-sales ${(mcap/rev).toFixed(1)}). The price is a bet on future profits.`]);
+    return out;
+  }
+  const pe = price/eps; out.pe=pe;
+  if(pe>400) { out.verdict="Can't judge reliably"; out.cls="na"; out.head=`Profits are tiny compared with the price (P/E ${pe.toFixed(0)}), so ratios aren't meaningful.`; return out; }
+  out.head = `You pay <b>$${pe.toFixed(1)}</b> for every <b>$1</b> of yearly profit. ${T("pe","(P/E "+pe.toFixed(1)+")")}`;
+  out.steps.push(`Price ÷ earnings per share = ${money(price,"USD")} ÷ ${money(eps,"USD")} = <b>P/E ${pe.toFixed(1)}</b>.`);
+  let score=0;
+  // 1. vs own history
+  const hist = ys.slice(0,-1).map(y=>{ const e=adj(y), p=priceAt(raw[y].end); return (e>0&&p)?{y,pe:p/e}:null; }).filter(Boolean).filter(h=>h.pe<400);
+  out.hist=hist;
+  if(hist.length>=3){
+    const s=hist.map(h=>h.pe).sort((a,b)=>a-b), med=s[Math.floor(s.length/2)]; out.median=med;
+    const rel=pe/med;
+    let k="neutral", t=`That's close to its usual level: over FY${hist[0].y}–FY${hist[hist.length-1].y} investors typically paid about <b>$${med.toFixed(1)}</b> per $1 of profit.`;
+    if(rel>1.6){score+=2;k="pricier";t=`That's <b>much more than usual</b>: over FY${hist[0].y}–FY${hist[hist.length-1].y} investors typically paid about <b>$${med.toFixed(1)}</b> per $1 of profit (${Math.round((rel-1)*100)}% more now).`;}
+    else if(rel>1.2){score+=1;k="pricier";t=`That's <b>more than usual</b>: typically about <b>$${med.toFixed(1)}</b> per $1 of profit over FY${hist[0].y}–FY${hist[hist.length-1].y} (${Math.round((rel-1)*100)}% more now).`;}
+    else if(rel<0.8){score-=1;k="cheaper";t=`That's <b>less than usual</b>: typically about <b>$${med.toFixed(1)}</b> per $1 of profit over FY${hist[0].y}–FY${hist[hist.length-1].y} (${Math.round((1-rel)*100)}% less now).`;}
+    out.factors.push([k,t]);
+    out.steps.push(`Past P/E at each fiscal year-end (year-end share price ÷ that year's EPS): ${hist.map(h=>`FY${h.y} ${h.pe.toFixed(1)}`).join(", ")}. Middle value: <b>${med.toFixed(1)}</b>.`);
+  } else out.factors.push(["neutral","Not enough history to compare with its usual price level."]);
+  // 2. vs safe bond
+  const ey=1/pe; out.ey=ey;
+  if(bond!=null){
+    const b=bond/100; let k="neutral", t=`If the company paid out all its profit, you'd earn <b>${(ey*100).toFixed(1)}%</b> a year on your money — similar to the <b>${bond.toFixed(1)}%</b> a safe US government bond pays. Shares carry more risk, so investors usually want more.`;
+    if(ey<b-0.01){score+=1;k="pricier";t=`If the company paid out all its profit, you'd earn only <b>${(ey*100).toFixed(1)}%</b> a year — <b>less than the ${bond.toFixed(1)}%</b> a safe US government bond pays. Buyers are counting on profits growing.`;}
+    else if(ey>b+0.02){score-=1;k="cheaper";t=`If the company paid out all its profit, you'd earn <b>${(ey*100).toFixed(1)}%</b> a year — <b>more than the ${bond.toFixed(1)}%</b> a safe US government bond pays.`;}
+    out.factors.push([k,t]);
+    out.steps.push(`Earnings yield = 1 ÷ P/E = <b>${(ey*100).toFixed(1)}%</b>, compared with the US 10-year government bond yield of <b>${bond.toFixed(2)}%</b>.`);
+  }
+  // 3. growth-adjusted
+  const gy = ys.slice(-6).filter(y=>adj(y)>0);
+  if(gy.length>=3){
+    const g = cagr(adj(gy[0]), adj(gy[gy.length-1]), gy.length-1); out.g=g;
+    if(g!=null && g>0.01){
+      const peg=pe/(g*100); out.peg=peg;
+      let k="neutral", t=`Profit per share grew about <b>${sgnPct(g)}</b> a year. For that growth the price looks <b>reasonable</b> (growth-adjusted ratio ${peg.toFixed(1)}).`;
+      if(peg<1){score-=1;k="cheaper";t=`Profit per share grew about <b>${sgnPct(g)}</b> a year — fast enough that the price looks <b>modest for the growth</b> (growth-adjusted ratio ${peg.toFixed(1)}; below 1 is considered cheap).`;}
+      else if(peg>2.5){score+=1;k="pricier";t=`Profit per share grew only about <b>${sgnPct(g)}</b> a year — <b>slow for this price</b> (growth-adjusted ratio ${peg.toFixed(1)}; above 2.5 is considered expensive).`;}
+      out.factors.push([k,t]);
+      out.steps.push(`Profit-per-share growth FY${gy[0]}→FY${gy[gy.length-1]}: <b>${sgnPct(g)}</b> a year. P/E ÷ growth (${pe.toFixed(1)} ÷ ${(g*100).toFixed(1)}) = <b>PEG ${peg.toFixed(2)}</b>.`);
+    } else if(g!=null){ out.factors.push(["pricier",`Profit per share has <b>not grown</b> (${sgnPct(g)} a year since FY${gy[0]}), so the price relies on a recovery.`]); score+=1; }
+  }
+  // payback
+  const gp = Math.min(Math.max(out.g||0,0),0.15); let cum=0,e=eps,n=0; while(cum<price && n<60){ n++; e*=1+gp; cum+=e; }
+  out.payback = n;
+  out.steps.push(`Payback: with profits growing ${(gp*100).toFixed(0)}% a year (past growth, capped at 15%), it takes about <b>${n>=60?"60+":n} years</b> of profit to earn back today's price.`);
+  out.verdict = score<=-2?"Looks cheap":score===-1?"Slightly cheap":score===0?"Fairly priced":score===1?"Slightly expensive":score===2?"Expensive":"Very expensive";
+  out.cls = score<=-1?"good":score<=1?"ok":"bad";
+  const bad = (tiles||[]).filter(t=>t.st==="bad").length, growthTile=(tiles||[]).find(t=>t.k==="Growth");
+  if(score<=-1 && bad>=2) out.warn = "Cheap for a reason? The health check shows several weak spots — a low price can reflect real problems (a 'value trap').";
+  else if(score>=2 && growthTile && growthTile.st==="good") out.warn = "Investors are paying up because they expect the strong growth to continue. If growth slows, high-priced shares tend to fall hard.";
+  if(/^20-F|^40-F/.test((CO&&CO.filings.find(f=>/^(10-K|20-F|40-F)/.test(f.form))||{}).form||"")) out.warn = (out.warn?out.warn+" ":"")+"Foreign company: check whether one US share (ADR) equals one ordinary share before relying on these numbers.";
+  return out;
+}
+
+/* ================= Today ================= */
+async function viewToday(){
+  view.innerHTML = loading("Checking the markets…");
+  const groups=["Indices","Mood","Commodities","Currencies"];
+  const syms=groups.flatMap(g=>ASSETS[g].map(a=>a[0]));
+  let Q; try{ Q=(await api("/px/quotes?symbols="+encodeURIComponent(syms.join(",")))).quotes; }catch(e){ view.innerHTML=errBox(e); return; }
+  const q = s => Q.find(x=>x.symbol===s)||{};
+  const idx = ASSETS.Indices.map(a=>({...a, ...q(a[0])})).filter(x=>x.change!=null);
+  const up = idx.filter(x=>x.change>0).length, big = idx.slice().sort((a,b)=>Math.abs(b.change)-Math.abs(a.change))[0];
+  const vix=q("^VIX").price, tnx=bondYield({meta:q("^TNX")});
+  const sentence = idx.length ? `${up===idx.length?`All ${idx.length} stock markets we follow rose`:up===0?`All ${idx.length} stock markets we follow fell`:`${up} of the ${idx.length} stock markets we follow rose`}. ${big?`Biggest move: <b>${esc(big[1])} ${sgnPct(big.change)}</b>. `:""}${vix?`Investors look <b>${vixWord(vix)}</b> (fear gauge ${vix.toFixed(1)}).`:""}` : "Markets data unavailable right now.";
+  const row = (a) => { const x=q(a[0]); const g=ASSET_INFO[a[0]].group;
+    let right;
+    if(a[0]==="^VIX") right = x.price!=null?`<b>${x.price.toFixed(1)}</b> · ${vixWord(x.price)}`:"–";
+    else if(a[0]==="^TNX") right = tnx!=null?`<b>${tnx.toFixed(2)}%</b> a year`:"–";
+    else right = `<span style="${moveColor(x.change)}"><b>${x.change==null?"–":(x.change>=0?"▲ ":"▼ ")+sgnPct(x.change)}</b></span> <span class="muted small">${moveWord(x.change,g)}</span>`;
+    return `<a class="item" href="#/asset/${encodeURIComponent(a[0])}"><span class="grow"><b>${esc(a[1])}</b><div class="small muted">${esc(a[2])}</div></span><span style="text-align:right">${right}</span></a>`; };
+  const cached = LS.get("todayAI",{});
+  const today = new Date().toISOString().slice(0,10);
+  view.innerHTML = `
+  <div class="card hero"><h2 style="font-size:19px">Today in one sentence</h2><div style="font-size:15px">${sentence}</div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="why">Why did markets move? 🧠</button></div></div>
+  <div class="card ai" id="whyCard" style="${cached.date===today?"":"display:none"}"><div id="whyOut" class="md">${cached.date===today?md(cached.text)+srcList(cached.sources):""}</div></div>
+  <div class="card"><h2>📈 Stock markets</h2><div class="list">${ASSETS.Indices.map(row).join("")}</div><p class="how">Each line is a stock-market index — the average price of a country's biggest companies. Tap one to see if it's running hot or cold.</p></div>
+  <div class="card"><h2>🌡️ Market mood</h2><div class="list">${ASSETS.Mood.map(row).join("")}</div><p class="how">Fear gauge: below 15 calm, 15–20 normal, 20–30 nervous, above 30 fearful. The bond yield is the "safe" return every investment is compared with — when it rises, shares often look less attractive.</p></div>
+  <div class="card"><h2>🛢️ Commodities</h2><div class="list">${ASSETS.Commodities.map(row).join("")}</div></div>
+  <div class="card"><h2>💱 Currencies</h2><div class="list">${ASSETS.Currencies.map(row).join("")}</div><p class="how">The UAE dirham and Saudi riyal are pegged to the US dollar, so dollar moves are your moves.</p></div>
+  <div class="disc">Prices may be delayed. Research tool only — not investment advice.</div>`;
+  $("#why").onclick = async () => {
+    const c=$("#whyCard"), o=$("#whyOut"); c.style.display=""; o.innerHTML=`<p><span class="spin"></span>Claude is checking today's news…</p>`;
+    const data = syms.map(s=>{const x=q(s);return `${(ASSET_INFO[s]||{}).name||s}: ${x.price??"–"} (${x.change==null?"n/a":sgnPct(x.change,2)} today)`;}).join("\n");
+    const prompt = `Today is ${today}. Market moves today:\n${data}\n\nThe reader is a beginner investor. Search the news and explain in plain words: (1) Today in one sentence; (2) the 2–4 main reasons markets moved, each linked to the specific markets above; (3) any geopolitical or economic events behind it; (4) what a long-term beginner should take from today (usually: one day matters little). Keep it under 250 words. Name your sources with dates.`;
+    try{ const r=await api("/ai",{body:{prompt,max_tokens:1500,web:true}}); LS.set("todayAI",{date:today,text:r.text,sources:r.sources}); o.innerHTML=md(r.text)+srcList(r.sources); }
+    catch(e){ o.innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`; }
+  };
+}
+const srcList = s => s&&s.length ? `<details><summary>Sources (${s.length})</summary><ul class="small">${s.slice(0,8).map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("")}</ul></details>` : "";
+
+/* ================= Asset page (ETF, commodity, index, currency) ================= */
+async function viewAsset(symRaw){
+  const sym = decodeURIComponent(symRaw||"");
+  try{ await loadTickers(); }catch(e){}
+  const secHit = TICKERS && TICKERS.find(t=>t.ticker===sym.toUpperCase()) ;
+  if(secHit && !ASSET_INFO[sym]) { location.replace("#/company/"+secHit.cik); return; }
+  view.innerHTML = loading("Loading price history…");
+  let p10, p1;
+  try{ [p10,p1] = await Promise.all([getChart(sym,"10y","1mo"), getChart(sym,"1y","1d")]); }catch(e){ view.innerHTML=errBox(e); return; }
+  const info = ASSET_INFO[sym] || {name:p1.meta.name, sub:p1.meta.type||"", group: p1.meta.type==="ETF"?"ETFs":"Other"};
+  const M=p1.meta, daily=series(p1), monthly=series(p10);
+  if(daily.length<30){ view.innerHTML=errBox(new Error("Not enough price history for "+sym)); return; }
+  const st=priceStats(daily, monthly), tp=temperature(st, info.group);
+  const isETF = info.group==="ETFs"||M.type==="ETF", isCom = info.group==="Commodities", isBond = sym==="^TNX", isVix = sym==="^VIX", isFx = info.group==="Currencies";
+  const prev = M.previousClose ?? null;
+  const why = isETF ? "An ETF is a basket of many shares (or gold, bonds…) you buy in one go. Its true value depends on what's inside it, so here we judge its price against its own history."
+    : isCom ? "Commodities don't make profits, so there's no 'fair price' formula. Prices follow supply and demand (wars, weather, interest rates, China's economy). So we compare today's price with its own history."
+    : isBond ? "This is the interest a safe 10-year US government loan pays. Higher yields make shares and property look less attractive, and make borrowing more expensive."
+    : isVix ? "The fear gauge measures how much the market expects prices to swing. Spikes happen during crises; very low levels can mean complacency."
+    : isFx ? "Currency moves change what foreign investments are worth to you. AED and SAR are pegged to the dollar."
+    : "A stock-market index is the average price of a group of big companies — a quick read on a whole country's market.";
+  const theme = SEC_THEME[sym];
+  view.innerHTML = `
+  <div class="card"><div class="row"><div class="grow"><h2 style="margin:0;font-size:19px">${esc(info.name)}</h2><div class="muted small">${esc(sym)} · ${esc(info.sub||"")}</div></div>
+    <div style="text-align:right"><div style="font-size:20px;font-weight:700">${isBond?(bondYield(p1)).toFixed(2)+"%":money(M.price, isFx||isVix?"":M.currency)}</div>
+    ${prev?`<div class="small" style="${moveColor(M.price/prev-1)}">${sgnPct(M.price/prev-1,2)} today</div>`:""}</div></div>
+    <p class="how" style="margin-top:8px">${why}</p></div>
+  ${(!isBond&&!isVix&&!isFx)?`<div class="card"><h2>💵 If you had invested $1,000</h2><div class="chips" id="rg">${["1Y","5Y","10Y"].map((r,i)=>`<span class="chip ${i===1?"on":""}" data-r="${r}">${r}</span>`).join("")}</div><div id="lc"></div></div>`:""}
+  <div class="card"><h2>🌡️ Hot or cold?</h2>
+    <div class="tile ${tp.cls}" style="cursor:default"><div class="v">${esc(tp.verdict)}</div><div class="d">Compared with its own recent and long-term history</div></div>
+    <div class="list" style="margin-top:6px">${tp.factors.map(([k,t])=>`<div class="item"><span style="width:18px">${fIcon(k)}</span><span class="grow small">${t}</span></div>`).join("")}
+    <div class="item"><span style="width:18px">〰️</span><span class="grow small">Ride: <b>${volWord(st.vol)}</b> — prices typically swing about ±${Math.round(st.vol*100)}% in a year.</span></div></div>
+    <p class="how">"Hot" means the price has risen faster than usual — not that it must fall. Prices can stay hot for a long time. ▲ = pricier than usual, ▼ = cheaper than usual.</p>
+  </div>
+  <div class="card ai"><h2>🧠 Ask Claude</h2><div class="row"><button id="aW">Why is it moving?</button><button class="ghost" id="aE">Is this price sensible?</button>${theme?`<a class="btn ghost" id="aS" href="#/search">SEC trend</a>`:""}</div><div id="aOut" class="md"></div></div>
+  <div class="disc">Prices may be delayed. Research tool only — not investment advice.</div>`;
+  const drawRange = R => { document.querySelectorAll("#rg .chip").forEach(c=>c.classList.toggle("on",c.dataset.r===R)); const pts=rangeSlice(daily,monthly,R); $("#lc").innerHTML = lineChart(pts,`Growth of $1,000 over ${R}`) + `<div class="says">${growthLine(pts)}</div>`; };
+  if($("#rg")){ $("#rg").onclick=e=>{const c=e.target.closest(".chip"); if(c) drawRange(c.dataset.r);}; drawRange("5Y"); }
+  if(theme) $("#aS").onclick = () => { LS.set("lastSearch",{q:theme,forms:"10-K",s:"",e:""}); LS.set("autoTrend",true); };
+  const facts = `Asset: ${info.name} (${sym}), type ${isETF?"ETF":info.group}. Price ${M.price} ${M.currency||""}. Today ${prev?sgnPct(M.price/prev-1,2):"n/a"}. 1-year return ${sgnPct(st.r1)}. Typical yearly return over ${st.yrs?Math.round(st.yrs):"?"} years ${sgnPct(st.typical)}. vs 200-day average ${sgnPct(st.vs200)}. Position in 1-year range ${st.pos52!=null?Math.round(st.pos52*100)+"%":"n/a"}. Share of past ${st.yrs?Math.round(st.yrs):"?"}-year monthly prices below today ${st.pct10!=null?Math.round(st.pct10*100)+"%":"n/a"}. Volatility ${Math.round(st.vol*100)}%/yr. App reading: ${tp.verdict}.`;
+  const ask = async (web, q) => { const o=$("#aOut"); o.innerHTML=`<p><span class="spin"></span>${web?"Checking recent news…":"Thinking…"}</p>`;
+    try{ const r=await api("/ai",{body:{prompt:facts+"\n\n"+q,max_tokens:1400,web}}); o.innerHTML=md(r.text)+srcList(r.sources);}catch(e){ o.innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`; } };
+  $("#aW").onclick = () => ask(true, `The reader is a beginner. Search recent news and explain in plain words why this has moved over the past days, weeks and year — supply/demand, interest rates, geopolitics, company news. Under 250 words, sources with dates.`);
+  $("#aE").onclick = () => ask(isETF||isCom, `The reader is a beginner. Is the current price sensible? ${isETF?"Explain what the ETF holds and, using what you can find, how expensive its holdings are (e.g. average P/E vs history). ":""}${isCom?"Explain the supply/demand and macro drivers and how today's price compares with its long-run range and production costs where known. ":""}Explain the reasoning step by step in plain words, separate facts from opinion, and end with what would make the price look too high or too low. No buy/sell advice. Under 300 words.`);
+}
+
+/* ================= Router ================= */
+function route(){
+  const h = location.hash.replace(/^#\/?/,"") || "today";
+  const [r, a] = h.split("/");
+  document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on", x.dataset.r===r || ((r==="company"||r==="guide"||r==="asset")&&x.dataset.r==="home")));
+  window.scrollTo(0,0); view.onclick = null; $("#modal").innerHTML="";
+  if(!cfg().worker && !["settings","guide"].includes(r)) return viewSettings(true);
+  ({today:viewToday, asset:()=>viewAsset(a), home:viewHome, company:()=>viewCompany(a), search:viewSearch, guide:viewGuide, settings:()=>viewSettings(false)}[r] || viewToday)();
+}
+window.addEventListener("hashchange", route);
+
+/* ================= Home ================= */
+async function viewHome(){
+  view.innerHTML = loading("Loading company list…");
+  try{ await loadTickers(); }catch(e){ view.innerHTML = errBox(e); return; }
+  const wl = LS.get("watch", []);
+  const mk = LS.get("market","US");
+  view.innerHTML = `
+  <div class="card hero">
+    <h2 style="font-size:19px">Look up a stock, ETF or commodity</h2>
+    <div class="muted small" style="margin-bottom:8px">See if the price makes sense, how healthy the company is, and what's happening — in plain words.</div>
+    <input id="q" placeholder="Apple, NVDA, gold, S&amp;P 500 ETF…" autocomplete="off" style="background:#fff;color:#14202b;border:0">
+    <div id="sugg"></div>
+  </div>
+  ${wl.length?`<div class="card"><h2>⭐ My companies</h2><div class="list">${wl.map(itemRow).join("")}</div></div>`:""}
+  <div class="card"><h2>Browse</h2>
+    <div class="chips" id="mk">${[...Object.keys(MARKETS),"ETFs","Commodities","Indices"].map(k=>`<span class="chip ${k===mk?"on":""}" data-k="${k}">${k}</span>`).join("")}</div>
+    <div id="mkbody"></div>
+  </div>
+  <div class="card"><div class="list">
+    <a class="item" href="#/search"><span>🔎 <b>Search inside all filings</b><div class="small muted">Which companies talk about a topic — and is it rising?</div></span><span class="muted">›</span></a>
+    <a class="item" href="#/guide"><span>📚 <b>What data does the SEC have?</b><div class="small muted">Plain-language guide to the reports and data</div></span><span class="muted">›</span></a>
+  </div></div>
+  <div class="disc">Research tool only — not investment advice.</div>`;
+  const q=$("#q"), sugg=$("#sugg");
+  const findAssets = v => { const Q=v.trim().toLowerCase(); if(!Q) return []; return Object.entries(ASSET_INFO).filter(([s,i])=>s.toLowerCase()===Q||i.name.toLowerCase().includes(Q)||(i.sub||"").toLowerCase().includes(Q)).slice(0,5); };
+  q.addEventListener("input", ()=>{ const a=findAssets(q.value), r=findTickers(q.value, 12-a.length);
+    sugg.innerHTML = (a.length||r.length) ? `<div class="sugg">${a.map(([s,i])=>`<a href="#/asset/${encodeURIComponent(s)}"><span class="tick">${esc(s.replace(/=F|=X|\^/g,""))}</span><span class="grow">${esc(i.name)}</span><span class="muted small">${esc(i.group)}</span></a>`).join("")}${r.map(t=>`<a href="#/company/${t.cik}"><span class="tick">${esc(t.ticker)}</span><span class="grow">${esc(t.name)}</span><span class="muted small">Stock</span></a>`).join("")}</div>` : ""; });
+  q.addEventListener("keydown", e=>{ if(e.key==="Enter"){ const a=findAssets(q.value); if(a[0]) { location.hash="#/asset/"+encodeURIComponent(a[0][0]); return; } const r=findTickers(q.value,1); location.hash = r[0] ? "#/company/"+r[0].cik : "#/asset/"+encodeURIComponent(q.value.trim().toUpperCase()); }});
+  const renderMk = k => {
+    LS.set("market",k);
+    document.querySelectorAll("#mk .chip").forEach(c=>c.classList.toggle("on", c.dataset.k===k));
+    if(ASSETS[k]){ $("#mkbody").innerHTML = `<div class="list">${ASSETS[k].map(([s,n,d])=>`<a class="item" href="#/asset/${encodeURIComponent(s)}"><span class="grow"><b>${esc(n)}</b><div class="small muted">${esc(d)}</div></span><span class="muted small">${esc(s)} ›</span></a>`).join("")}</div>`; return; }
+    const M=MARKETS[k]; const items=M.list.map(byTicker).filter(Boolean);
+    $("#mkbody").innerHTML = `<div class="list">${items.map(itemRow).join("")}</div><p class="muted small">ℹ️ ${esc(M.note)}</p>`;
+  };
+  $("#mk").addEventListener("click", e=>{ const c=e.target.closest(".chip"); if(c) renderMk(c.dataset.k); });
+  renderMk(MARKETS[mk]||ASSETS[mk]?mk:"US");
+}
+const itemRow = t => `<a class="item" href="#/company/${t.cik}"><span class="tick">${esc(t.ticker)}</span><span class="grow">${esc(t.name)}</span><span class="muted small">${esc(t.exchange||"")} ›</span></a>`;
+
+/* ================= Company ================= */
+const ITEMS_8K = {"1.01":"Material agreement","1.02":"Agreement terminated","1.03":"Bankruptcy/receivership","1.05":"Cybersecurity incident","2.01":"Acquisition/disposal completed","2.02":"Results of operations","2.03":"New financial obligation","2.04":"Debt acceleration trigger","2.05":"Exit/restructuring costs","2.06":"Material impairment","3.01":"Delisting notice","3.02":"Unregistered share sale","3.03":"Shareholder rights changed","4.01":"Auditor change","4.02":"Prior financials unreliable","5.01":"Change in control","5.02":"Director/officer change","5.03":"Bylaws/fiscal year change","5.05":"Ethics code change","5.07":"Shareholder vote results","7.01":"Reg FD disclosure","8.01":"Other events","9.01":"Financial statements/exhibits"};
+const FLAG_ITEMS = new Set(["1.03","1.05","2.04","2.05","2.06","3.01","4.01","4.02","5.01"]);
+const FILTERS = {"All":null, "Annual reports":/^(10-K|20-F|40-F)/, "Quarterly":/^(10-Q|6-K)/, "News":/^8-K/, "Insider trades":/^(3|4|5|144)(\/A)?$/, "Big shareholders":/(13D|13G)/i, "Meetings":/^(DEF|DEFA|PRE) ?14/};
+let CO = null; // current company context
+
+async function viewCompany(cik){
+  view.innerHTML = loading("Loading filings and financial data from SEC…");
+  try{
+    const [sub, facts] = await Promise.all([ api("/sec/submissions/"+cik), api("/sec/facts/"+cik).catch(()=>null) ]);
+    const fin = facts ? buildFinancials(facts) : null;
+    const R = sub.filings.recent;
+    const filings = R.accessionNumber.map((a,i)=>({acc:a, form:R.form[i], date:R.filingDate[i], report:R.reportDate[i], doc:R.primaryDocument[i], desc:R.primaryDocDescription[i], items:R.items[i]||""}))
+      .map(f=>({...f, url: f.doc ? `https://www.sec.gov/Archives/edgar/data/${Number(sub.cik)}/${f.acc.replace(/-/g,"")}/${f.doc}` : `https://www.sec.gov/Archives/edgar/data/${Number(sub.cik)}/${f.acc.replace(/-/g,"")}/`}));
+    CO = {cik, sub, fin, filings};
+    renderCompany();
+  }catch(e){ view.innerHTML = errBox(e); }
+}
+function activityStats(filings){
+  const since = d => { const t=new Date(); t.setDate(t.getDate()-d); return t.toISOString().slice(0,10); };
+  const y1=since(365), d90=since(90);
+  const forms={}, items={}; let insider90=0;
+  filings.forEach(f=>{
+    if(f.date>=y1){ forms[f.form]=(forms[f.form]||0)+1; if(/^8-K/.test(f.form)) f.items.split(",").filter(Boolean).forEach(i=>items[i]=(items[i]||0)+1); }
+    if(f.date>=d90 && /^4(\/A)?$/.test(f.form)) insider90++;
+  });
+  return {forms, items, insider90};
+}
+function renderCompany(){
+  const {sub, fin, filings, cik} = CO;
+  const wl = LS.get("watch",[]); const tk=(sub.tickers||[])[0]||"";
+  const starred = wl.some(w=>String(w.cik)===String(Number(cik)));
+  const biz = sub.addresses && sub.addresses.business || {};
+  const st = activityStats(filings);
+  const tiles = healthCheck(fin, sub);
+  const hasFin = fin && fin.years.length;
+  const Y = hasFin ? fin.years : [], S = hasFin ? fin.series : {}, D = hasFin ? fin.derived : {};
+  const lastFY = Y[Y.length-1];
+  const chartBlock = (title, obj, unit, termKey, how, name) => {
+    const c = barChart(title, Y, obj, unit); if(!c) return "";
+    return `<div>${c}<div class="says">${trendSentence(name, Y, obj, unit)}</div><p class="how">${how} ${T(termKey,"What is this?")}</p></div>`;
+  };
+  const termOf = k => ({rev:"revenue"}[k] || k);
+  const tableHtml = !hasFin ? "" : `<div class="tablewrap"><table><thead><tr><th>Year</th>${Y.map(y=>`<th>${y}</th>`).join("")}</tr></thead><tbody>
+    ${METRICS.map(m => S[m.k] ? `<tr><td>${GLOSS[termOf(m.k)]?T(termOf(m.k),m.label):esc(m.label)}</td>${Y.map(y=>{const v=S[m.k][y]; return `<td class="${v<0?"neg":""}">${fmtNum(v,fin.units[m.k])}</td>`;}).join("")}</tr>` : "").join("")}
+    ${Object.keys(D.fcf).length?`<tr><td>${T("fcf","Free cash flow")}</td>${Y.map(y=>`<td class="${D.fcf[y]<0?"neg":""}">${fmtNum(D.fcf[y])}</td>`).join("")}</tr>`:""}
+    ${[["Revenue growth",D.growth,"growth"],["Operating margin",D.opm,"margin"],["Net margin",D.npm,"margin"],["Return on equity",D.roe,"roe"]].map(([l,o,t])=>Object.keys(o).length?`<tr class="sub"><td>${T(t,l)}</td>${Y.map(y=>`<td class="${o[y]<0?"neg":""}">${pct(o[y])}</td>`).join("")}</tr>`:"").join("")}
+    ${Object.keys(D.le).length?`<tr class="sub"><td>${T("le","Liabilities / equity")}</td>${Y.map(y=>`<td>${D.le[y]==null?"–":D.le[y].toFixed(2)+"x"}</td>`).join("")}</tr>`:""}
+    </tbody></table></div><p class="how">Amounts in ${esc(fin.currency)}. K = thousand, M = million, B = billion. Years are fiscal years (${T("fy","what's that?")}).</p>`;
+
+  const news = filings.filter(f=>/^8-K/.test(f.form) || f.form==="6-K").slice(0,8);
+  const newsRow = f => {
+    const its = f.items ? f.items.split(",").filter(Boolean).filter(i=>i!=="9.01") : [];
+    const flagged = its.some(i=>FLAG_ITEMS.has(i));
+    const what = its.length ? its.map(i=>ITEMS_8K[i]||i).join(" · ") : (f.form==="6-K" ? "Company update" : (f.desc||"Announcement"));
+    return `<div class="item"><div class="grow">${flagged?'<span class="flag">⚠️ Watch</span> ':""}<b>${esc(what)}</b><div class="small muted">${esc(f.date)}</div></div>
+      <div class="row" style="flex-wrap:nowrap"><a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener">Open</a><button class="ghost" data-ask="${esc(f.acc)}">Ask AI</button></div></div>`;
+  };
+
+  view.innerHTML = `
+  <div class="card">
+    <div class="row"><div class="grow"><h2 style="margin:0;font-size:19px">${esc(sub.name)}</h2>
+      <div class="muted small">${esc(tk)}${sub.exchanges&&sub.exchanges[0]?" · "+esc(sub.exchanges[0]):""}${biz.stateOrCountryDescription?" · HQ: "+esc(biz.stateOrCountryDescription):""}</div>
+      <div class="small" style="margin-top:2px">${esc(sub.sicDescription||"")}</div></div>
+      <button class="star" id="star" title="Save to My companies">${starred?"★":"☆"}</button></div>
+  </div>
+  <div id="pxArea"></div>
+
+  <div class="card"><h2>Health check</h2>
+    ${tiles.length ? `<div class="says"><b>${esc(overallLine(tiles))}</b></div>
+    <div class="health">${tiles.map((t,i)=>`<div class="tile ${t.st}" data-tile="${i}"><div class="h"><span class="dot ${t.st}"></span>${esc(t.k)}</div><div class="v">${esc(t.v)}</div><div class="d">${esc(t.d)}</div></div>`).join("")}</div>
+    <p class="how">Tap a tile to see how it's worked out. Based on annual reports up to ${esc(lastFY)}.</p>`
+    : `<div class="muted small">This company doesn't publish its numbers in a machine-readable format, so the health check isn't available. You can still read its reports below or ask AI.</div>`}
+  </div>
+
+  <div class="card ai"><h2>🧠 Explain this company</h2>
+    <div class="row"><button id="aiSimple">Explain it simply</button><button class="ghost" id="aiDeep">Detailed analysis</button></div>
+    <div id="aiOut" class="md"></div>
+  </div>
+
+  ${hasFin?`<div class="card"><h2>📈 The trends</h2>
+    <div class="charts">
+      ${chartBlock("Sales (revenue)", S.rev, fin.units.rev, "revenue", "Money from customers each year. You want bars stepping up.", "Sales")}
+      ${chartBlock("Profit (net income)", S.ni, fin.units.ni, "ni", "What's left after all costs. Orange bars below the line are losses.", "Profit")}
+      ${chartBlock("Spare cash (free cash flow)", D.fcf, fin.units.ocf, "fcf", "Real cash left after investing in the business — funds dividends, buybacks, debt repayment.", "Free cash flow")}
+    </div>
+    ${owesBar(fin, sub)}
+    <details style="margin-top:10px"><summary>Show all numbers</summary>${tableHtml}</details>
+  </div>`:""}
+
+  <div class="card"><h2>📰 Recent announcements</h2>
+    <div class="muted small">Important news the company had to report to the SEC.${st.insider90?` Insiders reported <b>${st.insider90}</b> trades in the last 90 days (${T("form4","what's that?")}).`:""}</div>
+    <div class="list">${news.length ? news.map(newsRow).join("") : '<div class="muted small" style="padding:8px 0">No recent announcements.</div>'}</div>
+  </div>
+
+  <div class="card"><h2>📄 All reports</h2>
+    <div class="chips" id="ff">${Object.keys(FILTERS).map((k,i)=>`<span class="chip ${i===0?"on":""}" data-k="${esc(k)}">${esc(k)}</span>`).join("")}</div>
+    <div class="list" id="fl"></div>
+  </div>
+  <div class="disc">Data: SEC EDGAR. Research tool only — not investment advice.</div>`;
+
+  $("#star").onclick = () => {
+    let w = LS.get("watch",[]); const id=Number(cik);
+    if(w.some(x=>Number(x.cik)===id)) w=w.filter(x=>Number(x.cik)!==id);
+    else w.push({cik:id, ticker:tk||"—", name:sub.name, exchange:(sub.exchanges||[])[0]||""});
+    LS.set("watch",w); $("#star").textContent = w.some(x=>Number(x.cik)===id)?"★":"☆";
+  };
+  view.querySelectorAll("[data-tile]").forEach(el => el.onclick = () => {
+    const t = tiles[Number(el.dataset.tile)];
+    sheet(`<h2 style="margin:0 0 4px"><span class="dot ${t.st}"></span>${esc(t.k)}: ${esc(t.v)}</h2><p><b>${esc(t.d)}</b></p><p>${esc(t.how)}</p>${t.term?`<p>${T(t.term,"Explain the term")}</p>`:""}`);
+  });
+  const renderFl = k => {
+    document.querySelectorAll("#ff .chip").forEach(c=>c.classList.toggle("on",c.dataset.k===k));
+    const re=FILTERS[k]; const list=filings.filter(f=>!re||re.test(f.form)).slice(0,30);
+    $("#fl").innerHTML = list.length ? list.map(f=>`<div class="item"><div class="grow"><b>${esc(formName(f.form))}</b><div class="small muted">${esc(f.date)} · ${esc(f.form)}</div></div>
+      <div class="row" style="flex-wrap:nowrap"><a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener">Open</a><button class="ghost" data-ask="${esc(f.acc)}">Ask AI</button></div></div>`).join("")
+      : '<div class="muted small" style="padding:8px 0">None of this type recently.</div>';
+  };
+  $("#ff").addEventListener("click", e=>{ const c=e.target.closest(".chip"); if(c) renderFl(c.dataset.k); });
+  view.onclick = e=>{ const b=e.target.closest("[data-ask]"); if(b) askFiling(filings.find(f=>f.acc===b.dataset.ask)); };
+  renderFl("All");
+  $("#aiSimple").onclick = () => runCompanyAI("simple");
+  $("#aiDeep").onclick = () => runCompanyAI("deep");
+  loadCompanyPrice(tiles);
+}
+
+async function loadCompanyPrice(tiles){
+  const box=$("#pxArea"); if(!box) return;
+  const {sub, fin} = CO; const tk=(sub.tickers||[])[0];
+  if(!tk){ box.innerHTML=""; return; }
+  box.innerHTML = `<div class="card"><span class="spin"></span>Loading share price…</div>`;
+  let p10,p1,tnx;
+  try{ [p10,p1,tnx] = await Promise.all([getChart(tk,"10y","1mo"), getChart(tk,"1y","1d"), getChart("^TNX","5d","1d").catch(()=>null)]); }
+  catch(e){ box.innerHTML = `<div class="card small muted">Share price not available (${esc(e.message)}).</div>`; return; }
+  if(!$("#pxArea")) return;
+  const M=p1.meta, daily=series(p1), monthly=series(p10), prev=M.previousClose;
+  const bond=bondYield(tnx);
+  const v = valuation(fin, monthly, M.price, M.currency, p10.splits, bond, sub, tiles);
+  CO.val = v; CO.px = {price:M.price, currency:M.currency, r1: daily.length>200?daily[daily.length-1].a/daily[0].a-1:null, bond};
+  let valHtml;
+  if(v.na) valHtml = `<div class="tile na" style="cursor:default"><div class="v">Can't judge automatically</div><div class="d">${esc(v.na)}</div></div>`;
+  else {
+    const hp = v.hist&&v.hist.length>=3 ? (()=>{ const o={}, yy=[...v.hist.map(h=>h.y), "Now"]; v.hist.forEach(h=>o[h.y]=h.pe); o["Now"]=v.pe; return barChart("Price paid per $1 of profit (P/E)", yy, o, "", x=>x.toFixed(1)); })() : "";
+    valHtml = `<div class="tile ${v.cls}" style="cursor:default"><div class="v">${esc(v.verdict)}</div><div class="d">${v.head}</div></div>
+    <div class="list" style="margin-top:6px">${v.factors.map(([k,t])=>`<div class="item"><span style="width:18px">${fIcon(k)}</span><span class="grow small">${t}</span></div>`).join("")}
+    ${v.payback?`<div class="item"><span style="width:18px">⏳</span><span class="grow small">At its past growth rate, it would take about <b>${v.payback>=60?"60+":v.payback} years</b> of the company's profits to earn back today's price.</span></div>`:""}</div>
+    ${v.warn?`<div class="says">⚠️ ${esc(v.warn)}</div>`:""}
+    ${hp?`<div style="margin-top:8px">${hp}<p class="how">Each bar is what investors paid per $1 of profit at the end of that fiscal year. "Now" is today. Taller than usual = pricier than usual.</p></div>`:""}
+    <details style="margin-top:6px"><summary>How we worked this out</summary><ol class="small">${v.steps.map(x=>`<li>${x}</li>`).join("")}</ol>
+    <p class="how">Profits come from the company's annual reports filed with the SEC; prices from market data. ▲ = points to pricier, ▼ = points to cheaper. These are rules of thumb, not a guarantee — markets can stay "expensive" or "cheap" for years.</p></details>`;
+  }
+  box.innerHTML = `
+  <div class="card"><div class="row"><div class="grow"><div class="muted small">Share price</div><div style="font-size:22px;font-weight:700">${money(M.price,M.currency)}</div></div>
+    ${prev?`<div style="text-align:right;${moveColor(M.price/prev-1)}"><b>${sgnPct(M.price/prev-1,2)}</b><div class="small muted">today</div></div>`:""}</div>
+    <div class="chips" id="rg">${["1Y","5Y","10Y"].map((r,i)=>`<span class="chip ${i===1?"on":""}" data-r="${r}">${r}</span>`).join("")}</div><div id="lc"></div></div>
+  <div class="card"><h2>💲 Cheap or expensive?</h2>${valHtml}
+    <div class="row" style="margin-top:10px"><button id="vE">Explain the price simply 🧠</button><button class="ghost" id="vW">Why has it moved?</button></div><div id="vOut" class="md"></div></div>`;
+  const drawRange = R => { document.querySelectorAll("#rg .chip").forEach(c=>c.classList.toggle("on",c.dataset.r===R)); const pts=rangeSlice(daily,monthly,R); $("#lc").innerHTML = lineChart(pts,`Growth of $1,000 over ${R}`) + `<div class="says">${growthLine(pts)}</div>`; };
+  $("#rg").onclick=e=>{const c=e.target.closest(".chip"); if(c) drawRange(c.dataset.r);}; drawRange("5Y");
+  const strip = h => String(h||"").replace(/<[^>]+>/g,"");
+  const ctx = () => `${companyPrompt("data")}\n\nShare price: ${M.price} ${M.currency}; 1-year price change ${sgnPct(CO.px.r1)}; US 10-year bond yield ${bond!=null?bond.toFixed(2)+"%":"n/a"}.\nApp valuation: ${v.na?"not available — "+v.na:`${v.verdict}. ${strip(v.head)} ${v.factors.map(f=>strip(f[1])).join(" ")} ${v.payback?"Payback years: "+v.payback+".":""}`}`;
+  const ask = async (web,q) => { const o=$("#vOut"); o.innerHTML=`<p><span class="spin"></span>${web?"Checking recent news…":"Thinking…"}</p>`;
+    try{ const r=await api("/ai",{body:{prompt:ctx()+"\n\n"+q, max_tokens:1500, web}}); o.innerHTML=md(r.text)+srcList(r.sources);}catch(e){ o.innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`; } };
+  $("#vE").onclick = () => ask(false, `The reader is a beginner. Explain in plain words whether this share price makes sense given the company's own numbers from its SEC filings. Structure: **The short answer** (1–2 sentences); **What you're paying for** (price vs profit, in everyday terms); **Why investors might pay this** (growth, quality, safety); **What could make it too expensive / too cheap**; **What to check next**. Use everyday comparisons, explain any term in brackets. No buy/sell advice. Under 300 words.`);
+  $("#vW").onclick = () => ask(true, `The reader is a beginner. Search recent news and explain in plain words why this share price has moved recently and over the past year — results, guidance, products, regulation, interest rates, geopolitics (e.g. China, tariffs, export controls). Link each reason to evidence and name sources with dates. Under 250 words.`);
+}
+
+function companyPrompt(mode){
+  const {sub, fin, filings} = CO; const st=activityStats(filings);
+  let t = `Company: ${sub.name} (${(sub.tickers||[]).join(", ")}; ${(sub.exchanges||[]).join(", ")})\nIndustry (SIC): ${sub.sicDescription||"n/a"}\nIncorporated: ${sub.stateOfIncorporationDescription||"n/a"}; business address: ${(sub.addresses&&sub.addresses.business&&sub.addresses.business.stateOrCountryDescription)||"n/a"}\n\n`;
+  if(fin && fin.years.length){
+    t += `Annual financials (currency ${fin.currency}; fiscal year labelled by year of period end):\nMetric,${fin.years.join(",")}\n`;
+    METRICS.forEach(m=>{ if(fin.series[m.k]) t += `${m.label} [${fin.units[m.k]}],${fin.years.map(y=>fin.series[m.k][y]??"").join(",")}\n`; });
+    const D=fin.derived; const dl=(n,o)=>{ if(Object.keys(o).length) t+=`${n},${fin.years.map(y=>o[y]==null?"":(+o[y]).toFixed(4)).join(",")}\n`; };
+    dl("Free cash flow",D.fcf); dl("Revenue growth (ratio)",D.growth); dl("Operating margin",D.opm); dl("Net margin",D.npm); dl("ROE",D.roe); dl("Liabilities/Equity",D.le);
+    const tiles = healthCheck(fin, sub);
+    if(tiles.length) t += `\nApp health check: ${tiles.map(x=>`${x.k}: ${x.v} (${x.d})`).join("; ")}\n`;
+  } else t += "No XBRL financial data available.\n";
+  t += `\nFiling counts, last 12 months: ${JSON.stringify(st.forms)}\n8-K event counts, last 12 months: ${Object.entries(st.items).map(([i,n])=>`${ITEMS_8K[i]||i}: ${n}`).join("; ")||"none"}\nInsider trade reports (Form 4), last 90 days: ${st.insider90}\n`;
+  t += `\nMost recent 8-K announcements:\n` + filings.filter(f=>/^8-K/.test(f.form)).slice(0,12).map(f=>`- ${f.date}: ${f.items.split(",").filter(Boolean).map(i=>ITEMS_8K[i]||i).join("; ")}`).join("\n");
+  if(mode==="data") return t;
+  if(mode==="simple"){
+    t += `\n\nThe reader is new to investing. Write in plain everyday English — no jargon; if a financial term is unavoidable, explain it in a few words in brackets. Use these short sections with bullets:\n**In one sentence**\n**What the company does** (use your general knowledge, briefly)\n**What looks good**\n**What to be careful about**\n**What happened recently** (from the announcements)\n**Good questions to look into next**\nUse simple comparisons (e.g. "keeps 25 cents of profit from every dollar of sales"). Under 280 words.`;
+  } else {
+    t += `\n\nWrite an investor briefing with these sections: Snapshot (3 lines); Growth & profitability trends; Cash generation and quality of earnings; Balance sheet strength; What recent filings signal; Red flags / watch items; Questions to research next (including which filing to read). Under 450 words.`;
+  }
+  return t;
+}
+async function runCompanyAI(mode){
+  const out=$("#aiOut"); const b1=$("#aiSimple"), b2=$("#aiDeep"); b1.disabled=b2.disabled=true;
+  out.innerHTML=`<p><span class="spin"></span>Claude is reading the numbers…</p>`;
+  try{ const r = await api("/ai",{body:{prompt:companyPrompt(mode), max_tokens:mode==="simple"?1200:1800}}); out.innerHTML = md(r.text); }
+  catch(e){ out.innerHTML = `<p class="err">⚠️ ${esc(e.message)}</p>`; }
+  b1.disabled=b2.disabled=false;
+}
+function askFiling(f){
+  if(!f) return;
+  const label = `${CO.sub.name} — ${formName(f.form)} (${f.form}), ${f.date}`;
+  const presets = /^(10-K|20-F|40-F)/.test(f.form) ? ["Explain this report in simple words","What are the biggest risks, and which are new?","How exposed is the company to China, Europe, tariffs or geopolitics?","Where does its money come from, and which parts are growing?"]
+    : /^10-Q|^6-K/.test(f.form) ? ["What changed this quarter compared with last year, in simple words?","Any warning signs?","What did management say about the future?"]
+    : ["What happened, in simple words, and why does it matter?","Is this good, bad or neutral news for the company?"];
+  $("#modal").innerHTML = `<div class="modal"><div class="sheet">
+    <div class="row"><b class="grow">${esc(label)}</b><button class="ghost" id="mx">✕</button></div>
+    <div class="chips" id="pp">${presets.map(p=>`<span class="chip">${esc(p)}</span>`).join("")}</div>
+    <textarea id="qq" placeholder="Ask anything about this filing">${esc(presets[0])}</textarea>
+    <div class="row" style="margin-top:8px"><button id="go">Ask Claude</button><a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener">Open filing</a></div>
+    <div id="ans" class="md" style="margin-top:8px"></div></div></div>`;
+  $("#mx").onclick = () => $("#modal").innerHTML="";
+  $("#pp").onclick = e => { const c=e.target.closest(".chip"); if(c) $("#qq").value=c.textContent; };
+  $("#go").onclick = async () => {
+    const b=$("#go"); b.disabled=true; $("#ans").innerHTML=`<p><span class="spin"></span>Reading the filing… large reports can take up to a minute.</p>`;
+    try{ const r = await api("/ai/filing",{body:{url:f.url, label, question:$("#qq").value}}); $("#ans").innerHTML = md(r.text) + (r.truncated?'<p class="muted small">Note: very long filing — Claude read the first ~180k characters.</p>':""); }
+    catch(e){ $("#ans").innerHTML = `<p class="err">⚠️ ${esc(e.message)}</p>`; }
+    b.disabled=false;
+  };
+}
+
+/* ================= Full-text filing search & trend ================= */
+const PRESET_TERMS = ['"tariffs"','"export controls"','"sanctions"','"supply chain" China','"Red Sea"','"data center" "artificial intelligence"','"interest rates" "refinancing"','"rare earth"'];
+async function viewSearch(){
+  const last = LS.get("lastSearch", {q:'"export controls"', forms:"", s:"", e:""});
+  view.innerHTML = `
+  <div class="card"><h2>Search inside all filings</h2>
+    <div class="muted small">Find which companies talk about a topic in their reports — and see if it's rising over the years. Put phrases in "quotes". Try one of these:</div>
+    <label>Keywords</label><input id="sq" value="${esc(last.q)}">
+    <div class="chips" id="pt">${PRESET_TERMS.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>
+    <div class="row"><div class="grow"><label>Form type</label><select id="sf">
+      ${[["","Any"],["10-K","10-K annual"],["10-Q","10-Q quarterly"],["8-K","8-K events"],["20-F","20-F foreign annual"],["6-K","6-K foreign interim"],["DEF 14A","Proxy"],["S-1","S-1 IPO"]].map(([v,l])=>`<option value="${v}" ${v===last.forms?"selected":""}>${l}</option>`).join("")}
+    </select></div>
+    <div class="grow"><label>From</label><input type="date" id="ss" value="${esc(last.s)}"></div>
+    <div class="grow"><label>To</label><input type="date" id="se" value="${esc(last.e)}"></div></div>
+    <div class="row" style="margin-top:10px"><button id="sgo">Search</button><button class="ghost" id="str">📈 Is it rising? (trend by year)</button></div>
+  </div>
+  <div id="trend"></div><div id="sres"></div>`;
+  $("#pt").onclick = e => { const c=e.target.closest(".chip"); if(c) $("#sq").value=c.textContent; };
+  const params = () => { const p={q:$("#sq").value.trim(), forms:$("#sf").value, s:$("#ss").value, e:$("#se").value}; LS.set("lastSearch",p); return p; };
+  $("#sgo").onclick = () => runSearch(params());
+  $("#str").onclick = () => runTrend(params());
+  if(LS.get("autoTrend",false)){ LS.set("autoTrend",false); runTrend(params()); runSearch(params()); }
+}
+const qs = o => Object.entries(o).filter(([,v])=>v).map(([k,v])=>`${k}=${encodeURIComponent(v)}`).join("&");
+function hitUrl(h){
+  const [adsh, file] = h._id.split(":"); const c = (h._source.ciks||[])[0];
+  return `https://www.sec.gov/Archives/edgar/data/${Number(c)}/${adsh.replace(/-/g,"")}/${file}`;
+}
+async function runSearch(p){
+  if(!p.q) return;
+  const box=$("#sres"); box.innerHTML=loading("Searching SEC filings…");
+  try{
+    const d = await api("/sec/search?"+qs({q:p.q, forms:p.forms, startdt:p.s&&p.e?p.s:"", enddt:p.s&&p.e?p.e:""}));
+    const hits = d.hits.hits, tot=d.hits.total;
+    const byCo = {}; hits.forEach(h=>{ const n=(h._source.display_names||[""])[0].replace(/\s*\(CIK.*$/,""); byCo[n]=(byCo[n]||0)+1; });
+    box.innerHTML = `<div class="card"><h2>${tot.value.toLocaleString()}${tot.relation==="gte"?"+":""} filings match</h2>
+      <div class="muted small">Showing the ${hits.length} most relevant.</div>
+      <div class="row" style="margin:8px 0"><button class="ghost" id="saI">🧠 What do these results suggest?</button></div><div id="saOut" class="md"></div>
+      <div class="list">${hits.map(h=>{ const s=h._source; const c=(s.ciks||[])[0];
+        return `<div class="item"><div class="grow"><b>${esc((s.display_names||[""])[0].replace(/\s*\(CIK.*$/,""))}</b>
+        <div class="small muted">${esc(formName(s.form))} · ${esc(s.file_date)}${s.biz_locations&&s.biz_locations[0]?" · "+esc(s.biz_locations[0]):""}</div></div>
+        <div class="row" style="flex-wrap:nowrap">${c?`<a class="btn ghost" href="#/company/${Number(c)}">Co.</a>`:""}<a class="btn ghost" href="${esc(hitUrl(h))}" target="_blank" rel="noopener">Open</a></div></div>`; }).join("")}</div></div>`;
+    $("#saI").onclick = async () => {
+      const o=$("#saOut"); o.innerHTML=`<p><span class="spin"></span>Thinking…</p>`;
+      const list = hits.slice(0,60).map(h=>`${h._source.file_date} | ${h._source.form} | ${(h._source.display_names||[""])[0]} | ${(h._source.biz_locations||[]).join("/")}`).join("\n");
+      const prompt = `SEC full-text search for: ${p.q}${p.forms?` (form ${p.forms})`:""}${p.s&&p.e?` between ${p.s} and ${p.e}`:""}.\nTotal matching filings: ${tot.value}${tot.relation==="gte"?"+":""}.\nTop results (date | form | company | location):\n${list}\n\nWhat does this tell an investor? Which sectors/companies are most exposed or most actively discussing this, and what would you investigate next? Note the limits of keyword-count evidence. Under 300 words.`;
+      try{ const r=await api("/ai",{body:{prompt, max_tokens:1200}}); o.innerHTML=md(r.text);}catch(e){ o.innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`; }
+    };
+  }catch(e){ box.innerHTML=errBox(e); }
+}
+async function runTrend(p){
+  if(!p.q) return;
+  const box=$("#trend"); const yNow=new Date().getFullYear(); const years=[]; for(let y=yNow-8;y<=yNow;y++) years.push(String(y));
+  box.innerHTML=loading(`Counting filings that mention ${p.q} per year…`);
+  try{
+    const counts={};
+    for(const y of years){ // sequential to respect SEC rate limits
+      const d = await api("/sec/search?"+qs({q:p.q, forms:p.forms, startdt:`${y}-01-01`, enddt:`${y}-12-31`}));
+      counts[y]=d.hits.total.value; box.innerHTML=loading(`Counting… ${y}: ${counts[y].toLocaleString()}`);
+    }
+    const capped = Object.values(counts).some(v=>v>=10000);
+    box.innerHTML = `<div class="card"><h2>📈 Filings mentioning ${esc(p.q)}${p.forms?` (${esc(p.forms)})`:""}</h2>
+      ${barChart("Filings per year", years, counts, "")}
+      <div class="muted small">${years.map(y=>`${y}: ${counts[y].toLocaleString()}`).join(" · ")}${yNow?` · ${yNow} is year-to-date`:""}</div>
+      ${capped?'<div class="small" style="margin-top:4px"><span class="flag">Note</span> SEC caps counts at 10,000 — narrow by form type for a true trend.</div>':""}
+      <div class="row" style="margin-top:8px"><button class="ghost" id="tAI">🧠 Explain this trend</button></div><div id="tOut" class="md"></div></div>`;
+    $("#tAI").onclick = async () => {
+      const o=$("#tOut"); o.innerHTML=`<p><span class="spin"></span>Thinking…</p>`;
+      const prompt = `Number of SEC filings${p.forms?` of form ${p.forms}`:""} mentioning ${p.q}, by calendar year (current year ${yNow} is partial, today is ${new Date().toISOString().slice(0,10)}):\n${years.map(y=>`${y}: ${counts[y]}`).join("\n")}\n${capped?"Some counts are capped at 10,000 by the SEC search engine.\n":""}\nInterpret this as a signal of corporate attention to the theme. Link changes to known real-world events only where well established, flag where you are unsure, and say what other data would confirm or reject the trend. Under 300 words.`;
+      try{ const r=await api("/ai",{body:{prompt, max_tokens:1200}}); o.innerHTML=md(r.text);}catch(e){ o.innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`; }
+    };
+  }catch(e){ box.innerHTML=errBox(e); }
+}
+
+/* ================= SEC data guide ================= */
+const GUIDE = [
+  ["Company reports", [
+    ["10-K / 20-F / 40-F","Annual report: business, risk factors, audited financials, management discussion (MD&A). 20-F = foreign companies (e.g. Chinese ADRs, SAP, Novartis); 40-F = Canadian.",1],
+    ["10-Q / 6-K","Quarterly report (US). Foreign filers use 6-K for interim results and announcements.",1],
+    ["8-K","Event report within 4 business days: earnings, M&A, CEO changes, auditor changes, impairments, cyber incidents. The app flags the risky item codes.",1],
+    ["S-1 / F-1 / 424B","IPO and offering prospectuses — the deepest look at a newly listed business.",0],
+    ["DEF 14A (proxy)","Executive pay, board, shareholder votes.",1]]],
+  ["Structured data", [
+    ["XBRL company facts","Every number tagged in financial statements since ~2009 (revenue, cash flow, debt…). Powers the Financials table and charts.",1],
+    ["Full-text search","Keyword search across all filings since 2001 — used here to measure how often companies discuss a theme (tariffs, sanctions, AI…).",1],
+    ["Financial Statement Data Sets","Quarterly bulk download of all XBRL numbers for all companies — for screening the whole market.",0],
+    ["XBRL frames","One metric for all companies for one period (e.g. everyone's 2024 revenue) — for peer comparison.",0]]],
+  ["Ownership & insiders", [
+    ["Forms 3 / 4 / 5","Insider (director/officer) buys and sells, filed within 2 business days. Counted on each company page.",1],
+    ["13F","Quarterly holdings of institutional managers with >$100M (hedge funds, pensions) — see what big funds own.",0],
+    ["13D / 13G","Anyone crossing 5% ownership; 13D signals activist intent.",1]]],
+  ["Market data", [
+    ["Fails-to-deliver","Settlement failures by security — sometimes linked to short-selling stress.",0],
+    ["MIDAS market structure","Trading statistics (volumes, cancellations, odd lots) by stock and exchange.",0],
+    ["Enforcement & litigation","SEC lawsuits, administrative proceedings, trading suspensions.",0]]]
+];
+function viewGuide(){
+  view.innerHTML = `
+  <div class="card"><h2>What's on SEC.gov</h2><div class="muted small">The SEC is the US market regulator. Every company listed in the US — including Chinese, German, Swiss and Irish companies — must file reports here, free to everyone. <span class="badge now">in app</span> = already used by Invest Lens.</div></div>
+  ${GUIDE.map(([h,rows])=>`<div class="card"><h2>${esc(h)}</h2><div class="list">${rows.map(([n,d,now])=>`<div class="item"><div><b>${esc(n)}</b> ${now?'<span class="badge now">in app</span>':'<span class="badge">later</span>'}<div class="small muted">${esc(d)}</div></div></div>`).join("")}</div></div>`).join("")}
+  <div class="card ai"><h2>🧠 Ask about SEC data</h2>
+    <textarea id="gq" placeholder="e.g. Which filing tells me about a company's China exposure? How do I spot insider selling?"></textarea>
+    <div class="row" style="margin-top:8px"><button id="ggo">Ask</button></div><div id="gout" class="md"></div></div>
+  <div class="card"><h2>Coming next</h2><div class="small">
+    <b>Module 2 — other markets & regulators:</b> China (CSRC / HKEX / CNINFO), Germany (Bundesanzeiger, BaFin), Switzerland (SIX), Ireland (Euronext Dublin, CBI), EU (ESMA), plus macro data (FRED, ECB, Eurostat) — cross-checked against SEC trends.<br><br>
+    <b>Module 3 — geopolitics & events:</b> global event feed (GDELT news events), sanctions & tariff trackers, linked to sectors, companies and filing-mention trends.</div></div>`;
+  $("#ggo").onclick = async () => {
+    const q=$("#gq").value.trim(); if(!q) return; const o=$("#gout"); o.innerHTML=`<p><span class="spin"></span>Thinking…</p>`;
+    try{ const r=await api("/ai",{body:{prompt:`The investor asks about SEC.gov / EDGAR data: ${q}\n\nAnswer practically: which filings or datasets answer it, where to find them, what to look for. Under 250 words.`, max_tokens:1000}}); o.innerHTML=md(r.text);}catch(e){ o.innerHTML=`<p class="err">⚠️ ${esc(e.message)}</p>`; }
+  };
+}
+
+/* ================= Settings ================= */
+function viewSettings(first){
+  const c=cfg();
+  view.innerHTML = `
+  ${first?'<div class="card"><b>Welcome 👋</b><div class="small muted">Connect the app to your Cloudflare Worker to start. See the README for the 5-minute setup.</div></div>':""}
+  <div class="card"><h2>Connection</h2>
+    <label>Worker URL</label><input id="w" placeholder="https://invest-lens.yourname.workers.dev" value="${esc(c.worker)}">
+    <label>App token (same as APP_TOKEN in Cloudflare)</label><input id="t" type="password" value="${esc(c.token)}">
+    <div class="row" style="margin-top:10px"><button id="sv">Save & test</button></div><div id="st" class="small" style="margin-top:8px"></div>
+  </div>
+  <div class="card"><h2>Data</h2><div class="row"><button class="ghost" id="clr">Clear watchlist</button></div></div>
+  <div class="disc">Invest Lens is a research tool. It does not give investment advice; check important numbers in the original filing.</div>`;
+  $("#sv").onclick = async () => {
+    LS.set("worker",$("#w").value.trim()); LS.set("token",$("#t").value.trim()); TICKERS=null;
+    const s=$("#st"); s.innerHTML='<span class="spin"></span>Testing…';
+    try{ await loadTickers(); s.innerHTML=`<span style="color:var(--ok)">✓ Connected — ${TICKERS.length.toLocaleString()} companies loaded.</span> <a href="#/home">Go to Home →</a>`; }
+    catch(e){ s.innerHTML=`<span class="err">⚠️ ${esc(e.message)}</span>`; }
+  };
+  $("#clr").onclick = () => { if(confirm("Clear watchlist?")){ LS.set("watch",[]); } };
+}
+
+/* ================= Boot ================= */
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+route();
+</script>
+</body>
+</html>
